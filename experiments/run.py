@@ -28,6 +28,7 @@ import argparse
 import csv
 import hashlib
 import json
+import multiprocessing
 import os
 import platform
 import sys
@@ -165,7 +166,8 @@ def main(argv: list[str] | None = None) -> int:
     ttls = tuple(args.ttls)
 
     started = time.perf_counter()
-    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+    # spawn: evita fork() em processo com threads (ex.: chamado de dentro de outra aplicação).
+    with ProcessPoolExecutor(max_workers=args.workers, mp_context=multiprocessing.get_context("spawn")) as pool:
         futures = [pool.submit(run_config, e, configs_dir, args.trials, args.seed, ttls) for e in entries]
         results = []
         for entry, future in zip(entries, futures):

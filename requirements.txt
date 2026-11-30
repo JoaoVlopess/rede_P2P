@@ -1,7 +1,10 @@
 # Versões efetivamente testadas (Python 3.12.3).
-# A interface (streamlit, plotly) será adicionada na fase C9.
 networkx==3.7
 pytest==9.2.0
+# Experimentos
 pandas==3.1.2
 matplotlib==3.11.2
 numpy==2.5.5
+# Interface gráfica (streamlit run app.py)
+streamlit==1.67.0
+plotly==7.2.0
