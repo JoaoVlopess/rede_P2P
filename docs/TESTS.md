@@ -11,8 +11,9 @@ Resultado real da suíte automatizada (docs/README.md §16). Atualizar este arqu
 | Python | 3.12.3 |
 | networkx | 3.7 |
 | pytest | 9.2.0 |
+| pandas / matplotlib / numpy | 3.1.2 / 3.11.2 / 2.5.5 |
 | Comando | `python -m pytest -q` |
-| Resultado | **315 passed** em ~2,5 s, 0 falhas, 0 ignorados |
+| Resultado | **328 passed** em ~6 s, 0 falhas, 0 ignorados |
 
 | Arquivo | Testes | Escopo |
 |---|---:|---|
@@ -24,6 +25,7 @@ Resultado real da suíte automatizada (docs/README.md §16). Atualizar este arqu
 | `tests/test_cache.py` | 65 | Variantes informadas: cache frio/quente/intermediário, isolamento, equivalência com os básicos |
 | `tests/test_cli.py` | 31 | `validate`, `search`, `interactive`, JSON, códigos de saída |
 | `tests/test_integration.py` | 80 | Invariantes da §16.1 em 8 topologias × 4 algoritmos |
+| `tests/test_experiments.py` | 13 | Gerador de topologias, executor, gráficos e reprodutibilidade entre processos (C8) |
 | `tests/test_package.py` | 2 | Instalação e importação |
 
 ## Rastreabilidade da tabela da §16
@@ -97,5 +99,6 @@ Para confirmar que a suíte detecta defeitos, quatro erros foram introduzidos ma
 ## Limitações
 
 - A suíte valida as convenções da §2.2. Se o professor orientar uma regra diferente, os testes correspondentes devem mudar junto com o código.
-- As topologias aleatórias dos testes são fixas (seeds constantes). Os benchmarks do C8 usam topologias próprias.
+- As topologias aleatórias dos testes são fixas (seeds constantes). Os benchmarks do C8 usam topologias próprias (`configs/benchmark/`).
+- A reprodutibilidade do pipeline de experimentos é verificada com `PYTHONHASHSEED` diferente em processos separados: um defeito real desse tipo (`nx.non_edges` com orientação dependente do hash) foi encontrado e corrigido no C8.
 - A interface gráfica (C9) ainda não existe e não tem testes.

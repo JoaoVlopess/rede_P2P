@@ -24,3 +24,7 @@ htmlcov/
 # Temporários
 *.tmp
 *.log
+
+# Dados brutos dos experimentos (~44 MB; regenerar com python -m experiments.run).
+# O manifesto em results/raw/manifest.json registra o sha256 do CSV gerado.
+results/raw/searches.csv

@@ -1,0 +1,7591 @@
+{
+  "generator": "experiments.generate_configs",
+  "base_seed": 2026,
+  "sizes": [
+    12,
+    30,
+    100
+  ],
+  "topologies": {
+    "ring": {
+      "min_neighbors": 2,
+      "max_neighbors": 2,
+      "target_avg_degree": 2,
+      "seeds": 1
+    },
+    "sparse": {
+      "min_neighbors": 2,
+      "max_neighbors": 4,
+      "target_avg_degree": 3,
+      "seeds": 3
+    },
+    "dense": {
+      "min_neighbors": 4,
+      "max_neighbors": 8,
+      "target_avg_degree": 6,
+      "seeds": 3
+    }
+  },
+  "configs": [
+    {
+      "name": "ring_12",
+      "file": "ring_12.json",
+      "topology": "ring",
+      "num_nodes": 12,
+      "min_neighbors": 2,
+      "max_neighbors": 2,
+      "target_avg_degree": 2,
+      "num_edges": 12,
+      "avg_degree": 2.0,
+      "min_degree": 2,
+      "max_degree": 2,
+      "diameter": 6,
+      "network_seed": 1861759300,
+      "attempts": 1,
+      "replicated_resource": "r_rep",
+      "replica_holders": [
+        "n9",
+        "n11"
+      ],
+      "missing_resource": "r_missing",
+      "cold_queries": [
+        {
+          "origin": "n1",
+          "resource": "r1",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n1",
+          "resource": "r3",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n1",
+          "resource": "r7",
+          "category": "far",
+          "nearest_owner_distance": 6
+        },
+        {
+          "origin": "n1",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n1",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n2",
+          "resource": "r2",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n2",
+          "resource": "r4",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n2",
+          "resource": "r8",
+          "category": "far",
+          "nearest_owner_distance": 6
+        },
+        {
+          "origin": "n2",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n2",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n5",
+          "resource": "r5",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n5",
+          "resource": "r3",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n5",
+          "resource": "r11",
+          "category": "far",
+          "nearest_owner_distance": 6
+        },
+        {
+          "origin": "n5",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 4
+        },
+        {
+          "origin": "n5",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n6",
+          "resource": "r6",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n6",
+          "resource": "r4",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n6",
+          "resource": "r12",
+          "category": "far",
+          "nearest_owner_distance": 6
+        },
+        {
+          "origin": "n6",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n6",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n8",
+          "resource": "r8",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n8",
+          "resource": "r10",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n8",
+          "resource": "r2",
+          "category": "far",
+          "nearest_owner_distance": 6
+        },
+        {
+          "origin": "n8",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n8",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        }
+      ],
+      "warm_workload": {
+        "hot_resources": [
+          "r1",
+          "r2",
+          "r_rep"
+        ],
+        "warmup_ttl": 16,
+        "warmup": [
+          {
+            "origin": "n3",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n5",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n6",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n7",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 6
+          },
+          {
+            "origin": "n3",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n5",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n6",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n7",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n3",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n5",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n6",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n7",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ],
+        "repeated_origins": [
+          "n3",
+          "n5"
+        ],
+        "new_origins": [
+          "n8",
+          "n10",
+          "n12"
+        ],
+        "measurement": [
+          {
+            "origin": "n3",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n5",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n8",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n10",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n12",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n3",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n5",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n8",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 6
+          },
+          {
+            "origin": "n10",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n12",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n3",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n5",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n8",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n10",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n12",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "ring_30",
+      "file": "ring_30.json",
+      "topology": "ring",
+      "num_nodes": 30,
+      "min_neighbors": 2,
+      "max_neighbors": 2,
+      "target_avg_degree": 2,
+      "num_edges": 30,
+      "avg_degree": 2.0,
+      "min_degree": 2,
+      "max_degree": 2,
+      "diameter": 15,
+      "network_seed": 77817925,
+      "attempts": 1,
+      "replicated_resource": "r_rep",
+      "replica_holders": [
+        "n3",
+        "n20",
+        "n25"
+      ],
+      "missing_resource": "r_missing",
+      "cold_queries": [
+        {
+          "origin": "n1",
+          "resource": "r1",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n1",
+          "resource": "r29",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n1",
+          "resource": "r16",
+          "category": "far",
+          "nearest_owner_distance": 15
+        },
+        {
+          "origin": "n1",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n1",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n4",
+          "resource": "r4",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n4",
+          "resource": "r6",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n4",
+          "resource": "r19",
+          "category": "far",
+          "nearest_owner_distance": 15
+        },
+        {
+          "origin": "n4",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n4",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n8",
+          "resource": "r8",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n8",
+          "resource": "r6",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n8",
+          "resource": "r23",
+          "category": "far",
+          "nearest_owner_distance": 15
+        },
+        {
+          "origin": "n8",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 5
+        },
+        {
+          "origin": "n8",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n22",
+          "resource": "r22",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n22",
+          "resource": "r24",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n22",
+          "resource": "r7",
+          "category": "far",
+          "nearest_owner_distance": 15
+        },
+        {
+          "origin": "n22",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n22",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n30",
+          "resource": "r30",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n30",
+          "resource": "r28",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n30",
+          "resource": "r15",
+          "category": "far",
+          "nearest_owner_distance": 15
+        },
+        {
+          "origin": "n30",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n30",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        }
+      ],
+      "warm_workload": {
+        "hot_resources": [
+          "r21",
+          "r24",
+          "r_rep"
+        ],
+        "warmup_ttl": 16,
+        "warmup": [
+          {
+            "origin": "n4",
+            "resource": "r21",
+            "category": "remote",
+            "nearest_owner_distance": 13
+          },
+          {
+            "origin": "n15",
+            "resource": "r21",
+            "category": "remote",
+            "nearest_owner_distance": 6
+          },
+          {
+            "origin": "n28",
+            "resource": "r21",
+            "category": "remote",
+            "nearest_owner_distance": 7
+          },
+          {
+            "origin": "n30",
+            "resource": "r21",
+            "category": "remote",
+            "nearest_owner_distance": 9
+          },
+          {
+            "origin": "n4",
+            "resource": "r24",
+            "category": "remote",
+            "nearest_owner_distance": 10
+          },
+          {
+            "origin": "n15",
+            "resource": "r24",
+            "category": "remote",
+            "nearest_owner_distance": 9
+          },
+          {
+            "origin": "n28",
+            "resource": "r24",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n30",
+            "resource": "r24",
+            "category": "remote",
+            "nearest_owner_distance": 6
+          },
+          {
+            "origin": "n4",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n15",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n28",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n30",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          }
+        ],
+        "repeated_origins": [
+          "n4",
+          "n15"
+        ],
+        "new_origins": [
+          "n1",
+          "n12",
+          "n14"
+        ],
+        "measurement": [
+          {
+            "origin": "n4",
+            "resource": "r21",
+            "category": "remote",
+            "nearest_owner_distance": 13
+          },
+          {
+            "origin": "n15",
+            "resource": "r21",
+            "category": "remote",
+            "nearest_owner_distance": 6
+          },
+          {
+            "origin": "n1",
+            "resource": "r21",
+            "category": "remote",
+            "nearest_owner_distance": 10
+          },
+          {
+            "origin": "n12",
+            "resource": "r21",
+            "category": "remote",
+            "nearest_owner_distance": 9
+          },
+          {
+            "origin": "n14",
+            "resource": "r21",
+            "category": "remote",
+            "nearest_owner_distance": 7
+          },
+          {
+            "origin": "n4",
+            "resource": "r24",
+            "category": "remote",
+            "nearest_owner_distance": 10
+          },
+          {
+            "origin": "n15",
+            "resource": "r24",
+            "category": "remote",
+            "nearest_owner_distance": 9
+          },
+          {
+            "origin": "n1",
+            "resource": "r24",
+            "category": "remote",
+            "nearest_owner_distance": 7
+          },
+          {
+            "origin": "n12",
+            "resource": "r24",
+            "category": "remote",
+            "nearest_owner_distance": 12
+          },
+          {
+            "origin": "n14",
+            "resource": "r24",
+            "category": "remote",
+            "nearest_owner_distance": 10
+          },
+          {
+            "origin": "n4",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n15",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n1",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n12",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 8
+          },
+          {
+            "origin": "n14",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "ring_100",
+      "file": "ring_100.json",
+      "topology": "ring",
+      "num_nodes": 100,
+      "min_neighbors": 2,
+      "max_neighbors": 2,
+      "target_avg_degree": 2,
+      "num_edges": 100,
+      "avg_degree": 2.0,
+      "min_degree": 2,
+      "max_degree": 2,
+      "diameter": 50,
+      "network_seed": 684545200,
+      "attempts": 1,
+      "replicated_resource": "r_rep",
+      "replica_holders": [
+        "n3",
+        "n4",
+        "n13",
+        "n42",
+        "n45",
+        "n46",
+        "n57",
+        "n75",
+        "n79",
+        "n97"
+      ],
+      "missing_resource": "r_missing",
+      "cold_queries": [
+        {
+          "origin": "n40",
+          "resource": "r40",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n40",
+          "resource": "r38",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n40",
+          "resource": "r90",
+          "category": "far",
+          "nearest_owner_distance": 50
+        },
+        {
+          "origin": "n40",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n40",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n68",
+          "resource": "r68",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n68",
+          "resource": "r70",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n68",
+          "resource": "r18",
+          "category": "far",
+          "nearest_owner_distance": 50
+        },
+        {
+          "origin": "n68",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 7
+        },
+        {
+          "origin": "n68",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n72",
+          "resource": "r72",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n72",
+          "resource": "r70",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n72",
+          "resource": "r22",
+          "category": "far",
+          "nearest_owner_distance": 50
+        },
+        {
+          "origin": "n72",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n72",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n78",
+          "resource": "r78",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n78",
+          "resource": "r80",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n78",
+          "resource": "r28",
+          "category": "far",
+          "nearest_owner_distance": 50
+        },
+        {
+          "origin": "n78",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n78",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n92",
+          "resource": "r92",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n92",
+          "resource": "r90",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n92",
+          "resource": "r42",
+          "category": "far",
+          "nearest_owner_distance": 50
+        },
+        {
+          "origin": "n92",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 5
+        },
+        {
+          "origin": "n92",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        }
+      ],
+      "warm_workload": {
+        "hot_resources": [
+          "r5",
+          "r88",
+          "r_rep"
+        ],
+        "warmup_ttl": 16,
+        "warmup": [
+          {
+            "origin": "n26",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 21
+          },
+          {
+            "origin": "n50",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 45
+          },
+          {
+            "origin": "n67",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 38
+          },
+          {
+            "origin": "n81",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 24
+          },
+          {
+            "origin": "n26",
+            "resource": "r88",
+            "category": "remote",
+            "nearest_owner_distance": 38
+          },
+          {
+            "origin": "n50",
+            "resource": "r88",
+            "category": "remote",
+            "nearest_owner_distance": 38
+          },
+          {
+            "origin": "n67",
+            "resource": "r88",
+            "category": "remote",
+            "nearest_owner_distance": 21
+          },
+          {
+            "origin": "n81",
+            "resource": "r88",
+            "category": "remote",
+            "nearest_owner_distance": 7
+          },
+          {
+            "origin": "n26",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 13
+          },
+          {
+            "origin": "n50",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n67",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 8
+          },
+          {
+            "origin": "n81",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ],
+        "repeated_origins": [
+          "n26",
+          "n50"
+        ],
+        "new_origins": [
+          "n15",
+          "n16",
+          "n69"
+        ],
+        "measurement": [
+          {
+            "origin": "n26",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 21
+          },
+          {
+            "origin": "n50",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 45
+          },
+          {
+            "origin": "n15",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 10
+          },
+          {
+            "origin": "n16",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 11
+          },
+          {
+            "origin": "n69",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 36
+          },
+          {
+            "origin": "n26",
+            "resource": "r88",
+            "category": "remote",
+            "nearest_owner_distance": 38
+          },
+          {
+            "origin": "n50",
+            "resource": "r88",
+            "category": "remote",
+            "nearest_owner_distance": 38
+          },
+          {
+            "origin": "n15",
+            "resource": "r88",
+            "category": "remote",
+            "nearest_owner_distance": 27
+          },
+          {
+            "origin": "n16",
+            "resource": "r88",
+            "category": "remote",
+            "nearest_owner_distance": 28
+          },
+          {
+            "origin": "n69",
+            "resource": "r88",
+            "category": "remote",
+            "nearest_owner_distance": 19
+          },
+          {
+            "origin": "n26",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 13
+          },
+          {
+            "origin": "n50",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n15",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n16",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n69",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "sparse_12_s1",
+      "file": "sparse_12_s1.json",
+      "topology": "sparse",
+      "num_nodes": 12,
+      "min_neighbors": 2,
+      "max_neighbors": 4,
+      "target_avg_degree": 3,
+      "num_edges": 18,
+      "avg_degree": 3.0,
+      "min_degree": 2,
+      "max_degree": 4,
+      "diameter": 4,
+      "network_seed": 3015258921,
+      "attempts": 1,
+      "replicated_resource": "r_rep",
+      "replica_holders": [
+        "n1",
+        "n10"
+      ],
+      "missing_resource": "r_missing",
+      "cold_queries": [
+        {
+          "origin": "n3",
+          "resource": "r3",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n3",
+          "resource": "r10",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n3",
+          "resource": "r12",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n3",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n3",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n5",
+          "resource": "r5",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n5",
+          "resource": "r8",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n5",
+          "resource": "r1",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n5",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n5",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n6",
+          "resource": "r6",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n6",
+          "resource": "r2",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n6",
+          "resource": "r5",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n6",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n6",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n8",
+          "resource": "r8",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n8",
+          "resource": "r12",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n8",
+          "resource": "r4",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n8",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n8",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n9",
+          "resource": "r9",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n9",
+          "resource": "r6",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n9",
+          "resource": "r12",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n9",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n9",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        }
+      ],
+      "warm_workload": {
+        "hot_resources": [
+          "r11",
+          "r12",
+          "r_rep"
+        ],
+        "warmup_ttl": 16,
+        "warmup": [
+          {
+            "origin": "n2",
+            "resource": "r11",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n4",
+            "resource": "r11",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n5",
+            "resource": "r11",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n6",
+            "resource": "r11",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n2",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n4",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n5",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n6",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n2",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n4",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n5",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n6",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ],
+        "repeated_origins": [
+          "n2",
+          "n4"
+        ],
+        "new_origins": [
+          "n3",
+          "n8",
+          "n9"
+        ],
+        "measurement": [
+          {
+            "origin": "n2",
+            "resource": "r11",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n4",
+            "resource": "r11",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n3",
+            "resource": "r11",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n8",
+            "resource": "r11",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n9",
+            "resource": "r11",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n2",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n4",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n3",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n8",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n9",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n2",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n4",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n3",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n8",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n9",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "sparse_12_s2",
+      "file": "sparse_12_s2.json",
+      "topology": "sparse",
+      "num_nodes": 12,
+      "min_neighbors": 2,
+      "max_neighbors": 4,
+      "target_avg_degree": 3,
+      "num_edges": 18,
+      "avg_degree": 3.0,
+      "min_degree": 2,
+      "max_degree": 4,
+      "diameter": 4,
+      "network_seed": 2086902337,
+      "attempts": 1,
+      "replicated_resource": "r_rep",
+      "replica_holders": [
+        "n7",
+        "n10"
+      ],
+      "missing_resource": "r_missing",
+      "cold_queries": [
+        {
+          "origin": "n2",
+          "resource": "r2",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n2",
+          "resource": "r6",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n2",
+          "resource": "r9",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n2",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n2",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n3",
+          "resource": "r3",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n3",
+          "resource": "r4",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n3",
+          "resource": "r11",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n3",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n3",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n5",
+          "resource": "r5",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n5",
+          "resource": "r12",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n5",
+          "resource": "r6",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n5",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n5",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n6",
+          "resource": "r6",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n6",
+          "resource": "r2",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n6",
+          "resource": "r11",
+          "category": "far",
+          "nearest_owner_distance": 4
+        },
+        {
+          "origin": "n6",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n6",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n8",
+          "resource": "r8",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n8",
+          "resource": "r2",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n8",
+          "resource": "r6",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n8",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n8",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        }
+      ],
+      "warm_workload": {
+        "hot_resources": [
+          "r5",
+          "r6",
+          "r_rep"
+        ],
+        "warmup_ttl": 16,
+        "warmup": [
+          {
+            "origin": "n1",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n3",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n8",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n11",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n1",
+            "resource": "r6",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n3",
+            "resource": "r6",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n8",
+            "resource": "r6",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n11",
+            "resource": "r6",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n1",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n3",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n8",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n11",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ],
+        "repeated_origins": [
+          "n1",
+          "n3"
+        ],
+        "new_origins": [
+          "n2",
+          "n4",
+          "n9"
+        ],
+        "measurement": [
+          {
+            "origin": "n1",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n3",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n2",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n4",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n9",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n1",
+            "resource": "r6",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n3",
+            "resource": "r6",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n2",
+            "resource": "r6",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n4",
+            "resource": "r6",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n9",
+            "resource": "r6",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n1",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n3",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n2",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n4",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n9",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "sparse_12_s3",
+      "file": "sparse_12_s3.json",
+      "topology": "sparse",
+      "num_nodes": 12,
+      "min_neighbors": 2,
+      "max_neighbors": 4,
+      "target_avg_degree": 3,
+      "num_edges": 18,
+      "avg_degree": 3.0,
+      "min_degree": 2,
+      "max_degree": 4,
+      "diameter": 4,
+      "network_seed": 315129903,
+      "attempts": 1,
+      "replicated_resource": "r_rep",
+      "replica_holders": [
+        "n5",
+        "n11"
+      ],
+      "missing_resource": "r_missing",
+      "cold_queries": [
+        {
+          "origin": "n1",
+          "resource": "r1",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n1",
+          "resource": "r8",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n1",
+          "resource": "r12",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n1",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n1",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n4",
+          "resource": "r4",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n4",
+          "resource": "r2",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n4",
+          "resource": "r6",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n4",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n4",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n6",
+          "resource": "r6",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n6",
+          "resource": "r5",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n6",
+          "resource": "r8",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n6",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n6",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n7",
+          "resource": "r7",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n7",
+          "resource": "r9",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n7",
+          "resource": "r8",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n7",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n7",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n10",
+          "resource": "r10",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n10",
+          "resource": "r1",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n10",
+          "resource": "r9",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n10",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n10",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        }
+      ],
+      "warm_workload": {
+        "hot_resources": [
+          "r6",
+          "r12",
+          "r_rep"
+        ],
+        "warmup_ttl": 16,
+        "warmup": [
+          {
+            "origin": "n2",
+            "resource": "r6",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n4",
+            "resource": "r6",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n7",
+            "resource": "r6",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n10",
+            "resource": "r6",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n2",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n4",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n7",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n10",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n2",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n4",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n7",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n10",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          }
+        ],
+        "repeated_origins": [
+          "n2",
+          "n4"
+        ],
+        "new_origins": [
+          "n1",
+          "n3",
+          "n9"
+        ],
+        "measurement": [
+          {
+            "origin": "n2",
+            "resource": "r6",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n4",
+            "resource": "r6",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n1",
+            "resource": "r6",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n3",
+            "resource": "r6",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n9",
+            "resource": "r6",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n2",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n4",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n1",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n3",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n9",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n2",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n4",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n1",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n3",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n9",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "sparse_30_s1",
+      "file": "sparse_30_s1.json",
+      "topology": "sparse",
+      "num_nodes": 30,
+      "min_neighbors": 2,
+      "max_neighbors": 4,
+      "target_avg_degree": 3,
+      "num_edges": 45,
+      "avg_degree": 3.0,
+      "min_degree": 2,
+      "max_degree": 4,
+      "diameter": 6,
+      "network_seed": 2421691953,
+      "attempts": 1,
+      "replicated_resource": "r_rep",
+      "replica_holders": [
+        "n6",
+        "n18",
+        "n23"
+      ],
+      "missing_resource": "r_missing",
+      "cold_queries": [
+        {
+          "origin": "n2",
+          "resource": "r2",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n2",
+          "resource": "r21",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n2",
+          "resource": "r30",
+          "category": "far",
+          "nearest_owner_distance": 4
+        },
+        {
+          "origin": "n2",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n2",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n3",
+          "resource": "r3",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n3",
+          "resource": "r12",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n3",
+          "resource": "r24",
+          "category": "far",
+          "nearest_owner_distance": 4
+        },
+        {
+          "origin": "n3",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n3",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n10",
+          "resource": "r10",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n10",
+          "resource": "r23",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n10",
+          "resource": "r1",
+          "category": "far",
+          "nearest_owner_distance": 4
+        },
+        {
+          "origin": "n10",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n10",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n14",
+          "resource": "r14",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n14",
+          "resource": "r27",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n14",
+          "resource": "r24",
+          "category": "far",
+          "nearest_owner_distance": 4
+        },
+        {
+          "origin": "n14",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n14",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n21",
+          "resource": "r21",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n21",
+          "resource": "r17",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n21",
+          "resource": "r26",
+          "category": "far",
+          "nearest_owner_distance": 5
+        },
+        {
+          "origin": "n21",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n21",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        }
+      ],
+      "warm_workload": {
+        "hot_resources": [
+          "r5",
+          "r12",
+          "r_rep"
+        ],
+        "warmup_ttl": 16,
+        "warmup": [
+          {
+            "origin": "n7",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n9",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n20",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n29",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n7",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n9",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n20",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n29",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n7",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n9",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n20",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n29",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ],
+        "repeated_origins": [
+          "n7",
+          "n9"
+        ],
+        "new_origins": [
+          "n3",
+          "n22",
+          "n25"
+        ],
+        "measurement": [
+          {
+            "origin": "n7",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n9",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n3",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n22",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n25",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n7",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n9",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n3",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n22",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n25",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n7",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n9",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n3",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n22",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n25",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "sparse_30_s2",
+      "file": "sparse_30_s2.json",
+      "topology": "sparse",
+      "num_nodes": 30,
+      "min_neighbors": 2,
+      "max_neighbors": 4,
+      "target_avg_degree": 3,
+      "num_edges": 45,
+      "avg_degree": 3.0,
+      "min_degree": 2,
+      "max_degree": 4,
+      "diameter": 6,
+      "network_seed": 3053820972,
+      "attempts": 1,
+      "replicated_resource": "r_rep",
+      "replica_holders": [
+        "n8",
+        "n12",
+        "n18"
+      ],
+      "missing_resource": "r_missing",
+      "cold_queries": [
+        {
+          "origin": "n2",
+          "resource": "r2",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n2",
+          "resource": "r23",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n2",
+          "resource": "r29",
+          "category": "far",
+          "nearest_owner_distance": 5
+        },
+        {
+          "origin": "n2",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n2",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n16",
+          "resource": "r16",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n16",
+          "resource": "r22",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n16",
+          "resource": "r19",
+          "category": "far",
+          "nearest_owner_distance": 5
+        },
+        {
+          "origin": "n16",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n16",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n20",
+          "resource": "r20",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n20",
+          "resource": "r8",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n20",
+          "resource": "r17",
+          "category": "far",
+          "nearest_owner_distance": 6
+        },
+        {
+          "origin": "n20",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n20",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n21",
+          "resource": "r21",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n21",
+          "resource": "r6",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n21",
+          "resource": "r10",
+          "category": "far",
+          "nearest_owner_distance": 6
+        },
+        {
+          "origin": "n21",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n21",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n29",
+          "resource": "r29",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n29",
+          "resource": "r17",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n29",
+          "resource": "r20",
+          "category": "far",
+          "nearest_owner_distance": 6
+        },
+        {
+          "origin": "n29",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 4
+        },
+        {
+          "origin": "n29",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        }
+      ],
+      "warm_workload": {
+        "hot_resources": [
+          "r1",
+          "r15",
+          "r_rep"
+        ],
+        "warmup_ttl": 16,
+        "warmup": [
+          {
+            "origin": "n5",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n7",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n10",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n24",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n5",
+            "resource": "r15",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n7",
+            "resource": "r15",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n10",
+            "resource": "r15",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n24",
+            "resource": "r15",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n5",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n7",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n10",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n24",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 4
+          }
+        ],
+        "repeated_origins": [
+          "n5",
+          "n7"
+        ],
+        "new_origins": [
+          "n4",
+          "n13",
+          "n22"
+        ],
+        "measurement": [
+          {
+            "origin": "n5",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n7",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n4",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n13",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n22",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n5",
+            "resource": "r15",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n7",
+            "resource": "r15",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n4",
+            "resource": "r15",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n13",
+            "resource": "r15",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n22",
+            "resource": "r15",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n5",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n7",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n4",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n13",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n22",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "sparse_30_s3",
+      "file": "sparse_30_s3.json",
+      "topology": "sparse",
+      "num_nodes": 30,
+      "min_neighbors": 2,
+      "max_neighbors": 4,
+      "target_avg_degree": 3,
+      "num_edges": 45,
+      "avg_degree": 3.0,
+      "min_degree": 2,
+      "max_degree": 4,
+      "diameter": 6,
+      "network_seed": 38745929,
+      "attempts": 1,
+      "replicated_resource": "r_rep",
+      "replica_holders": [
+        "n7",
+        "n22",
+        "n30"
+      ],
+      "missing_resource": "r_missing",
+      "cold_queries": [
+        {
+          "origin": "n2",
+          "resource": "r2",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n2",
+          "resource": "r10",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n2",
+          "resource": "r7",
+          "category": "far",
+          "nearest_owner_distance": 5
+        },
+        {
+          "origin": "n2",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n2",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n12",
+          "resource": "r12",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n12",
+          "resource": "r6",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n12",
+          "resource": "r20",
+          "category": "far",
+          "nearest_owner_distance": 5
+        },
+        {
+          "origin": "n12",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n12",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n14",
+          "resource": "r14",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n14",
+          "resource": "r7",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n14",
+          "resource": "r27",
+          "category": "far",
+          "nearest_owner_distance": 5
+        },
+        {
+          "origin": "n14",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n14",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n19",
+          "resource": "r19",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n19",
+          "resource": "r25",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n19",
+          "resource": "r28",
+          "category": "far",
+          "nearest_owner_distance": 5
+        },
+        {
+          "origin": "n19",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n19",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n20",
+          "resource": "r20",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n20",
+          "resource": "r11",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n20",
+          "resource": "r4",
+          "category": "far",
+          "nearest_owner_distance": 6
+        },
+        {
+          "origin": "n20",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n20",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        }
+      ],
+      "warm_workload": {
+        "hot_resources": [
+          "r2",
+          "r5",
+          "r_rep"
+        ],
+        "warmup_ttl": 16,
+        "warmup": [
+          {
+            "origin": "n1",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n6",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n27",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n29",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n1",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n6",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n27",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n29",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n1",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n6",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n27",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n29",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ],
+        "repeated_origins": [
+          "n1",
+          "n6"
+        ],
+        "new_origins": [
+          "n4",
+          "n21",
+          "n28"
+        ],
+        "measurement": [
+          {
+            "origin": "n1",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n6",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n4",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n21",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n28",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n1",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n6",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n4",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n21",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n28",
+            "resource": "r5",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n1",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n6",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n4",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n21",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n28",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "sparse_100_s1",
+      "file": "sparse_100_s1.json",
+      "topology": "sparse",
+      "num_nodes": 100,
+      "min_neighbors": 2,
+      "max_neighbors": 4,
+      "target_avg_degree": 3,
+      "num_edges": 150,
+      "avg_degree": 3.0,
+      "min_degree": 2,
+      "max_degree": 4,
+      "diameter": 9,
+      "network_seed": 1628900262,
+      "attempts": 1,
+      "replicated_resource": "r_rep",
+      "replica_holders": [
+        "n7",
+        "n14",
+        "n28",
+        "n34",
+        "n59",
+        "n67",
+        "n84",
+        "n97",
+        "n99",
+        "n100"
+      ],
+      "missing_resource": "r_missing",
+      "cold_queries": [
+        {
+          "origin": "n11",
+          "resource": "r11",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n11",
+          "resource": "r95",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n11",
+          "resource": "r71",
+          "category": "far",
+          "nearest_owner_distance": 7
+        },
+        {
+          "origin": "n11",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n11",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n13",
+          "resource": "r13",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n13",
+          "resource": "r18",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n13",
+          "resource": "r82",
+          "category": "far",
+          "nearest_owner_distance": 8
+        },
+        {
+          "origin": "n13",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n13",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n17",
+          "resource": "r17",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n17",
+          "resource": "r64",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n17",
+          "resource": "r42",
+          "category": "far",
+          "nearest_owner_distance": 7
+        },
+        {
+          "origin": "n17",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n17",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n31",
+          "resource": "r31",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n31",
+          "resource": "r34",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n31",
+          "resource": "r1",
+          "category": "far",
+          "nearest_owner_distance": 9
+        },
+        {
+          "origin": "n31",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n31",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n77",
+          "resource": "r77",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n77",
+          "resource": "r8",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n77",
+          "resource": "r31",
+          "category": "far",
+          "nearest_owner_distance": 7
+        },
+        {
+          "origin": "n77",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n77",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        }
+      ],
+      "warm_workload": {
+        "hot_resources": [
+          "r57",
+          "r63",
+          "r_rep"
+        ],
+        "warmup_ttl": 16,
+        "warmup": [
+          {
+            "origin": "n21",
+            "resource": "r57",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n47",
+            "resource": "r57",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n52",
+            "resource": "r57",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n86",
+            "resource": "r57",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n21",
+            "resource": "r63",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n47",
+            "resource": "r63",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n52",
+            "resource": "r63",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n86",
+            "resource": "r63",
+            "category": "remote",
+            "nearest_owner_distance": 6
+          },
+          {
+            "origin": "n21",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n47",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n52",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n86",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ],
+        "repeated_origins": [
+          "n21",
+          "n47"
+        ],
+        "new_origins": [
+          "n1",
+          "n62",
+          "n75"
+        ],
+        "measurement": [
+          {
+            "origin": "n21",
+            "resource": "r57",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n47",
+            "resource": "r57",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n1",
+            "resource": "r57",
+            "category": "remote",
+            "nearest_owner_distance": 6
+          },
+          {
+            "origin": "n62",
+            "resource": "r57",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n75",
+            "resource": "r57",
+            "category": "remote",
+            "nearest_owner_distance": 6
+          },
+          {
+            "origin": "n21",
+            "resource": "r63",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n47",
+            "resource": "r63",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n1",
+            "resource": "r63",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n62",
+            "resource": "r63",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n75",
+            "resource": "r63",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n21",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n47",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n1",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n62",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n75",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "sparse_100_s2",
+      "file": "sparse_100_s2.json",
+      "topology": "sparse",
+      "num_nodes": 100,
+      "min_neighbors": 2,
+      "max_neighbors": 4,
+      "target_avg_degree": 3,
+      "num_edges": 150,
+      "avg_degree": 3.0,
+      "min_degree": 2,
+      "max_degree": 4,
+      "diameter": 9,
+      "network_seed": 166765714,
+      "attempts": 1,
+      "replicated_resource": "r_rep",
+      "replica_holders": [
+        "n9",
+        "n12",
+        "n14",
+        "n29",
+        "n33",
+        "n45",
+        "n46",
+        "n48",
+        "n96",
+        "n99"
+      ],
+      "missing_resource": "r_missing",
+      "cold_queries": [
+        {
+          "origin": "n3",
+          "resource": "r3",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n3",
+          "resource": "r89",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n3",
+          "resource": "r70",
+          "category": "far",
+          "nearest_owner_distance": 8
+        },
+        {
+          "origin": "n3",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n3",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n11",
+          "resource": "r11",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n11",
+          "resource": "r31",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n11",
+          "resource": "r28",
+          "category": "far",
+          "nearest_owner_distance": 7
+        },
+        {
+          "origin": "n11",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n11",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n35",
+          "resource": "r35",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n35",
+          "resource": "r45",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n35",
+          "resource": "r21",
+          "category": "far",
+          "nearest_owner_distance": 7
+        },
+        {
+          "origin": "n35",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n35",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n41",
+          "resource": "r41",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n41",
+          "resource": "r2",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n41",
+          "resource": "r100",
+          "category": "far",
+          "nearest_owner_distance": 7
+        },
+        {
+          "origin": "n41",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n41",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n89",
+          "resource": "r89",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n89",
+          "resource": "r81",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n89",
+          "resource": "r71",
+          "category": "far",
+          "nearest_owner_distance": 7
+        },
+        {
+          "origin": "n89",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n89",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        }
+      ],
+      "warm_workload": {
+        "hot_resources": [
+          "r19",
+          "r84",
+          "r_rep"
+        ],
+        "warmup_ttl": 16,
+        "warmup": [
+          {
+            "origin": "n17",
+            "resource": "r19",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n49",
+            "resource": "r19",
+            "category": "remote",
+            "nearest_owner_distance": 6
+          },
+          {
+            "origin": "n70",
+            "resource": "r19",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n93",
+            "resource": "r19",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n17",
+            "resource": "r84",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n49",
+            "resource": "r84",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n70",
+            "resource": "r84",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n93",
+            "resource": "r84",
+            "category": "remote",
+            "nearest_owner_distance": 6
+          },
+          {
+            "origin": "n17",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n49",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n70",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n93",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ],
+        "repeated_origins": [
+          "n17",
+          "n49"
+        ],
+        "new_origins": [
+          "n7",
+          "n42",
+          "n73"
+        ],
+        "measurement": [
+          {
+            "origin": "n17",
+            "resource": "r19",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n49",
+            "resource": "r19",
+            "category": "remote",
+            "nearest_owner_distance": 6
+          },
+          {
+            "origin": "n7",
+            "resource": "r19",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n42",
+            "resource": "r19",
+            "category": "remote",
+            "nearest_owner_distance": 6
+          },
+          {
+            "origin": "n73",
+            "resource": "r19",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n17",
+            "resource": "r84",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n49",
+            "resource": "r84",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n7",
+            "resource": "r84",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n42",
+            "resource": "r84",
+            "category": "remote",
+            "nearest_owner_distance": 6
+          },
+          {
+            "origin": "n73",
+            "resource": "r84",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n17",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n49",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n7",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n42",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n73",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "sparse_100_s3",
+      "file": "sparse_100_s3.json",
+      "topology": "sparse",
+      "num_nodes": 100,
+      "min_neighbors": 2,
+      "max_neighbors": 4,
+      "target_avg_degree": 3,
+      "num_edges": 150,
+      "avg_degree": 3.0,
+      "min_degree": 2,
+      "max_degree": 4,
+      "diameter": 9,
+      "network_seed": 2711290448,
+      "attempts": 1,
+      "replicated_resource": "r_rep",
+      "replica_holders": [
+        "n20",
+        "n23",
+        "n33",
+        "n35",
+        "n43",
+        "n45",
+        "n53",
+        "n69",
+        "n95",
+        "n96"
+      ],
+      "missing_resource": "r_missing",
+      "cold_queries": [
+        {
+          "origin": "n60",
+          "resource": "r60",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n60",
+          "resource": "r64",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n60",
+          "resource": "r46",
+          "category": "far",
+          "nearest_owner_distance": 8
+        },
+        {
+          "origin": "n60",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n60",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n85",
+          "resource": "r85",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n85",
+          "resource": "r52",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n85",
+          "resource": "r72",
+          "category": "far",
+          "nearest_owner_distance": 7
+        },
+        {
+          "origin": "n85",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n85",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n89",
+          "resource": "r89",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n89",
+          "resource": "r31",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n89",
+          "resource": "r57",
+          "category": "far",
+          "nearest_owner_distance": 7
+        },
+        {
+          "origin": "n89",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n89",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n93",
+          "resource": "r93",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n93",
+          "resource": "r13",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n93",
+          "resource": "r48",
+          "category": "far",
+          "nearest_owner_distance": 7
+        },
+        {
+          "origin": "n93",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n93",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n97",
+          "resource": "r97",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n97",
+          "resource": "r16",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n97",
+          "resource": "r42",
+          "category": "far",
+          "nearest_owner_distance": 7
+        },
+        {
+          "origin": "n97",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n97",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        }
+      ],
+      "warm_workload": {
+        "hot_resources": [
+          "r78",
+          "r83",
+          "r_rep"
+        ],
+        "warmup_ttl": 16,
+        "warmup": [
+          {
+            "origin": "n47",
+            "resource": "r78",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n52",
+            "resource": "r78",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n71",
+            "resource": "r78",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n98",
+            "resource": "r78",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n47",
+            "resource": "r83",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n52",
+            "resource": "r83",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n71",
+            "resource": "r83",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n98",
+            "resource": "r83",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n47",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n52",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n71",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n98",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ],
+        "repeated_origins": [
+          "n47",
+          "n52"
+        ],
+        "new_origins": [
+          "n11",
+          "n28",
+          "n65"
+        ],
+        "measurement": [
+          {
+            "origin": "n47",
+            "resource": "r78",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n52",
+            "resource": "r78",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n11",
+            "resource": "r78",
+            "category": "remote",
+            "nearest_owner_distance": 6
+          },
+          {
+            "origin": "n28",
+            "resource": "r78",
+            "category": "remote",
+            "nearest_owner_distance": 7
+          },
+          {
+            "origin": "n65",
+            "resource": "r78",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n47",
+            "resource": "r83",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n52",
+            "resource": "r83",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n11",
+            "resource": "r83",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n28",
+            "resource": "r83",
+            "category": "remote",
+            "nearest_owner_distance": 8
+          },
+          {
+            "origin": "n65",
+            "resource": "r83",
+            "category": "remote",
+            "nearest_owner_distance": 6
+          },
+          {
+            "origin": "n47",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n52",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n11",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n28",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n65",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "dense_12_s1",
+      "file": "dense_12_s1.json",
+      "topology": "dense",
+      "num_nodes": 12,
+      "min_neighbors": 4,
+      "max_neighbors": 8,
+      "target_avg_degree": 6,
+      "num_edges": 36,
+      "avg_degree": 6.0,
+      "min_degree": 4,
+      "max_degree": 8,
+      "diameter": 2,
+      "network_seed": 1450059820,
+      "attempts": 1,
+      "replicated_resource": "r_rep",
+      "replica_holders": [
+        "n6",
+        "n12"
+      ],
+      "missing_resource": "r_missing",
+      "cold_queries": [
+        {
+          "origin": "n2",
+          "resource": "r2",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n2",
+          "resource": "r3",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n2",
+          "resource": "r11",
+          "category": "far",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n2",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n2",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n4",
+          "resource": "r4",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n4",
+          "resource": "r10",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n4",
+          "resource": "r8",
+          "category": "far",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n4",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n4",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n8",
+          "resource": "r8",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n8",
+          "resource": "r3",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n8",
+          "resource": "r4",
+          "category": "far",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n8",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n8",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n9",
+          "resource": "r9",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n9",
+          "resource": "r1",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n9",
+          "resource": "r11",
+          "category": "far",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n9",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n9",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n11",
+          "resource": "r11",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n11",
+          "resource": "r12",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n11",
+          "resource": "r9",
+          "category": "far",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n11",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n11",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        }
+      ],
+      "warm_workload": {
+        "hot_resources": [
+          "r1",
+          "r7",
+          "r_rep"
+        ],
+        "warmup_ttl": 16,
+        "warmup": [
+          {
+            "origin": "n2",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n5",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n9",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n10",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n2",
+            "resource": "r7",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n5",
+            "resource": "r7",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n9",
+            "resource": "r7",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n10",
+            "resource": "r7",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n2",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n5",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n9",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n10",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          }
+        ],
+        "repeated_origins": [
+          "n2",
+          "n5"
+        ],
+        "new_origins": [
+          "n3",
+          "n8",
+          "n11"
+        ],
+        "measurement": [
+          {
+            "origin": "n2",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n5",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n3",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n8",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n11",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n2",
+            "resource": "r7",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n5",
+            "resource": "r7",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n3",
+            "resource": "r7",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n8",
+            "resource": "r7",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n11",
+            "resource": "r7",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n2",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n5",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n3",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n8",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n11",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "dense_12_s2",
+      "file": "dense_12_s2.json",
+      "topology": "dense",
+      "num_nodes": 12,
+      "min_neighbors": 4,
+      "max_neighbors": 8,
+      "target_avg_degree": 6,
+      "num_edges": 36,
+      "avg_degree": 6.0,
+      "min_degree": 5,
+      "max_degree": 8,
+      "diameter": 2,
+      "network_seed": 483952961,
+      "attempts": 1,
+      "replicated_resource": "r_rep",
+      "replica_holders": [
+        "n5",
+        "n11"
+      ],
+      "missing_resource": "r_missing",
+      "cold_queries": [
+        {
+          "origin": "n1",
+          "resource": "r1",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n1",
+          "resource": "r10",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n1",
+          "resource": "r12",
+          "category": "far",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n1",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n1",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n3",
+          "resource": "r3",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n3",
+          "resource": "r7",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n3",
+          "resource": "r2",
+          "category": "far",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n3",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n3",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n4",
+          "resource": "r4",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n4",
+          "resource": "r10",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n4",
+          "resource": "r10",
+          "category": "far",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n4",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n4",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n7",
+          "resource": "r7",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n7",
+          "resource": "r10",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n7",
+          "resource": "r8",
+          "category": "far",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n7",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n7",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n10",
+          "resource": "r10",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n10",
+          "resource": "r11",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n10",
+          "resource": "r9",
+          "category": "far",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n10",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n10",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        }
+      ],
+      "warm_workload": {
+        "hot_resources": [
+          "r2",
+          "r12",
+          "r_rep"
+        ],
+        "warmup_ttl": 16,
+        "warmup": [
+          {
+            "origin": "n1",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n4",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n7",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n10",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n1",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n4",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n7",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n10",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n1",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n4",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n7",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n10",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          }
+        ],
+        "repeated_origins": [
+          "n1",
+          "n4"
+        ],
+        "new_origins": [
+          "n3",
+          "n6",
+          "n8"
+        ],
+        "measurement": [
+          {
+            "origin": "n1",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n4",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n3",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n6",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n8",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n1",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n4",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n3",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n6",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n8",
+            "resource": "r12",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n1",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n4",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n3",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n6",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n8",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "dense_12_s3",
+      "file": "dense_12_s3.json",
+      "topology": "dense",
+      "num_nodes": 12,
+      "min_neighbors": 4,
+      "max_neighbors": 8,
+      "target_avg_degree": 6,
+      "num_edges": 36,
+      "avg_degree": 6.0,
+      "min_degree": 5,
+      "max_degree": 7,
+      "diameter": 2,
+      "network_seed": 3740053043,
+      "attempts": 1,
+      "replicated_resource": "r_rep",
+      "replica_holders": [
+        "n4",
+        "n6"
+      ],
+      "missing_resource": "r_missing",
+      "cold_queries": [
+        {
+          "origin": "n2",
+          "resource": "r2",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n2",
+          "resource": "r8",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n2",
+          "resource": "r12",
+          "category": "far",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n2",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n2",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n3",
+          "resource": "r3",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n3",
+          "resource": "r1",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n3",
+          "resource": "r5",
+          "category": "far",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n3",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n3",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n7",
+          "resource": "r7",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n7",
+          "resource": "r12",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n7",
+          "resource": "r8",
+          "category": "far",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n7",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n7",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n10",
+          "resource": "r10",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n10",
+          "resource": "r3",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n10",
+          "resource": "r11",
+          "category": "far",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n10",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n10",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n12",
+          "resource": "r12",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n12",
+          "resource": "r6",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n12",
+          "resource": "r4",
+          "category": "far",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n12",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n12",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        }
+      ],
+      "warm_workload": {
+        "hot_resources": [
+          "r1",
+          "r2",
+          "r_rep"
+        ],
+        "warmup_ttl": 16,
+        "warmup": [
+          {
+            "origin": "n5",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n8",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n10",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n11",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n5",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n8",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n10",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n11",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n5",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n8",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n10",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n11",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          }
+        ],
+        "repeated_origins": [
+          "n5",
+          "n8"
+        ],
+        "new_origins": [
+          "n7",
+          "n9",
+          "n12"
+        ],
+        "measurement": [
+          {
+            "origin": "n5",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n8",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n7",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n9",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n12",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n5",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n8",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n7",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n9",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n12",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n5",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n8",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n7",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n9",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n12",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "dense_30_s1",
+      "file": "dense_30_s1.json",
+      "topology": "dense",
+      "num_nodes": 30,
+      "min_neighbors": 4,
+      "max_neighbors": 8,
+      "target_avg_degree": 6,
+      "num_edges": 90,
+      "avg_degree": 6.0,
+      "min_degree": 4,
+      "max_degree": 8,
+      "diameter": 4,
+      "network_seed": 2434429319,
+      "attempts": 1,
+      "replicated_resource": "r_rep",
+      "replica_holders": [
+        "n13",
+        "n21",
+        "n22"
+      ],
+      "missing_resource": "r_missing",
+      "cold_queries": [
+        {
+          "origin": "n4",
+          "resource": "r4",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n4",
+          "resource": "r22",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n4",
+          "resource": "r10",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n4",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n4",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n8",
+          "resource": "r8",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n8",
+          "resource": "r4",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n8",
+          "resource": "r19",
+          "category": "far",
+          "nearest_owner_distance": 4
+        },
+        {
+          "origin": "n8",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n8",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n10",
+          "resource": "r10",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n10",
+          "resource": "r13",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n10",
+          "resource": "r9",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n10",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n10",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n15",
+          "resource": "r15",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n15",
+          "resource": "r11",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n15",
+          "resource": "r6",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n15",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n15",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n29",
+          "resource": "r29",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n29",
+          "resource": "r1",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n29",
+          "resource": "r2",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n29",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n29",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        }
+      ],
+      "warm_workload": {
+        "hot_resources": [
+          "r19",
+          "r27",
+          "r_rep"
+        ],
+        "warmup_ttl": 16,
+        "warmup": [
+          {
+            "origin": "n11",
+            "resource": "r19",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n14",
+            "resource": "r19",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n18",
+            "resource": "r19",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n26",
+            "resource": "r19",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n11",
+            "resource": "r27",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n14",
+            "resource": "r27",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n18",
+            "resource": "r27",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n26",
+            "resource": "r27",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n11",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n14",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n18",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n26",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ],
+        "repeated_origins": [
+          "n11",
+          "n14"
+        ],
+        "new_origins": [
+          "n2",
+          "n3",
+          "n28"
+        ],
+        "measurement": [
+          {
+            "origin": "n11",
+            "resource": "r19",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n14",
+            "resource": "r19",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n2",
+            "resource": "r19",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n3",
+            "resource": "r19",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n28",
+            "resource": "r19",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n11",
+            "resource": "r27",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n14",
+            "resource": "r27",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n2",
+            "resource": "r27",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n3",
+            "resource": "r27",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n28",
+            "resource": "r27",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n11",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n14",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n2",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n3",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n28",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "dense_30_s2",
+      "file": "dense_30_s2.json",
+      "topology": "dense",
+      "num_nodes": 30,
+      "min_neighbors": 4,
+      "max_neighbors": 8,
+      "target_avg_degree": 6,
+      "num_edges": 90,
+      "avg_degree": 6.0,
+      "min_degree": 4,
+      "max_degree": 8,
+      "diameter": 4,
+      "network_seed": 3854662318,
+      "attempts": 1,
+      "replicated_resource": "r_rep",
+      "replica_holders": [
+        "n17",
+        "n22",
+        "n26"
+      ],
+      "missing_resource": "r_missing",
+      "cold_queries": [
+        {
+          "origin": "n1",
+          "resource": "r1",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n1",
+          "resource": "r20",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n1",
+          "resource": "r6",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n1",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n1",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n3",
+          "resource": "r3",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n3",
+          "resource": "r25",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n3",
+          "resource": "r24",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n3",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n3",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n5",
+          "resource": "r5",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n5",
+          "resource": "r1",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n5",
+          "resource": "r21",
+          "category": "far",
+          "nearest_owner_distance": 4
+        },
+        {
+          "origin": "n5",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n5",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n13",
+          "resource": "r13",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n13",
+          "resource": "r19",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n13",
+          "resource": "r26",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n13",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n13",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n30",
+          "resource": "r30",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n30",
+          "resource": "r28",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n30",
+          "resource": "r20",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n30",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n30",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        }
+      ],
+      "warm_workload": {
+        "hot_resources": [
+          "r1",
+          "r2",
+          "r_rep"
+        ],
+        "warmup_ttl": 16,
+        "warmup": [
+          {
+            "origin": "n7",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n15",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n16",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n30",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n7",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n15",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n16",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n30",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n7",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n15",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n16",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n30",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          }
+        ],
+        "repeated_origins": [
+          "n7",
+          "n15"
+        ],
+        "new_origins": [
+          "n3",
+          "n27",
+          "n29"
+        ],
+        "measurement": [
+          {
+            "origin": "n7",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n15",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n3",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n27",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n29",
+            "resource": "r1",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n7",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n15",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n3",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n27",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n29",
+            "resource": "r2",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n7",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n15",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n3",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n27",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n29",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "dense_30_s3",
+      "file": "dense_30_s3.json",
+      "topology": "dense",
+      "num_nodes": 30,
+      "min_neighbors": 4,
+      "max_neighbors": 8,
+      "target_avg_degree": 6,
+      "num_edges": 90,
+      "avg_degree": 6.0,
+      "min_degree": 4,
+      "max_degree": 8,
+      "diameter": 4,
+      "network_seed": 2471509962,
+      "attempts": 1,
+      "replicated_resource": "r_rep",
+      "replica_holders": [
+        "n5",
+        "n9",
+        "n21"
+      ],
+      "missing_resource": "r_missing",
+      "cold_queries": [
+        {
+          "origin": "n7",
+          "resource": "r7",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n7",
+          "resource": "r6",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n7",
+          "resource": "r9",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n7",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n7",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n19",
+          "resource": "r19",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n19",
+          "resource": "r15",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n19",
+          "resource": "r6",
+          "category": "far",
+          "nearest_owner_distance": 4
+        },
+        {
+          "origin": "n19",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n19",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n23",
+          "resource": "r23",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n23",
+          "resource": "r15",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n23",
+          "resource": "r2",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n23",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n23",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n27",
+          "resource": "r27",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n27",
+          "resource": "r7",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n27",
+          "resource": "r22",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n27",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n27",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n28",
+          "resource": "r28",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n28",
+          "resource": "r26",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n28",
+          "resource": "r24",
+          "category": "far",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n28",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n28",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        }
+      ],
+      "warm_workload": {
+        "hot_resources": [
+          "r18",
+          "r27",
+          "r_rep"
+        ],
+        "warmup_ttl": 16,
+        "warmup": [
+          {
+            "origin": "n1",
+            "resource": "r18",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n4",
+            "resource": "r18",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n7",
+            "resource": "r18",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n25",
+            "resource": "r18",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n1",
+            "resource": "r27",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n4",
+            "resource": "r27",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n7",
+            "resource": "r27",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n25",
+            "resource": "r27",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n1",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n4",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n7",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n25",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ],
+        "repeated_origins": [
+          "n1",
+          "n4"
+        ],
+        "new_origins": [
+          "n14",
+          "n20",
+          "n26"
+        ],
+        "measurement": [
+          {
+            "origin": "n1",
+            "resource": "r18",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n4",
+            "resource": "r18",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n14",
+            "resource": "r18",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n20",
+            "resource": "r18",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n26",
+            "resource": "r18",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n1",
+            "resource": "r27",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n4",
+            "resource": "r27",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n14",
+            "resource": "r27",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n20",
+            "resource": "r27",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n26",
+            "resource": "r27",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n1",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n4",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n14",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n20",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n26",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "dense_100_s1",
+      "file": "dense_100_s1.json",
+      "topology": "dense",
+      "num_nodes": 100,
+      "min_neighbors": 4,
+      "max_neighbors": 8,
+      "target_avg_degree": 6,
+      "num_edges": 300,
+      "avg_degree": 6.0,
+      "min_degree": 4,
+      "max_degree": 8,
+      "diameter": 5,
+      "network_seed": 4239746154,
+      "attempts": 1,
+      "replicated_resource": "r_rep",
+      "replica_holders": [
+        "n6",
+        "n32",
+        "n40",
+        "n42",
+        "n51",
+        "n62",
+        "n68",
+        "n87",
+        "n89",
+        "n100"
+      ],
+      "missing_resource": "r_missing",
+      "cold_queries": [
+        {
+          "origin": "n17",
+          "resource": "r17",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n17",
+          "resource": "r35",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n17",
+          "resource": "r71",
+          "category": "far",
+          "nearest_owner_distance": 4
+        },
+        {
+          "origin": "n17",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n17",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n18",
+          "resource": "r18",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n18",
+          "resource": "r7",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n18",
+          "resource": "r40",
+          "category": "far",
+          "nearest_owner_distance": 5
+        },
+        {
+          "origin": "n18",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n18",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n29",
+          "resource": "r29",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n29",
+          "resource": "r6",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n29",
+          "resource": "r4",
+          "category": "far",
+          "nearest_owner_distance": 4
+        },
+        {
+          "origin": "n29",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n29",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n54",
+          "resource": "r54",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n54",
+          "resource": "r89",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n54",
+          "resource": "r97",
+          "category": "far",
+          "nearest_owner_distance": 5
+        },
+        {
+          "origin": "n54",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n54",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n74",
+          "resource": "r74",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n74",
+          "resource": "r90",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n74",
+          "resource": "r99",
+          "category": "far",
+          "nearest_owner_distance": 5
+        },
+        {
+          "origin": "n74",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n74",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        }
+      ],
+      "warm_workload": {
+        "hot_resources": [
+          "r35",
+          "r39",
+          "r_rep"
+        ],
+        "warmup_ttl": 16,
+        "warmup": [
+          {
+            "origin": "n9",
+            "resource": "r35",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n45",
+            "resource": "r35",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n53",
+            "resource": "r35",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n57",
+            "resource": "r35",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n9",
+            "resource": "r39",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n45",
+            "resource": "r39",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n53",
+            "resource": "r39",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n57",
+            "resource": "r39",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n9",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n45",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n53",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n57",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ],
+        "repeated_origins": [
+          "n9",
+          "n45"
+        ],
+        "new_origins": [
+          "n11",
+          "n15",
+          "n84"
+        ],
+        "measurement": [
+          {
+            "origin": "n9",
+            "resource": "r35",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n45",
+            "resource": "r35",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n11",
+            "resource": "r35",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n15",
+            "resource": "r35",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n84",
+            "resource": "r35",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n9",
+            "resource": "r39",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n45",
+            "resource": "r39",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n11",
+            "resource": "r39",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n15",
+            "resource": "r39",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n84",
+            "resource": "r39",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n9",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n45",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n11",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n15",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n84",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "dense_100_s2",
+      "file": "dense_100_s2.json",
+      "topology": "dense",
+      "num_nodes": 100,
+      "min_neighbors": 4,
+      "max_neighbors": 8,
+      "target_avg_degree": 6,
+      "num_edges": 300,
+      "avg_degree": 6.0,
+      "min_degree": 4,
+      "max_degree": 8,
+      "diameter": 5,
+      "network_seed": 2640499537,
+      "attempts": 1,
+      "replicated_resource": "r_rep",
+      "replica_holders": [
+        "n23",
+        "n25",
+        "n27",
+        "n40",
+        "n55",
+        "n67",
+        "n74",
+        "n75",
+        "n77",
+        "n93"
+      ],
+      "missing_resource": "r_missing",
+      "cold_queries": [
+        {
+          "origin": "n5",
+          "resource": "r5",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n5",
+          "resource": "r40",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n5",
+          "resource": "r62",
+          "category": "far",
+          "nearest_owner_distance": 5
+        },
+        {
+          "origin": "n5",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n5",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n11",
+          "resource": "r11",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n11",
+          "resource": "r21",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n11",
+          "resource": "r88",
+          "category": "far",
+          "nearest_owner_distance": 4
+        },
+        {
+          "origin": "n11",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n11",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n34",
+          "resource": "r34",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n34",
+          "resource": "r15",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n34",
+          "resource": "r17",
+          "category": "far",
+          "nearest_owner_distance": 4
+        },
+        {
+          "origin": "n34",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n34",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n78",
+          "resource": "r78",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n78",
+          "resource": "r56",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n78",
+          "resource": "r3",
+          "category": "far",
+          "nearest_owner_distance": 5
+        },
+        {
+          "origin": "n78",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n78",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n91",
+          "resource": "r91",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n91",
+          "resource": "r32",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n91",
+          "resource": "r70",
+          "category": "far",
+          "nearest_owner_distance": 5
+        },
+        {
+          "origin": "n91",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n91",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        }
+      ],
+      "warm_workload": {
+        "hot_resources": [
+          "r24",
+          "r51",
+          "r_rep"
+        ],
+        "warmup_ttl": 16,
+        "warmup": [
+          {
+            "origin": "n31",
+            "resource": "r24",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n53",
+            "resource": "r24",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n78",
+            "resource": "r24",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n84",
+            "resource": "r24",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n31",
+            "resource": "r51",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n53",
+            "resource": "r51",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n78",
+            "resource": "r51",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n84",
+            "resource": "r51",
+            "category": "remote",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n31",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n53",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n78",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n84",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ],
+        "repeated_origins": [
+          "n31",
+          "n53"
+        ],
+        "new_origins": [
+          "n18",
+          "n73",
+          "n95"
+        ],
+        "measurement": [
+          {
+            "origin": "n31",
+            "resource": "r24",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n53",
+            "resource": "r24",
+            "category": "remote",
+            "nearest_owner_distance": 5
+          },
+          {
+            "origin": "n18",
+            "resource": "r24",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n73",
+            "resource": "r24",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n95",
+            "resource": "r24",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n31",
+            "resource": "r51",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n53",
+            "resource": "r51",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n18",
+            "resource": "r51",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n73",
+            "resource": "r51",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n95",
+            "resource": "r51",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n31",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n53",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n18",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n73",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n95",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "dense_100_s3",
+      "file": "dense_100_s3.json",
+      "topology": "dense",
+      "num_nodes": 100,
+      "min_neighbors": 4,
+      "max_neighbors": 8,
+      "target_avg_degree": 6,
+      "num_edges": 300,
+      "avg_degree": 6.0,
+      "min_degree": 4,
+      "max_degree": 8,
+      "diameter": 5,
+      "network_seed": 530075318,
+      "attempts": 1,
+      "replicated_resource": "r_rep",
+      "replica_holders": [
+        "n5",
+        "n7",
+        "n34",
+        "n43",
+        "n52",
+        "n64",
+        "n71",
+        "n75",
+        "n95",
+        "n97"
+      ],
+      "missing_resource": "r_missing",
+      "cold_queries": [
+        {
+          "origin": "n13",
+          "resource": "r13",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n13",
+          "resource": "r66",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n13",
+          "resource": "r77",
+          "category": "far",
+          "nearest_owner_distance": 5
+        },
+        {
+          "origin": "n13",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n13",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n17",
+          "resource": "r17",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n17",
+          "resource": "r11",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n17",
+          "resource": "r23",
+          "category": "far",
+          "nearest_owner_distance": 4
+        },
+        {
+          "origin": "n17",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 1
+        },
+        {
+          "origin": "n17",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n23",
+          "resource": "r23",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n23",
+          "resource": "r1",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n23",
+          "resource": "r73",
+          "category": "far",
+          "nearest_owner_distance": 4
+        },
+        {
+          "origin": "n23",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n23",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n56",
+          "resource": "r56",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n56",
+          "resource": "r44",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n56",
+          "resource": "r90",
+          "category": "far",
+          "nearest_owner_distance": 4
+        },
+        {
+          "origin": "n56",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n56",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        },
+        {
+          "origin": "n73",
+          "resource": "r73",
+          "category": "local",
+          "nearest_owner_distance": 0
+        },
+        {
+          "origin": "n73",
+          "resource": "r98",
+          "category": "near",
+          "nearest_owner_distance": 2
+        },
+        {
+          "origin": "n73",
+          "resource": "r57",
+          "category": "far",
+          "nearest_owner_distance": 5
+        },
+        {
+          "origin": "n73",
+          "resource": "r_rep",
+          "category": "replicated",
+          "nearest_owner_distance": 3
+        },
+        {
+          "origin": "n73",
+          "resource": "r_missing",
+          "category": "nonexistent",
+          "nearest_owner_distance": null
+        }
+      ],
+      "warm_workload": {
+        "hot_resources": [
+          "r13",
+          "r40",
+          "r_rep"
+        ],
+        "warmup_ttl": 16,
+        "warmup": [
+          {
+            "origin": "n46",
+            "resource": "r13",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n92",
+            "resource": "r13",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n93",
+            "resource": "r13",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n98",
+            "resource": "r13",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n46",
+            "resource": "r40",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n92",
+            "resource": "r40",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n93",
+            "resource": "r40",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n98",
+            "resource": "r40",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n46",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n92",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n93",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 1
+          },
+          {
+            "origin": "n98",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ],
+        "repeated_origins": [
+          "n46",
+          "n92"
+        ],
+        "new_origins": [
+          "n14",
+          "n66",
+          "n79"
+        ],
+        "measurement": [
+          {
+            "origin": "n46",
+            "resource": "r13",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n92",
+            "resource": "r13",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n14",
+            "resource": "r13",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n66",
+            "resource": "r13",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n79",
+            "resource": "r13",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n46",
+            "resource": "r40",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n92",
+            "resource": "r40",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n14",
+            "resource": "r40",
+            "category": "remote",
+            "nearest_owner_distance": 4
+          },
+          {
+            "origin": "n66",
+            "resource": "r40",
+            "category": "remote",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n79",
+            "resource": "r40",
+            "category": "remote",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n46",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n92",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n14",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          },
+          {
+            "origin": "n66",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 3
+          },
+          {
+            "origin": "n79",
+            "resource": "r_rep",
+            "category": "replicated",
+            "nearest_owner_distance": 2
+          }
+        ]
+      }
+    }
+  ]
+}

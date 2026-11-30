@@ -17,10 +17,12 @@ p2p = "p2p.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
+experiments = ["pandas>=2.2", "matplotlib>=3.8"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-ra"

@@ -1,0 +1,280 @@
+{
+  "generated_at": "2026-11-30T21:50:38+00:00",
+  "command": "python -m experiments.run --trials 30",
+  "elapsed_seconds": 11.2,
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.11-76070011-generic-x86_64-with-glibc2.39",
+    "networkx": "3.7",
+    "p2p-search-simulator": "0.1.0"
+  },
+  "parameters": {
+    "trials": 30,
+    "base_seed": 2026,
+    "ttls": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "algorithms": [
+      "flooding",
+      "informed_flooding",
+      "random_walk",
+      "informed_random_walk"
+    ],
+    "stochastic_algorithms": [
+      "informed_random_walk",
+      "random_walk"
+    ],
+    "walk_seed_scheme": "derive_seed(base_seed, experimento, configuração, consulta|TTL, repetição[, fase]) — igual para random_walk e informed_random_walk",
+    "generator_base_seed": 2026
+  },
+  "protocols": {
+    "E1_cold": "rede nova com caches vazios a cada busca; consultas fixas por configuração (local, near, far, replicated, nonexistent); determinísticos 1x, passeios `trials`x",
+    "E2_warm": "por (configuração, TTL de medição, algoritmo, repetição): rede nova, aquecimento com TTL 16 e depois sequência de medição com caches preservados; básicos não aprendem"
+  },
+  "rows": {
+    "total": 270816,
+    "E1_cold/measurement": 130200,
+    "E2_warm/warmup": 62496,
+    "E2_warm/measurement": 78120
+  },
+  "outputs": {
+    "searches_csv": "results/raw/searches.csv",
+    "searches_sha256": "ccfb655dae8ddd2b4d84a669988d72f8124220fed180125fba6c85dfe571ffb9"
+  },
+  "configs": [
+    {
+      "name": "ring_12",
+      "file": "configs/benchmark/ring_12.json",
+      "sha256": "2518c467c28a191300a690c6258212e3849e4e4d244f9648e6135544292205cc",
+      "topology": "ring",
+      "num_nodes": 12,
+      "num_edges": 12,
+      "avg_degree": 2.0,
+      "diameter": 6,
+      "network_seed": 1861759300
+    },
+    {
+      "name": "ring_30",
+      "file": "configs/benchmark/ring_30.json",
+      "sha256": "f6f32c14918917ed294b2916110822d75b0afc7fb55bdb76414c777db6e1c26e",
+      "topology": "ring",
+      "num_nodes": 30,
+      "num_edges": 30,
+      "avg_degree": 2.0,
+      "diameter": 15,
+      "network_seed": 77817925
+    },
+    {
+      "name": "ring_100",
+      "file": "configs/benchmark/ring_100.json",
+      "sha256": "2671283ae5e0d6d72129f106e682899f98f506db6147b085468c402d9b5662a4",
+      "topology": "ring",
+      "num_nodes": 100,
+      "num_edges": 100,
+      "avg_degree": 2.0,
+      "diameter": 50,
+      "network_seed": 684545200
+    },
+    {
+      "name": "sparse_12_s1",
+      "file": "configs/benchmark/sparse_12_s1.json",
+      "sha256": "2c3f52e4de0c727e631c8b1cbf3b25a2495d21ca19be52eae8b5d0facdd92275",
+      "topology": "sparse",
+      "num_nodes": 12,
+      "num_edges": 18,
+      "avg_degree": 3.0,
+      "diameter": 4,
+      "network_seed": 3015258921
+    },
+    {
+      "name": "sparse_12_s2",
+      "file": "configs/benchmark/sparse_12_s2.json",
+      "sha256": "2388a85c12c7095a2970085789078e5b098c33fbce493a743d22e0aa69ff1197",
+      "topology": "sparse",
+      "num_nodes": 12,
+      "num_edges": 18,
+      "avg_degree": 3.0,
+      "diameter": 4,
+      "network_seed": 2086902337
+    },
+    {
+      "name": "sparse_12_s3",
+      "file": "configs/benchmark/sparse_12_s3.json",
+      "sha256": "9e79864b76ce992b8bcbd24338073d3fcd2528f4833f9a510a52e7ec7d36488c",
+      "topology": "sparse",
+      "num_nodes": 12,
+      "num_edges": 18,
+      "avg_degree": 3.0,
+      "diameter": 4,
+      "network_seed": 315129903
+    },
+    {
+      "name": "sparse_30_s1",
+      "file": "configs/benchmark/sparse_30_s1.json",
+      "sha256": "193ea5d79c8777205f09ee3970ea34d0a770d7d2e9da9616ebf58357affcf983",
+      "topology": "sparse",
+      "num_nodes": 30,
+      "num_edges": 45,
+      "avg_degree": 3.0,
+      "diameter": 6,
+      "network_seed": 2421691953
+    },
+    {
+      "name": "sparse_30_s2",
+      "file": "configs/benchmark/sparse_30_s2.json",
+      "sha256": "2f73e93bd1a31cd9c4260442635ab6971fa902c67c68cdef543640a4adcd4fb3",
+      "topology": "sparse",
+      "num_nodes": 30,
+      "num_edges": 45,
+      "avg_degree": 3.0,
+      "diameter": 6,
+      "network_seed": 3053820972
+    },
+    {
+      "name": "sparse_30_s3",
+      "file": "configs/benchmark/sparse_30_s3.json",
+      "sha256": "14ad24e5b73691411ec72578b62e0e77f07247ac026789944b8ea3c304a3389a",
+      "topology": "sparse",
+      "num_nodes": 30,
+      "num_edges": 45,
+      "avg_degree": 3.0,
+      "diameter": 6,
+      "network_seed": 38745929
+    },
+    {
+      "name": "sparse_100_s1",
+      "file": "configs/benchmark/sparse_100_s1.json",
+      "sha256": "95b5dd37dee783de8f99270202f43af797e69b996435b970d660157f7c014d0e",
+      "topology": "sparse",
+      "num_nodes": 100,
+      "num_edges": 150,
+      "avg_degree": 3.0,
+      "diameter": 9,
+      "network_seed": 1628900262
+    },
+    {
+      "name": "sparse_100_s2",
+      "file": "configs/benchmark/sparse_100_s2.json",
+      "sha256": "eb24e53a76002859fa92f75cb3d92d94751718988e2badebaacc277e6c80002d",
+      "topology": "sparse",
+      "num_nodes": 100,
+      "num_edges": 150,
+      "avg_degree": 3.0,
+      "diameter": 9,
+      "network_seed": 166765714
+    },
+    {
+      "name": "sparse_100_s3",
+      "file": "configs/benchmark/sparse_100_s3.json",
+      "sha256": "9e8c41d2adac8b8efb5832a72dbe33a377ea9a37c90c13a4a2b0c472f4693c51",
+      "topology": "sparse",
+      "num_nodes": 100,
+      "num_edges": 150,
+      "avg_degree": 3.0,
+      "diameter": 9,
+      "network_seed": 2711290448
+    },
+    {
+      "name": "dense_12_s1",
+      "file": "configs/benchmark/dense_12_s1.json",
+      "sha256": "89ce53c3b3c611ffde3c87d26b0375b11b618f256f6131da8612763f847c6034",
+      "topology": "dense",
+      "num_nodes": 12,
+      "num_edges": 36,
+      "avg_degree": 6.0,
+      "diameter": 2,
+      "network_seed": 1450059820
+    },
+    {
+      "name": "dense_12_s2",
+      "file": "configs/benchmark/dense_12_s2.json",
+      "sha256": "54cf2c7cb79af4adea3617ea95c063009648264f275923ef939bd8ccd04887be",
+      "topology": "dense",
+      "num_nodes": 12,
+      "num_edges": 36,
+      "avg_degree": 6.0,
+      "diameter": 2,
+      "network_seed": 483952961
+    },
+    {
+      "name": "dense_12_s3",
+      "file": "configs/benchmark/dense_12_s3.json",
+      "sha256": "ac24e474c807dfbcf09f49c06b8adc95541ff1620e177a3eb07528733ef7702e",
+      "topology": "dense",
+      "num_nodes": 12,
+      "num_edges": 36,
+      "avg_degree": 6.0,
+      "diameter": 2,
+      "network_seed": 3740053043
+    },
+    {
+      "name": "dense_30_s1",
+      "file": "configs/benchmark/dense_30_s1.json",
+      "sha256": "1ba960822a812cf12fd569bfa8e68fc67847e2b731492f33889246a46613ec44",
+      "topology": "dense",
+      "num_nodes": 30,
+      "num_edges": 90,
+      "avg_degree": 6.0,
+      "diameter": 4,
+      "network_seed": 2434429319
+    },
+    {
+      "name": "dense_30_s2",
+      "file": "configs/benchmark/dense_30_s2.json",
+      "sha256": "f37e8e6e1298b8f1bae8bc17ddc27aec04db538feee0cb0d2a6998196340b66d",
+      "topology": "dense",
+      "num_nodes": 30,
+      "num_edges": 90,
+      "avg_degree": 6.0,
+      "diameter": 4,
+      "network_seed": 3854662318
+    },
+    {
+      "name": "dense_30_s3",
+      "file": "configs/benchmark/dense_30_s3.json",
+      "sha256": "22af119d093406ed241af5750436e389c6ead3de9aab6162223d67feee210d6c",
+      "topology": "dense",
+      "num_nodes": 30,
+      "num_edges": 90,
+      "avg_degree": 6.0,
+      "diameter": 4,
+      "network_seed": 2471509962
+    },
+    {
+      "name": "dense_100_s1",
+      "file": "configs/benchmark/dense_100_s1.json",
+      "sha256": "c264c240fba7c83dd6ac9cb0e7ae57921881e751ac6f012ee9770eb3f29b5904",
+      "topology": "dense",
+      "num_nodes": 100,
+      "num_edges": 300,
+      "avg_degree": 6.0,
+      "diameter": 5,
+      "network_seed": 4239746154
+    },
+    {
+      "name": "dense_100_s2",
+      "file": "configs/benchmark/dense_100_s2.json",
+      "sha256": "58d5034228b44ac9bcde7822cfa9a5807bc8f2fd3beed50ae5d5adb5e9358aee",
+      "topology": "dense",
+      "num_nodes": 100,
+      "num_edges": 300,
+      "avg_degree": 6.0,
+      "diameter": 5,
+      "network_seed": 2640499537
+    },
+    {
+      "name": "dense_100_s3",
+      "file": "configs/benchmark/dense_100_s3.json",
+      "sha256": "fc195dac14dc4e4ce6585db5b9eb496b87989f7b992cc7c619e2e33bcc7cf54b",
+      "topology": "dense",
+      "num_nodes": 100,
+      "num_edges": 300,
+      "avg_degree": 6.0,
+      "diameter": 5,
+      "network_seed": 530075318
+    }
+  ]
+}
