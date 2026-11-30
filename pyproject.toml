@@ -12,6 +12,9 @@ dependencies = [
     "networkx>=3.2",
 ]
 
+[project.scripts]
+p2p = "p2p.cli:main"
+
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
 
