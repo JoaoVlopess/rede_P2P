@@ -1,0 +1,26 @@
+# Ambiente
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Ferramentas
+.pytest_cache/
+.coverage
+htmlcov/
+.streamlit/secrets.toml
+
+# Editores / SO
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Temporários
+*.tmp
+*.log
