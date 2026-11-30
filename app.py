@@ -3,27 +3,27 @@
     streamlit run app.py
 
 Usa o mesmo núcleo da CLI: carrega e valida um JSON, mostra a rede, executa
-buscas com o `Simulator` e anima o log de eventos registrado. A animação só
-reproduz o log; não executa a busca novamente.
+buscas com o `Simulator` e anima o log de eventos registrado. A animação roda
+no navegador e só reproduz o log; não executa a busca novamente.
 """
 
 from __future__ import annotations
 
-import time
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 from p2p.config import ConfigError, config_from_json, load_config
 from p2p.models import Algorithm
 from p2p.network import Network
 from p2p.simulator import SearchInputError, Simulator
-from p2p.visualization import figure, layout, replay
+from p2p.visualization import animation_html, figure, layout, replay
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_DIRS = [ROOT / "configs", ROOT / "configs" / "benchmark", ROOT / "configs" / "invalid"]
-SPEEDS = {"0,5×": 1.2, "1×": 0.6, "2×": 0.3, "4×": 0.12}
+ANIM_HEIGHT = 560
 
 
 def natural(node_id: str):
@@ -53,14 +53,14 @@ def load_network(source: str, text: str | None = None) -> None:
         pos=layout(network),
         result=None,
         frames=None,
-        step=0,
+        anim_html=None,
         load_error=None,
     )
 
 
 def init_state() -> None:
     if "network" not in st.session_state:
-        st.session_state.update(load_error=None, playing=False)
+        st.session_state.update(load_error=None)
         load_network("configs/demo_6.json")
 
 
@@ -120,8 +120,12 @@ if run:
     except (SearchInputError, ValueError) as exc:
         st.sidebar.error(f"Parâmetro inválido: {exc}")
     else:
-        frames = replay(result)
-        state.update(result=result, frames=frames, step=len(frames) - 1, playing=False)
+        # O HTML da animação é gerado uma vez por busca; a reprodução acontece no navegador.
+        state.update(
+            result=result,
+            frames=replay(result),
+            anim_html=animation_html(network, state.pos, result, height=ANIM_HEIGHT),
+        )
 
 st.title("Busca em redes P2P não estruturadas")
 result = state.result
@@ -145,43 +149,19 @@ else:
     m[4].metric("Duplicatas / cache hits", f"{result.duplicate_queries} / {result.cache_hits}")
 
     frames = state.frames
-    last = len(frames) - 1
-    c = st.columns([1, 1, 1, 1, 1, 2])
-    if c[0].button("⏮ Início"):
-        state.step, state.playing = 0, False
-    if c[1].button("◀ Voltar"):
-        state.step, state.playing = max(0, state.step - 1), False
-    if c[2].button("Avançar ▶"):
-        state.step, state.playing = min(last, state.step + 1), False
-    if c[3].button("Fim ⏭"):
-        state.step, state.playing = last, False
-    if c[4].button("⏸ Pausar" if state.playing else "▶ Reproduzir", type="primary"):
-        state.playing = not state.playing
-        if state.playing and state.step >= last:
-            state.step = 0
-    speed = c[5].select_slider("Velocidade", list(SPEEDS), value="1×", label_visibility="collapsed")
+    st.caption(
+        "A animação começa sozinha: cada bolinha é uma mensagem andando pela rede, na ordem em que foi entregue "
+        "(azul = QUERY pela aresta; laranja = RESPONSE direta). Use ▶ / ⏸ e o slider abaixo do gráfico."
+    )
+    components.html(state.anim_html, height=ANIM_HEIGHT + 150)
 
-    step = st.slider("Passo do log", 0, last, value=state.step)
-    state.step = step
-    caption = st.empty()
-    chart = st.empty()
-
-    def show(i: int) -> None:
-        frame = frames[i]
-        caption.markdown(f"**Passo {i}/{last}** · mensagens enviadas até aqui: **{frame.messages}** — "
-                         f"{frame.description}")  # fmt: skip
-        chart.plotly_chart(figure(network, state.pos, frame, result.node_id), width="stretch",
-                           key=f"chart-{i}-{time.monotonic_ns()}")  # fmt: skip
-
-    if state.playing:
-        for i in range(state.step, last + 1):
-            state.step = i
-            show(i)
-            time.sleep(SPEEDS[speed])
-        state.playing = False
-        st.rerun()
-    else:
-        show(state.step)
+    with st.expander("Inspecionar evento a evento"):
+        last = len(frames) - 1
+        step = st.slider("Passo do log", 0, last, value=last)
+        frame = frames[step]
+        st.markdown(f"**Passo {step}/{last}** · mensagens enviadas até aqui: **{frame.messages}** — "
+                    f"{frame.description}")  # fmt: skip
+        st.plotly_chart(figure(network, state.pos, frame, result.node_id, height=480), width="stretch")
 
     with st.expander("Log de eventos"):
         st.dataframe(
