@@ -190,8 +190,8 @@ class SearchContext:
         self.metrics.duplicate_queries += 1
         self.log.record(EventType.DUPLICATE_DROPPED, node.node_id, sender_id=query.sender_id, ttl=query.ttl)
 
-    def ttl_exhausted(self, node: Node, query: QueryMessage) -> None:
-        self.log.record(EventType.TTL_EXHAUSTED, node.node_id, ttl=query.ttl)
+    def ttl_exhausted(self, node: Node, query: QueryMessage, **details) -> None:
+        self.log.record(EventType.TTL_EXHAUSTED, node.node_id, ttl=query.ttl, **details)
 
     # --- Ciclo de vida ---------------------------------------------------------------
 

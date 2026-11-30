@@ -1,4 +1,5 @@
 import pytest
+from helpers import sends
 
 from p2p.config import config_from_dict
 from p2p.metrics import EventType
@@ -9,15 +10,6 @@ from p2p.simulator import Simulator
 
 def flood(network, node_id, resource_id, ttl):
     return Simulator(network).search(node_id, resource_id, ttl, "flooding")
-
-
-def sends(result):
-    """(tipo, remetente, destinatário, ttl) de cada envio, em ordem."""
-    return [
-        ("QUERY" if e.type == EventType.QUERY_SENT else "RESPONSE", e.sender_id, e.recipient_id, e.ttl)
-        for e in result.events
-        if e.type in (EventType.QUERY_SENT, EventType.RESPONSE_SENT)
-    ]
 
 
 def assert_invariants(network, result):
