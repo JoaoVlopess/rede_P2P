@@ -117,10 +117,17 @@ def test_search_invalid_config(capsys):
     assert "[self_loop]" in capsys.readouterr().err
 
 
-def test_informed_algorithms_accepted_by_interface(capsys):
-    # Os quatro nomes do PDF são aceitos; as variantes informadas chegam no C6.
-    assert main(search_args(algo="informed_flooding")) == 3
-    assert "ainda não implementado" in capsys.readouterr().err
+@pytest.mark.parametrize("algo", ["flooding", "informed_flooding", "random_walk", "informed_random_walk"])
+def test_all_four_algorithms_run(capsys, algo):
+    assert main(search_args("--seed", "1", algo=algo)) == 0
+    assert f"Algoritmo: {algo}" in capsys.readouterr().out
+
+
+def test_informed_search_reports_cache_learning(capsys):
+    main(search_args(algo="informed_flooding"))
+    out = capsys.readouterr().out
+    assert "Acertos de cache: 0" in out
+    assert "Cache atualizado: n1 aprendeu r49 -> n6" in out
 
 
 def test_module_entry_point():
@@ -167,6 +174,16 @@ def test_interactive_keeps_network_between_searches():
     session, out = run_session(["buscar n1 r49 3 flooding", "buscar n1 r1 0 flooding", "cache n1"], network)
     assert session.network is network
     assert "r49 -> n6" in out  # cache preservado na sessão
+
+
+def test_interactive_informed_session_warms_cache():
+    session, out = run_session(
+        ["buscar n1 r49 3 informed_flooding", "cache", "buscar n1 r49 0 informed_flooding", "sair"]
+    )
+    assert "n1     r49 -> n6" in out
+    second = session.last_result
+    assert second.success and second.total_messages == 0
+    assert second.termination_reason == "local_cache_hit"
 
 
 def test_interactive_cache_commands():

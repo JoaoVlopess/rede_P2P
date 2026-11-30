@@ -160,12 +160,22 @@ class SearchContext:
     # --- Operações locais usadas pelas políticas -----------------------------------
 
     def answer_if_known(self, node: Node, query: QueryMessage) -> bool:
-        """Consulta local do nó. Se localizar o recurso, conclui ou responde à origem."""
+        """Consulta local do nó. Se localizar o recurso, conclui ou responde à origem.
+
+        Ordem (§12.1): recursos próprios; depois, só nas variantes informadas, o
+        cache local. O cache não é verificado contra a verdade global.
+        """
         self.metrics.processed_node_ids.add(node.node_id)
         owner_id, found_via = None, None
         if node.has_resource(self.resource_id):
             owner_id, found_via = node.node_id, FoundVia.LOCAL
         self.log.record(EventType.LOCAL_LOOKUP, node.node_id, ttl=query.ttl, found=owner_id is not None)
+        if owner_id is None and self.informed:
+            cached = node.lookup_cache(self.resource_id)
+            if cached is not None:
+                owner_id, found_via = cached, FoundVia.CACHE
+                self.metrics.cache_hits += 1
+                self.log.record(EventType.CACHE_HIT, node.node_id, ttl=query.ttl, owner_id=cached)
         if owner_id is None:
             return False
 
@@ -221,6 +231,10 @@ class SearchContext:
             found_via=response.found_via.value,
         )
         self._conclude(response.owner_id, response.sender_id, response.found_via)
+        # Só o solicitante aprende, e só com a resposta efetivamente entregue (§12.2).
+        if self.informed:
+            origin.learn(response.resource_id, response.owner_id)
+            self.log.record(EventType.CACHE_UPDATED, origin.node_id, owner_id=response.owner_id)
         self.finish(TerminationReason.RESPONSE_RECEIVED)
 
     def _conclude(self, owner_id: str, responder_id: str, found_via: FoundVia) -> None:

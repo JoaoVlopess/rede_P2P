@@ -5,8 +5,7 @@
     python -m p2p.cli interactive --config configs/demo_6.json
 
 Códigos de saída: 0 operação concluída (inclusive busca sem sucesso),
-1 configuração inválida, 2 parâmetros de busca inválidos, 3 algoritmo ainda
-não implementado.
+1 configuração inválida, 2 parâmetros de busca inválidos.
 """
 
 from __future__ import annotations
@@ -19,14 +18,13 @@ from collections.abc import Callable
 
 from p2p.config import ConfigError, load_config
 from p2p.metrics import Event, EventType
-from p2p.models import Algorithm, SearchResult
+from p2p.models import Algorithm, SearchResult, TerminationReason
 from p2p.network import Network
 from p2p.simulator import SearchInputError, Simulator
 
 EXIT_OK = 0
 EXIT_CONFIG = 1
 EXIT_INPUT = 2
-EXIT_NOT_IMPLEMENTED = 3
 
 ALGORITHMS = [a.value for a in Algorithm]
 
@@ -45,20 +43,23 @@ def format_result(result: SearchResult) -> str:
         )
     else:
         found = "Encontrado: não"
-    return "\n".join(
-        [
-            f"Algoritmo: {result.algo.value}",
-            header,
-            found,
-            f"Mensagens de busca: {result.query_messages}",
-            f"Mensagens de resposta: {result.response_messages}",
-            f"Total de mensagens: {result.total_messages}",
-            f"Total de nós envolvidos: {result.unique_nodes} ({', '.join(result.involved_node_ids)})",
-            f"Duplicatas descartadas: {result.duplicate_queries}",
-            f"Mensagens pendentes no término: {result.pending_at_stop}",
-            f"Motivo do término: {result.termination_reason.value}",
-        ]
-    )
+    lines = [
+        f"Algoritmo: {result.algo.value}",
+        header,
+        found,
+        f"Mensagens de busca: {result.query_messages}",
+        f"Mensagens de resposta: {result.response_messages}",
+        f"Total de mensagens: {result.total_messages}",
+        f"Total de nós envolvidos: {result.unique_nodes} ({', '.join(result.involved_node_ids)})",
+        f"Duplicatas descartadas: {result.duplicate_queries}",
+        f"Mensagens pendentes no término: {result.pending_at_stop}",
+    ]
+    if result.algo.informed:
+        lines.append(f"Acertos de cache: {result.cache_hits}")
+        if result.termination_reason == TerminationReason.RESPONSE_RECEIVED:
+            lines.append(f"Cache atualizado: {result.node_id} aprendeu {result.resource_id} -> {result.owner_id}")
+    lines.append(f"Motivo do término: {result.termination_reason.value}")
+    return "\n".join(lines)
 
 
 def format_event(event: Event) -> str:
@@ -153,9 +154,6 @@ def run_search(simulator, node_id, resource_id, ttl, algo, seed, *, err) -> tupl
     except SearchInputError as exc:
         print(f"Parâmetro inválido: {exc}", file=err)
         return EXIT_INPUT, None
-    except NotImplementedError as exc:
-        print(f"Indisponível: {exc}", file=err)
-        return EXIT_NOT_IMPLEMENTED, None
 
 
 def cmd_interactive(args: argparse.Namespace) -> int:
