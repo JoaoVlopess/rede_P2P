@@ -70,6 +70,7 @@ def node_name(i: int) -> str:
 def build_graph(topology: str, n: int, seed: int) -> tuple[nx.Graph, int]:
     """Constrói o grafo; retorna (grafo, tentativas). Reinicia de forma determinística se não atingir a meta."""
     spec = TOPOLOGIES[topology]
+    # Define a quantidade de arestas
     target_edges = n * spec.target_avg_degree // 2
     for attempt in range(1, MAX_ATTEMPTS + 1):
         rng = random.Random(derive_seed(seed, "attempt", attempt))
@@ -98,7 +99,7 @@ def build_graph(topology: str, n: int, seed: int) -> tuple[nx.Graph, int]:
 
 
 def build_resources(graph: nx.Graph, rng: random.Random) -> tuple[dict[str, list[str]], list[str]]:
-    """Recurso único r<i> por nó + `r_rep` replicado em max(2, n // 10) nós sorteados."""
+    """Recurso único r<i> por nó + `r_rep` replicado em max(2, n // 10) nós sorteados. Distribuição segundo a numeração do nó"""
     nodes = sorted(graph.nodes, key=lambda x: int(x[1:]))
     resources = {node: [f"r{node[1:]}"] for node in nodes}
     holders = sorted(rng.sample(nodes, max(2, len(nodes) // 10)), key=lambda x: int(x[1:]))
@@ -118,16 +119,16 @@ def cold_queries(graph, resources, holders, rng) -> list[dict]:
     origins = sorted(rng.sample(candidates, min(COLD_ORIGINS, len(candidates))), key=lambda x: int(x[1:]))
     queries = []
     for origin in origins:
-        dist = nx.single_source_shortest_path_length(graph, origin)
+        dist = nx.single_source_shortest_path_length(graph, origin) # calcula a menor distância entre o solicitante e todos os outros nós.
         by_distance = lambda d: sorted((n for n, x in dist.items() if x == d), key=lambda x: int(x[1:]))  # noqa: E731
         near = by_distance(2) or by_distance(1)
         farthest = by_distance(max(dist.values()))
         picks = [
-            ("local", f"r{origin[1:]}"),
-            ("near", f"r{rng.choice(near)[1:]}"),
-            ("far", f"r{rng.choice(farthest)[1:]}"),
-            ("replicated", REPLICATED_RESOURCE),
-            ("nonexistent", MISSING_RESOURCE),
+            ("local", f"r{origin[1:]}"), # Recurso com o solicitante
+            ("near", f"r{rng.choice(near)[1:]}"), # Recurso com ate 2 saltos de distancia do solicitante
+            ("far", f"r{rng.choice(farthest)[1:]}"), # recurso com um dos nós mais distantes
+            ("replicated", REPLICATED_RESOURCE), # Recursos com vários proprietarios
+            ("nonexistent", MISSING_RESOURCE), # Recurso inexistente
         ]
         for category, resource_id in picks:
             queries.append(
@@ -142,7 +143,7 @@ def cold_queries(graph, resources, holders, rng) -> list[dict]:
 
 
 def warm_workload(graph, resources, holders, rng) -> dict:
-    """Sequência de aquecimento e de medição para o experimento de cache quente (§17.4).
+    """Sequência de aquecimento e de medição para o experimento de cache quente.
 
     Recursos populares: `r_rep` e dois recursos únicos sorteados. O aquecimento
     consulta cada um a partir de várias origens (TTL 16). A medição repete
