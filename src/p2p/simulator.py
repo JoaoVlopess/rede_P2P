@@ -162,7 +162,7 @@ class SearchContext:
     def answer_if_known(self, node: Node, query: QueryMessage) -> bool:
         """Consulta local do nó. Se localizar o recurso, conclui ou responde à origem.
 
-        Ordem (§12.1): recursos próprios; depois, só nas variantes informadas, o
+        Ordem: recursos próprios; depois, só nas variantes informadas, o
         cache local. O cache não é verificado contra a verdade global.
         """
         self.metrics.processed_node_ids.add(node.node_id)
@@ -170,6 +170,7 @@ class SearchContext:
         if node.has_resource(self.resource_id):
             owner_id, found_via = node.node_id, FoundVia.LOCAL
         self.log.record(EventType.LOCAL_LOOKUP, node.node_id, ttl=query.ttl, found=owner_id is not None)
+        # Analisa se a opção informado esta marcada e se o recurso não foi encontrado localmente, para consultar o cache. 
         if owner_id is None and self.informed:
             cached = node.lookup_cache(self.resource_id)
             if cached is not None:

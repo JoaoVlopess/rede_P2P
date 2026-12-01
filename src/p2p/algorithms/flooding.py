@@ -26,6 +26,7 @@ class FloodingPolicy:
             return
         node.mark_seen(query.search_id)
 
+        # consultar os recursos
         if ctx.answer_if_known(node, query):
             return
 
@@ -33,7 +34,7 @@ class FloodingPolicy:
             ctx.ttl_exhausted(node, query)
             return
 
-        # Todos os envios deste nó são registrados antes da próxima entrega da fila.
+        # ENvia para todos os vizinhos menos o remetente imediato
         for neighbor in node.neighbors:
             if neighbor != query.sender_id:
                 ctx.send_query(node.node_id, neighbor, query.forward(node.node_id, neighbor))

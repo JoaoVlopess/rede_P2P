@@ -65,7 +65,7 @@ class Node:
 
 @dataclass(frozen=True)
 class QueryMessage:
-    """Mensagem de busca (§7.3). `ttl` é o número de saltos restantes na chegada.
+    """Mensagem de busca `ttl` é o número de saltos restantes na chegada.
 
     `sender_id` é None apenas no contexto inicial da origem, que não é uma
     mensagem de rede e nunca passa pelo transporte.
@@ -88,7 +88,7 @@ class QueryMessage:
 
 @dataclass(frozen=True)
 class ResponseMessage:
-    """Resposta direta ao solicitante original (§7.4). Não possui TTL."""
+    """Resposta direta ao solicitante original. Não possui TTL."""
 
     type: ClassVar[str] = "RESPONSE"
 
@@ -106,7 +106,7 @@ Message = QueryMessage | ResponseMessage
 
 @dataclass(frozen=True)
 class SearchResult:
-    """Resultado de uma operação de busca (§7.5)."""
+    """Resultado de uma operação de busca."""
 
     search_id: str
     node_id: str

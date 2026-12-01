@@ -20,6 +20,7 @@ class Network:
     def __init__(self, config: NetworkConfig):
         self.config = config
         self._graph = config.graph.copy()
+        # Dicionário de nós para entrega das mensagens
         self._nodes: dict[str, Node] = build_nodes(config)
 
     @classmethod

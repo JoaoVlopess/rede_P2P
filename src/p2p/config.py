@@ -119,6 +119,7 @@ def config_from_dict(data: Any, source: str | None = None) -> NetworkConfig:
         if not isinstance(items, list):
             fail("invalid_type", f"recursos de {node_id} devem ser uma lista, recebido {items!r}")
             continue
+        # validação nós sem recursos
         if not items:
             fail("empty_resources", f"nó {node_id} não possui recursos")
             continue
@@ -155,6 +156,7 @@ def config_from_dict(data: Any, source: str | None = None) -> NetworkConfig:
             fail("unknown_endpoint", f"aresta {u}-{v} referencia nó não declarado: {', '.join(unknown)}")
             edges_ok = False
             continue
+        # validação nó ligado a si mesmo
         if u == v:
             fail("self_loop", f"aresta de {u} para ele mesmo")
             edges_ok = False
@@ -172,8 +174,10 @@ def config_from_dict(data: Any, source: str | None = None) -> NetworkConfig:
     if nodes_ok and edges_ok:
         graph.add_nodes_from(raw_resources)
         graph.add_edges_from(edges)
+        # validação rede conectada
         if graph.number_of_nodes() > 0 and not nx.is_connected(graph):
             components = sorted(sorted(c) for c in nx.connected_components(graph))
+            # validalção limite de vizinhos
             fail("disconnected", f"rede particionada em {len(components)} componentes: {components}")
         if ints_ok:
             for node_id in raw_resources:
