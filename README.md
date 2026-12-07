@@ -2,7 +2,7 @@
 
 Trabalho 7 — Computação Distribuída (UNIFOR), Prof. Nabor C. Mendonça.
 
-Simulador de uma rede P2P não estruturada: lê uma configuração JSON, valida a rede e executa buscas por recursos com quatro algoritmos — `flooding`, `random_walk`, `informed_flooding` e `informed_random_walk` —, informando o total de mensagens trocadas e o total de nós envolvidos. Inclui interface gráfica com animação das mensagens e um pipeline de experimentos comparativos.
+Simulador de uma rede P2P não estruturada: lê uma configuração JSON, valida a rede e executa buscas por recursos com dois algoritmos — `flooding` e `random_walk` —, informando o total de mensagens trocadas e o total de nós envolvidos. Inclui interface gráfica com animação das mensagens e um pipeline de experimentos comparativos.
 
 - Especificação de implementação (contrato do projeto): [docs/README.md](docs/README.md)
 - Registro da suíte de testes: [docs/TESTS.md](docs/TESTS.md)
@@ -19,7 +19,7 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e .
 python -m pip install -r requirements.txt
-python -m pytest -q          # 346 passed
+python -m pytest -q          # 245 passed
 ```
 
 Em cada terminal novo, ative o ambiente antes de rodar qualquer comando: `source .venv/bin/activate`.
@@ -42,7 +42,7 @@ python -m p2p.cli search --config configs/demo_6.json --node-id n1 --resource-id
 ```text
 Algoritmo: flooding
 Solicitante: n1 | Recurso: r49 | TTL: 3
-Encontrado: sim | Proprietário: n6 | Respondente: n6 | Via: local
+Encontrado: sim | Proprietário: n6 | Respondente: n6
 Mensagens de busca: 6
 Mensagens de resposta: 1
 Total de mensagens: 7
@@ -54,28 +54,27 @@ Motivo do término: response_received
 
 | Opção | Efeito |
 |---|---|
-| `--algo` | `flooding`, `informed_flooding`, `random_walk` ou `informed_random_walk` |
+| `--algo` | `flooding` ou `random_walk` |
 | `--seed N` | Torna o Random Walk reproduzível (sem seed, uma é sorteada e mostrada) |
 | `--trace` | Mostra o log de eventos, mensagem por mensagem |
 | `--json` | Saída estruturada (com `--trace`, inclui os eventos) |
 
-Cada `search` usa uma rede nova, com caches vazios. Códigos de saída: `0` busca executada (com ou sem sucesso), `1` configuração inválida, `2` parâmetro inválido. Um recurso inexistente não é erro: a busca roda e termina com `Encontrado: não`.
+Cada `search` usa uma rede nova. Códigos de saída: `0` busca executada (com ou sem sucesso), `1` configuração inválida, `2` parâmetro inválido. Um recurso inexistente não é erro: a busca roda e termina com `Encontrado: não`.
 
-### Sessão interativa (cache entre buscas)
+### Sessão interativa (várias buscas sem recarregar a rede)
 
 ```bash
 python -m p2p.cli interactive --config configs/demo_6.json
 ```
 
 ```text
-p2p> buscar n1 r49 3 informed_flooding    # 7 mensagens; n1 aprende r49 -> n6
-p2p> cache                                # n1  r49 -> n6
-p2p> buscar n1 r49 0 informed_flooding    # 0 mensagens: resposta do cache
-p2p> buscar n3 r49 3 informed_flooding    # 4 mensagens: n1 responde pelo cache
+p2p> buscar n1 r49 3 flooding          # 7 mensagens, encontrado em n6
+p2p> buscar n1 r49 6 random_walk 5     # seed 5: 6 mensagens, não encontrado
+p2p> trace                             # log da última busca
 p2p> sair
 ```
 
-Outros comandos: `trace`, `rede`, `cache <nó>`, `limpar-cache`, `carregar <arquivo>`, `ajuda`. Sem argumentos, `buscar` pergunta cada parâmetro.
+Outros comandos: `rede`, `carregar <arquivo>`, `ajuda`. Sem argumentos, `buscar` pergunta cada parâmetro.
 
 ### Interface gráfica
 
@@ -111,21 +110,20 @@ Validações: rede conectada, número de vizinhos dentro de `min_neighbors`–`m
 
 ```bash
 python -m experiments.generate_configs --output configs --seed 2026            # 21 redes em configs/benchmark/
-python -m experiments.run --configs configs --output results/raw --trials 30   # 270.816 buscas, ~12 s com 16 núcleos
+python -m experiments.run --configs configs --output results/raw --trials 30   # 65.100 buscas, ~5 s com 16 núcleos
 python -m experiments.plot --input results/raw/searches.csv --output results
 ```
 
-- **E1 — cache frio:** em cada rede, 5 origens × 5 categorias de recurso (local, próximo, mais distante, replicado, inexistente) × TTL 2, 4, 8, 16. Flooding roda uma vez (determinístico); Random Walk roda 30 seeds, as mesmas na variante informada. Rede nova a cada busca.
-- **E2 — workload quente:** aquecimento (TTL 16) seguido de medição com os caches preservados; os algoritmos básicos passam pela mesma sequência sem aprender.
+Em cada rede: 5 origens × 5 categorias de recurso (local, próximo, mais distante, replicado, inexistente) × TTL 2, 4, 8, 16. Flooding roda uma vez (determinístico); Random Walk roda com 30 seeds. Rede nova a cada busca.
 
 Saídas:
 
 | Caminho | Conteúdo |
 |---|---|
-| `results/raw/searches.csv` | Uma linha por busca (~44 MB, fora do git; regenerado de forma idêntica) |
+| `results/raw/searches.csv` | Uma linha por busca (~7,5 MB, fora do git; regenerado de forma idêntica) |
 | `results/raw/manifest.json` | Parâmetros, versões, seeds e sha256 do CSV |
 | `results/tables/*.csv` | Agregados com média, desvio, IC 95% e taxa de sucesso; `slide_overview_ttl8.csv` é o resumo para slides |
-| `results/charts/*.png` | Os 5 gráficos comparativos |
+| `results/charts/*.png` | Os 4 gráficos comparativos |
 
 O pipeline é reproduzível: a mesma entrada gera o mesmo CSV byte a byte, inclusive entre processos com `PYTHONHASHSEED` diferente (verificado por teste).
 
@@ -139,7 +137,6 @@ O pipeline é reproduzível: a mesma entrada gera o mesmo CSV byte a byte, inclu
 
 - Flooding encontra o recurso sempre que há um proprietário a no máximo TTL saltos, mas o custo cresce com densidade e tamanho (até 323 mensagens na rede densa de 100 nós, ou 501 numa busca sem sucesso com TTL 16).
 - Random Walk custa no máximo TTL + 1 mensagens, mas encontra de 18% a 76% das vezes, conforme a rede e o TTL.
-- Com cache aquecido, Informed Flooding usa cerca de 72% menos mensagens que o Flooding, e Informed Random Walk quase dobra a taxa de sucesso (36% → 68% na rede densa).
 
 Esses valores vêm de `results/tables/` e mudam se o código, as redes ou as seeds mudarem.
 
@@ -150,22 +147,22 @@ src/p2p/
 ├── config.py         # leitura e validação do JSON
 ├── models.py         # Node, mensagens QUERY/RESPONSE, SearchResult
 ├── network.py        # topologia e registro interno de nós (entrega por ID)
-├── simulator.py      # transporte, fila FIFO, ciclo de vida da busca, cache
+├── simulator.py      # transporte, fila FIFO, ciclo de vida da busca
 ├── metrics.py        # contadores e log de eventos
-├── algorithms/       # flooding.py, random_walk.py (variantes informadas usam as mesmas políticas)
+├── algorithms/       # flooding.py, random_walk.py
 ├── cli.py            # validate, search, interactive
 └── visualization.py  # desenho da rede, reprodução do log e animação
 app.py                # interface Streamlit
 experiments/          # generate_configs.py, run.py, plot.py
-tests/                # 346 testes (pytest)
+tests/                # 245 testes (pytest)
 ```
 
 ## Convenções adotadas
 
-O enunciado não detalha estes pontos; as regras completas estão na §2.2 da especificação.
+O enunciado não detalha estes pontos; as regras completas estão na §2.2 da especificação. Por orientação do professor, as variantes informadas (`informed_flooding`, `informed_random_walk`) e o cache local listados na p. 9 do enunciado não fazem parte do trabalho.
 
-- A RESPONSE vai diretamente ao solicitante, pelo ID, e conta como uma mensagem; não cria aresta nem passa pelos nós intermediários. Por isso, nas buscas informadas, só o solicitante aprende.
-- Com TTL 0, o nó ainda consulta seus recursos (e o cache, se informado), mas não repassa a QUERY.
+- A RESPONSE vai diretamente ao solicitante, pelo ID, e conta como uma mensagem; não cria aresta nem passa pelos nós intermediários.
+- Com TTL 0, o nó ainda consulta seus recursos, mas não repassa a QUERY.
 - No Flooding, o nó não devolve a QUERY a quem a enviou e descarta cópias repetidas da mesma busca; o envio repetido conta como mensagem.
 - No Random Walk, o sorteio inclui todos os vizinhos; revisitas e retorno ao remetente são permitidos.
 - A busca termina quando a primeira RESPONSE chega ao solicitante ou quando a fila esvazia. Mensagens já enviadas até ali contam.
@@ -173,7 +170,7 @@ O enunciado não detalha estes pontos; as regras completas estão na §2.2 da es
 
 ## Limitações
 
-Entrega FIFO sem perdas nem latência, uma busca por vez, rede e recursos estáticos durante a sessão, cache sem invalidação. Não modela churn, NAT ou falhas. A duração da execução em Python não representa tempo de rede.
+Entrega FIFO sem perdas nem latência, uma busca por vez, rede e recursos estáticos durante a sessão. Não modela churn, NAT ou falhas. A duração da execução em Python não representa tempo de rede.
 
 ## Entrega
 

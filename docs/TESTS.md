@@ -6,7 +6,7 @@ Resultado real da suíte automatizada (docs/README.md §16). Atualizar este arqu
 
 | Item | Valor |
 |---|---|
-| Data | 2026-11-30 |
+| Data | 2026-12-07 (após a remoção das variantes informadas) |
 | Sistema | Linux 7.0.11 |
 | Python | 3.12.3 |
 | networkx | 3.7 |
@@ -14,7 +14,7 @@ Resultado real da suíte automatizada (docs/README.md §16). Atualizar este arqu
 | pandas / matplotlib / numpy | 3.1.2 / 3.11.2 / 2.5.5 |
 | streamlit / plotly | 1.67.0 / 7.2.0 |
 | Comando | `python -m pytest -q` |
-| Resultado | **346 passed** em ~15 s, 0 falhas, 0 ignorados, 0 avisos |
+| Resultado | **245 passed** em ~14 s, 0 falhas, 0 ignorados, 0 avisos |
 
 | Arquivo | Testes | Escopo |
 |---|---:|---|
@@ -23,10 +23,9 @@ Resultado real da suíte automatizada (docs/README.md §16). Atualizar este arqu
 | `tests/test_simulator.py` | 9 | Validação dos parâmetros de busca, limpeza do estado temporário |
 | `tests/test_flooding.py` | 18 | Exemplo de referência, TTL, ciclos, duplicatas, respostas concorrentes |
 | `tests/test_random_walk.py` | 38 | Percursos de referência, revisitas, seeds, limites da §11.4 |
-| `tests/test_cache.py` | 65 | Variantes informadas: cache frio/quente/intermediário, isolamento, equivalência com os básicos |
-| `tests/test_cli.py` | 31 | `validate`, `search`, `interactive`, JSON, códigos de saída |
-| `tests/test_integration.py` | 80 | Invariantes da §16.1 em 8 topologias × 4 algoritmos |
-| `tests/test_experiments.py` | 13 | Gerador de topologias, executor, gráficos e reprodutibilidade entre processos (C8) |
+| `tests/test_cli.py` | 29 | `validate`, `search`, `interactive`, JSON, códigos de saída; variantes informadas recusadas |
+| `tests/test_integration.py` | 48 | Invariantes da §16.1 em 8 topologias × 2 algoritmos |
+| `tests/test_experiments.py` | 11 | Gerador de topologias, executor, gráficos e reprodutibilidade entre processos (C8) |
 | `tests/test_visualization.py` | 18 | Reprodução do log, animação (ordem FIFO, trajeto das mensagens, RESPONSE direta), interface Streamlit via `AppTest` (C9) |
 | `tests/test_package.py` | 2 | Instalação e importação |
 
@@ -54,15 +53,11 @@ Resultado real da suíte automatizada (docs/README.md §16). Atualizar este arqu
 | Random Walk, seed igual | `test_random_walk.py::test_same_seed_same_walk`, `test_integration.py::test_random_walk_failure_can_happen_within_reach` |
 | Recurso replicado | `test_flooding.py::test_replicated_resource_returns_a_valid_owner` |
 | Recurso inexistente | `test_flooding.py::test_nonexistent_resource_is_finite_and_fails`, `test_simulator.py::test_unknown_resource_is_not_an_input_error` |
-| Cache frio equivalente ao básico | `test_cache.py::test_cold_informed_flooding_matches_basic`, `test_cold_informed_random_walk_matches_basic_with_same_seed` |
-| Cache quente na origem | `test_cache.py::test_warm_origin_answers_from_cache_with_ttl_zero` |
-| Cache intermediário | `test_cache.py::test_intermediate_cache_answers_other_origin`, `test_intermediate_cache_shortens_informed_flooding` |
-| Retorno direto: só o solicitante aprende | `test_cache.py::test_cold_informed_flooding_only_origin_learns`, `test_intermediates_never_learn` |
-| Busca básica com cache quente | `test_cache.py::test_basic_algorithms_do_not_use_warm_cache`, `test_basic_flooding_ignores_intermediate_cache_and_does_not_learn` |
-| Nova configuração ou reset | `test_cache.py::test_clear_caches_resets_learning`, `test_new_network_from_same_config_starts_cold`, `test_cli.py::test_interactive_load_new_config_starts_with_empty_cache` |
-| Buscas sucessivas pelo mesmo recurso | `test_flooding.py::test_successive_searches_are_independent`, `test_cache.py::test_repeated_informed_searches_have_distinct_ids` |
-| Resposta concorrente e fila pendente (§16.2) | `test_flooding.py::test_concurrent_responses_first_delivered_wins`, `test_cache.py::test_only_delivered_response_teaches` |
+| Nova configuração | `test_config.py::test_rebuilding_nodes_starts_with_clean_state`, `test_cli.py::test_interactive_load_new_config_replaces_network` |
+| Buscas sucessivas pelo mesmo recurso | `test_flooding.py::test_successive_searches_are_independent`, `test_cli.py::test_interactive_keeps_network_between_searches` |
+| Resposta concorrente e fila pendente (§16.2) | `test_flooding.py::test_concurrent_responses_first_delivered_wins`, `test_transport.py::test_first_response_wins` |
 | CLI e exportação | `test_cli.py` (todos) |
+| Variantes informadas removidas | `test_cli.py::test_informed_variants_are_not_offered`, `test_interactive_cache_commands_were_removed`, `test_visualization.py::test_app_offers_only_the_two_algorithms` |
 
 ## Invariantes da §16.1
 
@@ -79,24 +74,23 @@ Resultado real da suíte automatizada (docs/README.md §16). Atualizar este arqu
 - Random Walk: `query_messages <= ttl`, `response_messages <= 1`, sem duplicatas;
 - Flooding: cada nó processa no máximo uma QUERY inédita.
 
-Topologias usadas: anel (10), caminho (7), estrela (8), completo (6), grade 3×4, árvore aleatória (12), small-world (15 e 25). Cada uma é testada com os quatro algoritmos, 3 origens, 4 categorias de recurso (local, mais distante, replicado, inexistente), TTL ∈ {0, 1, 2, 3, 6} e 10 seeds para os passeios.
+Topologias usadas: anel (10), caminho (7), estrela (8), completo (6), grade 3×4, árvore aleatória (12), small-world (15 e 25). Cada uma é testada com os dois algoritmos, 3 origens, 4 categorias de recurso (local, mais distante, replicado, inexistente), TTL ∈ {0, 1, 2, 3, 6} e 10 seeds para os passeios.
 
 Regressões adicionais derivadas das convenções:
 
-- Flooding (frio) encontra o recurso **se e somente se** há proprietário a ≤ TTL saltos, e o proprietário retornado é o mais próximo;
-- Flooding sem sucesso processa exatamente a bola de raio TTL e envia `grau(origem) + Σ(grau(v) − 1)` QUERYs, somando sobre os nós com 0 < distância < TTL;
-- sessão aleatória de 150 buscas por topologia: o cache só muda na origem, só em busca informada com resposta entregue, e toda entrada aponta um proprietário real.
+- Flooding encontra o recurso **se e somente se** há proprietário a ≤ TTL saltos, e o proprietário retornado é o mais próximo;
+- Flooding sem sucesso processa exatamente a bola de raio TTL e envia `grau(origem) + Σ(grau(v) − 1)` QUERYs, somando sobre os nós com 0 < distância < TTL.
 
 ## Verificação por mutação
 
-Para confirmar que a suíte detecta defeitos, quatro erros foram introduzidos manualmente, um por vez, e revertidos em seguida:
+Para confirmar que a suíte detecta defeitos, quatro erros foram introduzidos manualmente, um por vez, e revertidos em seguida (refeito em 2026-12-07 sobre a suíte atual):
 
 | Defeito introduzido | Detectado |
 |---|---|
 | Flooding reenvia ao remetente imediato | sim |
-| Algoritmo básico também aprende no cache | sim |
 | Flooding marca a busca como vista só após a consulta local | sim |
 | Random Walk exclui o remetente do sorteio | sim |
+| Transporte aceita QUERY entre nós que não são vizinhos | sim |
 
 ## Limitações
 
@@ -104,3 +98,4 @@ Para confirmar que a suíte detecta defeitos, quatro erros foram introduzidos ma
 - As topologias aleatórias dos testes são fixas (seeds constantes). Os benchmarks do C8 usam topologias próprias (`configs/benchmark/`).
 - A reprodutibilidade do pipeline de experimentos é verificada com `PYTHONHASHSEED` diferente em processos separados: um defeito real desse tipo (`nx.non_edges` com orientação dependente do hash) foi encontrado e corrigido no C8.
 - A interface (C9) é testada com `streamlit.testing.v1.AppTest`, que executa o script sem navegador. A reprodução automática foi conferida no Chrome com Playwright (fora da suíte): a animação inicia sozinha após "Executar busca" e percorre as 7 mensagens do exemplo de referência sem erros de JavaScript.
+- Em 2026-12-07 as variantes informadas e o cache foram removidos por orientação do professor: saíram `test_cache.py` e os casos de cache dos outros arquivos, e entraram testes que confirmam a remoção. A suíte passou de 346 para 245 testes.

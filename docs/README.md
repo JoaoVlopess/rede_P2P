@@ -3,8 +3,10 @@
 **Disciplina:** Computação Distribuída — Universidade de Fortaleza (UNIFOR)  
 **Professor:** Nabor C. Mendonça  
 **Documento:** especificação oficial de desenvolvimento da equipe, versão 2.0  
-**Prioridade:** `flooding` e `random_walk`; em seguida, variantes informadas.  
+**Escopo:** somente `flooding` e `random_walk` (variantes informadas e cache dispensados pelo professor).  
 **Decisão central:** busca somente entre vizinhos; resposta direta ao solicitante original por ID.
+
+> **Atualização (2026-12-07):** o professor dispensou as variantes informadas (`informed_flooding`, `informed_random_walk`) e todo o cache local. O trabalho cobre apenas Flooding e Random Walk. As seções afetadas foram ajustadas; as seções 12 e 17.4 ficam apenas como registro da remoção.
 
 > Este README é o contrato de implementação para o agente de programação. Não é um relato de um sistema já executado. Implemente, teste e documente os resultados reais. Esta versão substitui a proposta anterior de retorno pelo caminho inverso. Não reintroduza esse mecanismo.
 
@@ -23,7 +25,7 @@ Os algoritmos deverão ser implementados manualmente, sobre uma infraestrutura c
 | R01 | Ler arquivo de configuração com quantidade de nós, limites de vizinhos, recursos e arestas | PDF p. 7 | 5 |
 | R02 | Validar conectividade, limites de vizinhos, recursos não vazios e ausência de autoarestas | PDF p. 8 | 6 |
 | R03 | Receber `node_id`, `resource_id`, `ttl`, `algo` | PDF p. 9 | 7, 14 |
-| R04 | Executar `flooding`, `random_walk`, `informed_flooding`, `informed_random_walk` | PDF p. 9 | 10–12 |
+| R04 | Executar `flooding` e `random_walk` (variantes informadas dispensadas pelo professor) | PDF p. 9 e orientação em aula | 10–11 |
 | R05 | Informar total de mensagens e total de nós envolvidos por busca | PDF p. 9 | 13 |
 | R06 | Comparar algoritmos em diferentes topologias e configurações até a resposta à origem ou o fim sem sucesso | PDF p. 5 | 16–17 |
 | R07 | Slides com integrantes, funcionalidades e tabelas/gráficos; compartilhamento no Google Drive | PDF p. 6 | 20 |
@@ -31,13 +33,13 @@ Os algoritmos deverão ser implementados manualmente, sobre uma infraestrutura c
 | O01 | Representação gráfica da rede | PDF p. 10 (opcional no enunciado) | 18 |
 | O02 | Animação dos nós e mensagens durante a busca | PDF p. 10 (opcional no enunciado) | 18 |
 
-O trabalho deve ser realizado em equipe de 3–4 alunos (PDF p. 5). Mesmo com a prioridade dada em aula a Flooding e Random Walk, não omitir as variantes informadas: os quatro nomes constam expressamente na p. 9.
+O trabalho deve ser realizado em equipe de 3–4 alunos (PDF p. 5). A p. 9 lista quatro valores para `algo`, mas o professor orientou que as variantes informadas (com cache) não são necessárias; o programa aceita apenas `flooding` e `random_walk`.
 
 ## 2. Decisões arquiteturais oficiais deste projeto
 
 ### 2.1. Decisões alinhadas com o aluno
 
-1. Cada nó tem ID, recursos locais, vizinhos e cache próprio.
+1. Cada nó tem ID, recursos locais e vizinhos.
 2. Toda QUERY contém o ID do solicitante original (`origin_id`), que nunca muda durante a busca.
 3. O TTL pertence à mensagem; não é uma variável global nem um atributo permanente do nó.
 4. Cada salto de QUERY reduz o TTL em uma unidade. No Flooding, cada cópia recebe o mesmo TTL decrementado, independentemente das demais cópias.
@@ -46,7 +48,7 @@ O trabalho deve ser realizado em equipe de 3–4 alunos (PDF p. 5). Mesmo com a 
 7. A resposta direta é uma mensagem lógica. Não criar uma nova aresta no grafo nem alterar as listas de vizinhos.
 8. Não é necessário armazenar o caminho completo na mensagem. O log de eventos pode registrar a trajetória para auditoria e visualização, mas não é utilizado para rotear a resposta.
 9. O componente `Network` usa um dicionário privado de nós para entregar mensagens por ID. Ele não pode ser consultado pelos algoritmos para descobrir onde recursos estão armazenados.
-10. Como a resposta é direta, os nós intermediários não aprendem automaticamente a localização. O solicitante atualiza seu cache quando recebe uma resposta em busca informada.
+10. Como a resposta é direta, os nós intermediários não participam do retorno.
 
 ### 2.2. Convenções adotadas para fechar as lacunas do enunciado
 
@@ -56,7 +58,7 @@ As regras a seguir são escolhas técnicas desta especificação, não citaçõe
 |---|---|
 | Grafo | Simples, não direcionado, estático durante cada sessão |
 | Transporte | Confiável, sem perda, com fila FIFO e entrega em eventos discretos |
-| TTL zero | Consultar recursos/cache no nó alcançado, mas não retransmitir QUERY; TTL zero na origem permite consulta local |
+| TTL zero | Consultar os recursos do nó alcançado, mas não retransmitir QUERY; TTL zero na origem permite consulta local |
 | Flooding | Excluir remetente imediato; descartar QUERY repetida por ID no próprio nó receptor |
 | Random Walk | Sorteio uniforme entre todos os vizinhos; revisitas e retorno imediato permitidos |
 | Resposta | Direta ao solicitante, sem consumir TTL e sem alterar grafo |
@@ -64,10 +66,9 @@ As regras a seguir são escolhas técnicas desta especificação, não citaçõe
 | Mensagens em trânsito | Contabilizar todos os envios efetuados antes do encerramento; não enviar novas mensagens após encerrar |
 | Falha | Não gerar mensagens negativas por ramo; fila vazia representa esgotamento da busca |
 | Nós envolvidos | IDs únicos da origem e dos remetentes/destinatários de mensagens enviadas |
-| Cache | Local, persistente na sessão informada; somente aprende de informação efetivamente recebida; básico não consulta nem atualiza cache |
 | Replicação | Um recurso pode existir em vários nós; basta retornar um proprietário válido |
 
-**Observação sobre TTL:** a p. 3 do PDF diz que a requisição é descartada quando TTL chega a zero. Não detalha se a consulta local ocorre antes do descarte. Adotamos a consulta local antes de verificar a possibilidade de retransmissão, garantindo que TTL T permita consultar nós a T saltos. Essa semântica precisa permanecer uniforme nos quatro algoritmos.
+**Observação sobre TTL:** a p. 3 do PDF diz que a requisição é descartada quando TTL chega a zero. Não detalha se a consulta local ocorre antes do descarte. Adotamos a consulta local antes de verificar a possibilidade de retransmissão, garantindo que TTL T permita consultar nós a T saltos. Essa semântica precisa permanecer uniforme nos dois algoritmos.
 
 ## 3. Visão geral da arquitetura
 
@@ -112,9 +113,7 @@ flowchart TD
     N --> S
     S --> P[Processamento local do nó]
     P --> A[Política Flooding ou Random Walk]
-    P --> C[Cache local, se informado]
     A --> T[Transporte e fila de mensagens]
-    C --> T
     T --> S
     T --> M[Métricas e eventos]
     S --> R[SearchResult]
@@ -164,7 +163,6 @@ p2p-search-simulator/
 │   ├── test_transport.py
 │   ├── test_flooding.py
 │   ├── test_random_walk.py
-│   ├── test_cache.py
 │   └── test_integration.py
 ├── experiments/
 │   ├── __init__.py
@@ -180,7 +178,7 @@ p2p-search-simulator/
 └── app.py                        # interface visual
 ```
 
-As variantes informadas podem reutilizar os dois módulos básicos mediante uma opção `informed`; não duplicar a lógica de propagação. A interface pública aceita obrigatoriamente os quatro nomes do PDF.
+A interface pública aceita os dois algoritmos: `flooding` e `random_walk`.
 
 ### 4.3. Inicialização
 
@@ -244,7 +242,7 @@ flowchart TD
 | `resources` | objeto ID → lista de strings | Declara os nós e seus recursos locais |
 | `edges` | lista de pares de IDs | Conexões bidirecionais da topologia |
 
-Os IDs são strings não vazias e sensíveis a maiúsculas/minúsculas; usar `n1`, `n2` etc. nos exemplos, mas não exigir sequência numérica. Recursos são identificadores, não arquivos reais. Permitir o mesmo ID de recurso em nós diferentes. Criar os nós a partir de `resources`, inserir todas as arestas validadas em `nx.Graph`, montar vizinhanças e inicializar caches vazios e independentes.
+Os IDs são strings não vazias e sensíveis a maiúsculas/minúsculas; usar `n1`, `n2` etc. nos exemplos, mas não exigir sequência numérica. Recursos são identificadores, não arquivos reais. Permitir o mesmo ID de recurso em nós diferentes. Criar os nós a partir de `resources`, inserir todas as arestas validadas em `nx.Graph`, e montar vizinhanças independentes para cada nó.
 
 ## 6. Etapa 2 — Validação da rede
 
@@ -278,10 +276,9 @@ Validar endpoints, duplicatas e autoarestas antes da inserção no NetworkX, poi
 | `node_id` | `str` | Identificador único |
 | `resources` | `set[str]` | Recursos que o próprio nó possui |
 | `neighbors` | `tuple[str, ...]` | IDs dos vizinhos, ordenados de forma estável |
-| `cache` | `dict[str, str]` | Recurso → ID do proprietário conhecido |
 | `seen_queries` | `set[str]` | IDs processados pelo Flooding durante a operação |
 
-Métodos sugeridos: `has_resource(resource_id)`, `lookup_cache(resource_id)`, `learn(resource_id, owner_id)` e `has_seen(search_id)`. Cada nó deve ter coleções próprias, nunca defaults mutáveis compartilhados. A topologia e os recursos ficam imutáveis durante a sessão; os caches podem mudar.
+Métodos sugeridos: `has_resource(resource_id)`, `has_seen(search_id)` e `mark_seen(search_id)`. Cada nó deve ter coleções próprias, nunca defaults mutáveis compartilhados. A topologia e os recursos ficam imutáveis durante a sessão.
 
 ### 7.2. SearchRequest (entrada da operação)
 
@@ -290,7 +287,7 @@ Métodos sugeridos: `has_resource(resource_id)`, `lookup_cache(resource_id)`, `l
 | `node_id` | str | Nó de origem existente |
 | `resource_id` | str | Identificador não vazio; pode não existir na rede |
 | `ttl` | int | Inteiro não negativo |
-| `algo` | enum/string | Um dos quatro valores do enunciado |
+| `algo` | enum/string | `flooding` ou `random_walk` |
 | `seed` | int ou null | Opcional, para reproduzir sorteios |
 
 `search_id` será criado internamente por operação (UUID ou contador de sessão). Não reutilizar IDs entre buscas, mesmo pelo mesmo recurso.
@@ -331,12 +328,11 @@ Não adicionar `path` como campo necessário para entrega. A trajetória, se des
   "sender_id": "n6",
   "recipient_id": "n1",
   "resource_id": "r49",
-  "owner_id": "n6",
-  "found_via": "local"
+  "owner_id": "n6"
 }
 ```
 
-`found_via` é `local` quando o nó respondente possui o recurso ou `cache` quando ele apenas conhece a localização. Nesse último caso, `sender_id` e `owner_id` podem ser diferentes. `recipient_id` é sempre o solicitante original. RESPONSE não contém TTL de busca: é outro tipo de mensagem.
+Como só responde quem possui o recurso, `sender_id` e `owner_id` coincidem. `recipient_id` é sempre o solicitante original. RESPONSE não contém TTL de busca: é outro tipo de mensagem.
 
 Não confundir proprietário, respondente, remetente imediato e origem. O resultado deve indicar o proprietário, não apenas quem respondeu.
 
@@ -345,13 +341,13 @@ Não confundir proprietário, respondente, remetente imediato e origem. O result
 Campos mínimos e recomendados:
 
 - `search_id`, `node_id`, `resource_id`, `algo`, `ttl`, `seed`;
-- `success`, `owner_id` (nulo em falha), `responder_id`, `found_via` (local/cache/nulo);
+- `success`, `owner_id` (nulo em falha), `responder_id`;
 - `query_messages`, `response_messages`, `total_messages`, `unique_nodes`, `involved_node_ids`;
-- `termination_reason`: `local_hit`, `local_cache_hit`, `response_received`, `exhausted`;
-- `cache_hits`, `duplicate_queries`, `processed_query_events`, `pending_at_stop` (diagnóstico);
+- `termination_reason`: `local_hit`, `response_received`, `exhausted`;
+- `duplicate_queries`, `processed_query_events`, `pending_at_stop` (diagnóstico);
 - log ordenado de eventos, opcionalmente exportado separadamente para não sobrecarregar benchmarks.
 
-Os contadores começam do zero a cada operação. Incluir a origem no conjunto de nós envolvidos mesmo em busca local. `found_via` indica o mecanismo que produziu o resultado vencedor, enquanto `cache_hits` contabiliza todas as consultas de cache positivas processadas até o encerramento.
+Os contadores começam do zero a cada operação. Incluir a origem no conjunto de nós envolvidos mesmo em busca local.
 
 ## 8. Etapa 4 — Implementar Network e o transporte
 
@@ -403,8 +399,7 @@ Este pseudocódigo é ilustrativo; implementar validação com exceções apropr
 - Não usar a posição conhecida do proprietário para enviar QUERY diretamente a ele.
 - Não usar `nx.shortest_path` para decidir próximos saltos ou entregar respostas.
 - Não criar novas arestas ao responder.
-- Não atualizar automaticamente o cache de todos os nós visitados.
-- Não contabilizar como mensagens as chamadas internas de função, o acesso ao dicionário, o uso do cache ou a leitura de recursos locais.
+- Não contabilizar como mensagens as chamadas internas de função, o acesso ao dicionário ou a leitura de recursos locais.
 
 **Critério de conclusão:** teste de transporte prova que `n6 → n1` como RESPONSE funciona na rede de seis nós, enquanto a mesma entrega como QUERY é rejeitada. A topologia permanece idêntica após a resposta.
 
@@ -429,25 +424,25 @@ n1 (TTL 2)
             └─ QUERY → n5 (TTL 0)
 ```
 
-Neste desenho, os nós não reenviam para o remetente imediato no Flooding. Cada filho recebe uma nova mensagem com TTL reduzido. O envio de uma cópia para n2 não altera o TTL da cópia enviada para n3. O receptor com TTL zero consulta seu recurso local/cache conforme a convenção adotada, mas não encaminha a QUERY. Se encontrar o recurso, pode responder, pois RESPONSE não consome TTL.
+Neste desenho, os nós não reenviam para o remetente imediato no Flooding. Cada filho recebe uma nova mensagem com TTL reduzido. O envio de uma cópia para n2 não altera o TTL da cópia enviada para n3. O receptor com TTL zero consulta seu recurso local conforme a convenção adotada, mas não encaminha a QUERY. Se encontrar o recurso, pode responder, pois RESPONSE não consome TTL.
 
 ### 9.3. Fluxo de uma busca
 
 1. Validar os quatro parâmetros e gerar um `search_id` novo.
 2. Criar contexto com fila vazia, contadores zerados, origem envolvida e RNG da operação.
 3. Executar a consulta local da origem com o TTL inicial; no Flooding, marcar a origem como processada.
-4. Se houver resultado local/cache na origem, concluir com zero mensagens.
+4. Se a origem possuir o recurso, concluir com zero mensagens.
 5. Caso contrário, se houver TTL, enfileirar as QUERYs conforme a política.
 6. Enquanto a fila contiver eventos e a operação estiver ativa, entregar a mensagem mais antiga e executar seu tratamento.
-7. Para QUERY, o receptor consulta seus próprios recursos/cache e decide responder, descartar ou encaminhar.
-8. Para RESPONSE, entregar ao solicitante, validar o `search_id` e registrar o resultado. Em modo informado, o solicitante aprende a localização nesse momento.
+7. Para QUERY, o receptor consulta seus próprios recursos e decide responder, descartar ou encaminhar.
+8. Para RESPONSE, entregar ao solicitante, validar o `search_id` e registrar o resultado.
 9. Encerrar na primeira resposta recebida ou, se a fila esvaziar sem resposta, em `exhausted`.
-10. Registrar a quantidade de mensagens pendentes no momento do término; limpar a fila e o controle temporário de duplicatas antes da próxima busca. Preservar somente o cache conforme a política.
+10. Registrar a quantidade de mensagens pendentes no momento do término; limpar a fila e o controle temporário de duplicatas antes da próxima busca.
 
 ```mermaid
 flowchart TD
     A[Validar operação] --> B[Consultar origem]
-    B --> C{Recurso ou cache localizado?}
+    B --> C{Recurso localizado?}
     C -->|Sim| H[Sucesso local: zero mensagens]
     C -->|Não| D[Encaminhar se TTL permitir]
     D --> E{Fila contém evento?}
@@ -457,7 +452,7 @@ flowchart TD
     G -->|QUERY| J[Processar nó e gerar envios se necessário]
     J --> E
     G -->|RESPONSE| K[Origem recebe localização]
-    K --> L[Atualizar cache se informado e encerrar]
+    K --> L[Encerrar]
 ```
 
 ### 9.4. Definição de encerramento e métricas
@@ -481,13 +476,13 @@ O FIFO com saltos de custo unitário faz a primeira QUERY processada chegar com 
 ### 10.3. Pseudocódigo
 
 ```text
-process_flooding(node, query, informed):
+process_flooding(node, query):
     se query.search_id já está em node.seen_queries:
         registrar descarte de duplicata
         retornar
     adicionar query.search_id em node.seen_queries
 
-    owner = consultar recurso local e, se informed, cache local
+    owner = consultar recurso local
     se owner encontrado:
         se node é a origem:
             concluir localmente
@@ -509,7 +504,7 @@ process_flooding(node, query, informed):
             enviar QUERY pelo transporte
 ```
 
-A origem é tratada pelo mesmo comportamento, por meio de um contexto inicial sem remetente anterior (não é uma mensagem de rede). A versão informada será habilitada apenas na etapa 12.
+A origem é tratada pelo mesmo comportamento, por meio de um contexto inicial sem remetente anterior (não é uma mensagem de rede).
 
 **Critério de conclusão:** Flooding passa pelos testes de TTL, ciclos, recursos existentes/inexistentes e pelo exemplo manual da seção 15 (7 mensagens com TTL 3).
 
@@ -526,8 +521,8 @@ Permitir que o passeio volte ao remetente ou visite nós já visitados. É a ver
 ### 11.3. Pseudocódigo
 
 ```text
-process_random_walk(node, query, informed, rng):
-    owner = consultar recurso local e, se informed, cache local
+process_random_walk(node, query, rng):
+    owner = consultar recurso local
     se owner encontrado:
         se node é a origem:
             concluir localmente
@@ -547,7 +542,7 @@ process_random_walk(node, query, informed, rng):
     enviar QUERY pelo transporte
 ```
 
-Uma visita repetida à origem não implica sucesso; ela deve ser tratada normalmente. Com recursos/cache estáticos durante a operação, se a origem não possuía a informação no início, voltar a ela não cria um acerto espontâneo.
+Uma visita repetida à origem não implica sucesso; ela deve ser tratada normalmente. Com recursos estáticos durante a operação, se a origem não possuía a informação no início, voltar a ela não cria um acerto espontâneo.
 
 ### 11.4. Limites úteis para testes
 
@@ -555,40 +550,9 @@ Com TTL inicial T, há no máximo T mensagens QUERY. Se uma busca remota tiver s
 
 **Critério de conclusão:** validar o caso de percurso bem-sucedido da seção 15 (4 mensagens) e o caso de revisita com seed ou sorteio controlado.
 
-## 12. Etapa 8 — Informed Flooding e Informed Random Walk
+## 12. Etapa 8 — Variantes informadas (removida)
 
-O PDF (p. 4) descreve um cache local de informações sobre localização de recursos. O nó pode responder quando conhece o proprietário, mesmo sem possuir o recurso. As variantes informadas reutilizam exatamente a política de encaminhamento dos algoritmos básicos, mas consultam o cache antes de expandir a busca.
-
-### 12.1. Ordem da consulta local
-
-```text
-1. Se node.resources contém resource_id: retornar node.id, found_via=local.
-2. Se informed e node.cache contém resource_id:
-       retornar node.cache[resource_id], found_via=cache.
-3. Caso contrário, seguir a política de encaminhamento e o TTL.
-```
-
-Não consultar globalmente se a entrada do cache está correta durante a busca. Nesta versão, topologia e recursos são estáticos, portanto a informação aprendida permanece válida. A verdade global pode ser usada externamente pelos testes para verificar a resposta.
-
-### 12.2. Aprendizagem com retorno direto
-
-Exemplo: n1 consulta r49, a QUERY percorre n2 e n4, e n6 responde diretamente para n1. O cache de n1 passa a conter `r49 → n6`. Os caches de n2 e n4 não mudam, pois eles não receberam a resposta. n6 já possui o recurso e não precisa guardar uma entrada para si mesmo.
-
-Se n3 fizer outra busca por r49 e alcançar n1, n1 pode responder diretamente para n3 informando `owner_id=n6`, ainda que `sender_id=n1`. n3 passa a conhecer a localização. Não confundir o nó que responde com o proprietário.
-
-O cache é atualizado exclusivamente por uma RESPONSE entregue em uma operação informada, e somente pelo nó que a recebe (a origem). Se uma futura versão acrescentar mensagens de divulgação do cache, deverá contabilizá-las; isso não integra esta especificação.
-
-### 12.3. Persistência e isolamento
-
-- Cada nó inicia com um dicionário de cache vazio.
-- Manter caches na mesma instância `Network` entre operações informadas.
-- `flooding` e `random_walk` não consultam nem atualizam cache; não apagam caches preexistentes da sessão.
-- Uma nova configuração ou reinicialização explícita começa sem caches anteriores.
-- Não guardar resultados negativos em cache nesta versão.
-- Não preencher cache com o conteúdo do JSON ou um índice global de recursos. Pré-aquecimento experimental ocorre por consultas reais da simulação.
-- A origem com acerto de cache conclui sem mensagens de rede.
-
-**Critério de conclusão:** primeira busca informada fria, segunda busca quente na mesma origem e busca por outra origem com acerto em um nó intermediário passam pelos testes, comprovando que não há aprendizagem automática no trajeto de ida.
+Removida por orientação do professor: as variantes `informed_flooding` e `informed_random_walk`, o cache local de localização e a aprendizagem pela origem não fazem parte do trabalho. Não reintroduzir sem nova orientação.
 
 ## 13. Etapa 9 — Métricas e registro de eventos
 
@@ -601,17 +565,17 @@ O cache é atualizado exclusivamente por uma RESPONSE entregue em uma operação
 | `total_messages` | `query_messages + response_messages` |
 | `unique_nodes` | Cardinalidade do conjunto de IDs envolvidos |
 
-Inicializar `involved_node_ids` com a origem. A cada envio efetivo, adicionar remetente e destinatário. Uma revisita não aumenta a cardinalidade. Não adicionar o proprietário informado por cache se ele não participou da comunicação. Uma mensagem pendente no encerramento já conta porque foi enviada; seu destinatário entra no conjunto de envolvidos, mas não necessariamente no conjunto de nós que processaram a consulta.
+Inicializar `involved_node_ids` com a origem. A cada envio efetivo, adicionar remetente e destinatário. Uma revisita não aumenta a cardinalidade. Uma mensagem pendente no encerramento já conta porque foi enviada; seu destinatário entra no conjunto de envolvidos, mas não necessariamente no conjunto de nós que processaram a consulta.
 
 Distinguir total de nós envolvidos (por envio) de total de nós efetivamente processados, caso essa última métrica seja coletada. O PDF exige total de nós envolvidos; a convenção adotada deve aparecer nos slides.
 
 ### 13.2. Métricas adicionais
 
-Registrar sucesso, localização, mecanismo de descoberta, cache hits, duplicatas descartadas, mensagens pendentes, duração opcional e motivo do encerramento. Duração real da execução Python não representa latência de uma rede física; não apresentá-la como tal.
+Registrar sucesso, localização, duplicatas descartadas, mensagens pendentes, duração opcional e motivo do encerramento. Duração real da execução Python não representa latência de uma rede física; não apresentá-la como tal.
 
 ### 13.3. Log
 
-Eventos recomendados: `SEARCH_STARTED`, `LOCAL_LOOKUP`, `CACHE_HIT`, `QUERY_SENT`, `QUERY_RECEIVED`, `DUPLICATE_DROPPED`, `TTL_EXHAUSTED`, `RESPONSE_SENT`, `RESPONSE_RECEIVED`, `CACHE_UPDATED`, `SEARCH_FINISHED`.
+Eventos recomendados: `SEARCH_STARTED`, `LOCAL_LOOKUP`, `QUERY_SENT`, `QUERY_RECEIVED`, `DUPLICATE_DROPPED`, `TTL_EXHAUSTED`, `RESPONSE_SENT`, `RESPONSE_RECEIVED`, `SEARCH_FINISHED`.
 
 Cada evento deve ter `sequence`, `search_id`, tipo, IDs relevantes, recurso, TTL quando aplicável e contadores acumulados. O índice lógico é suficiente; timestamps reais são opcionais. A interface deve reproduzir esse log, não executar seu próprio algoritmo. Permitir desativar logs detalhados durante benchmarks sem mudar o comportamento nem a contagem.
 
@@ -635,9 +599,9 @@ python -m p2p.cli search --config configs/demo_6.json --node-id n1 --resource-id
 python -m p2p.cli interactive --config configs/demo_6.json
 ```
 
-O modo interativo deve manter a rede carregada, pedir origem, recurso, TTL e algoritmo a cada operação, aceitar seed opcional, mostrar o resultado e permitir exibir/limpar o cache, carregar nova configuração validada e sair. Não reiniciar os caches entre buscas informadas. Uma execução de busca única começa com rede e caches novos.
+O modo interativo deve manter a rede carregada, pedir origem, recurso, TTL e algoritmo a cada operação, aceitar seed opcional, mostrar o resultado, carregar nova configuração validada e sair. Uma execução de busca única começa com uma rede nova.
 
-Adicionar `--json` para saída estruturada e `--trace` para log detalhado, se conveniente. Validar a existência da origem, a sintaxe do recurso, TTL inteiro não negativo e os quatro nomes permitidos. A inexistência do recurso não é erro de entrada: é um cenário legítimo que deve executar o algoritmo e retornar falha de busca. Erros de configuração/parâmetros devem retornar status não zero e diagnóstico legível; uma busca válida sem sucesso pode retornar status zero com `success=false`.
+Adicionar `--json` para saída estruturada e `--trace` para log detalhado, se conveniente. Validar a existência da origem, a sintaxe do recurso, TTL inteiro não negativo e os dois nomes permitidos. A inexistência do recurso não é erro de entrada: é um cenário legítimo que deve executar o algoritmo e retornar falha de busca. Erros de configuração/parâmetros devem retornar status não zero e diagnóstico legível; uma busca válida sem sucesso pode retornar status zero com `success=false`.
 
 ### 14.2. Exemplo de saída esperado (não é resultado já executado)
 
@@ -689,14 +653,11 @@ Resultado: sucesso, 3 QUERY, 1 RESPONSE, **4 mensagens**, 4 nós distintos. Usar
 
 Um passeio alternativo `n1 → n2 → n1 → n3` com TTL 3 falha: 3 QUERY, 0 RESPONSE, 3 mensagens, 3 nós distintos. O retorno a n1 é permitido e não aumenta a contagem de nós únicos.
 
-### 15.4. Casos de TTL e cache
+### 15.4. Casos de TTL
 
 - Flooding com n1, r49, TTL 2: 4 QUERY, nenhuma RESPONSE, 5 nós, falha.
 - n1 busca r1 com TTL 0: sucesso local, 0 mensagens, 1 nó.
-- n1 busca r49 com TTL 0 e cache vazio: falha, 0 mensagens, 1 nó.
-- `informed_flooding`, n1, r49, TTL 3, cache frio: 7 mensagens; apenas n1 aprende `r49 → n6`.
-- Repetir a busca informada de n1 com TTL 0: sucesso pelo cache, 0 mensagens, 1 nó.
-- Depois desse aquecimento, `informed_random_walk` de n2 por r49, TTL 1, sorteio controlado para n1: n2 → n1 (QUERY), n1 → n2 (RESPONSE), 2 mensagens, 2 nós, proprietário n6 não visitado, n2 aprende a localização. O cache de n1 permanece correto.
+- n1 busca r49 com TTL 0: falha, 0 mensagens, 1 nó.
 
 Esses valores são resultados deduzidos manualmente das convenções adotadas e deverão ser verificados por testes; não apresentá-los como medições já realizadas.
 
@@ -727,12 +688,6 @@ Criar os testes junto com cada módulo, não apenas no final. Usar pytest e fixt
 | Random Walk, seed igual em sessões iguais | Mesma sequência de envios e métricas |
 | Recurso replicado | Primeiro proprietário informado é válido |
 | Recurso inexistente | Falha finita, sem RESPONSE positiva |
-| Cache frio | Equivalente à variante básica para a mesma entrada e sorteios, exceto aprendizagem |
-| Cache quente na origem | 0 mensagens, 1 nó |
-| Cache intermediário | Respondente diferente do proprietário; proprietário não visitado |
-| Retorno direto em busca informada | Só o solicitante aprende; intermediários permanecem inalterados |
-| Busca básica com cache previamente quente | Não usa nem modifica o cache |
-| Nova configuração ou reset | Cache vazio |
 | Buscas sucessivas pelo mesmo recurso | IDs distintos; seen_queries anterior não bloqueia nova busca |
 | Resposta concorrente e fila pendente | Primeira resposta entregue vence; envios prévios contados, nenhum envio após conclusão |
 | CLI e exportação | Parâmetros aceitos; saída válida; erro de entrada distinto de busca sem sucesso |
@@ -750,7 +705,6 @@ Criar os testes junto com cada módulo, não apenas no final. Usar pytest e fixt
 - Cada operação termina; a fila e o estado temporário são descartados antes da próxima operação.
 - No Random Walk, `query_messages <= ttl_inicial` e `response_messages <= 1`.
 - No Flooding, cada nó processa uma QUERY inédita por operação; mensagens duplicadas podem ser enviadas, recebidas e descartadas.
-- Acesso ao cache não produz mensagem por si só, e a aprendizagem não é global.
 
 ### 16.2. Testes de competição no Flooding
 
@@ -794,38 +748,35 @@ A distância mínima pode ser calculada offline pelo gerador experimental, nunca
 
 Usar TTL 2, 4, 8 e 16; incluir TTL 0 nos testes de regressão. Manter a matriz inicial gerenciável (por exemplo, uma origem e um recurso por categoria em cada configuração e ao menos 30 seeds para cada cenário estocástico). Expandir a amostra de origens se houver tempo; informar o tamanho efetivo.
 
-### 17.3. Protocolo de cache frio
+### 17.3. Protocolo
 
 1. Para cada configuração, selecionar a lista de consultas e os TTLs definidos.
-2. Usar uma instância independente da rede com cache vazio para cada execução.
-3. Executar os quatro algoritmos para as mesmas entradas.
-4. Para Random Walk e Informed Random Walk, utilizar ao menos 30 seeds por cenário e a mesma lista de seeds nas duas variantes.
-5. Para Flooding e Informed Flooding, uma execução por cenário determinístico basta. Não duplicar uma medição idêntica 30 vezes para inflar a amostra.
-6. Registrar cada operação individual, incluindo falhas. As versões informadas frias devem reproduzir as básicas nas mesmas condições, exceto aprendizagem após o resultado.
+2. Usar uma instância independente da rede para cada execução.
+3. Executar os dois algoritmos para as mesmas entradas.
+4. Para Random Walk, utilizar ao menos 30 seeds por cenário.
+5. Para Flooding, uma execução por cenário determinístico basta. Não duplicar uma medição idêntica 30 vezes para inflar a amostra.
+6. Registrar cada operação individual, incluindo falhas.
 
-### 17.4. Protocolo de cache quente
+### 17.4. Experimento com cache (removido)
 
-Usar um segundo experimento, claramente separado do frio. Para cada configuração, algoritmo e seed de repetição, iniciar rede independente e executar uma sequência predefinida de aquecimento. A sequência deve incluir consultas repetidas por uma mesma origem e consultas originadas em nós diferentes que possam encontrar um nó já informado. Usar TTL de aquecimento declarado (por exemplo, 16) e as mesmas entradas para todos os algoritmos. Não garantir acertos mediante acesso global: caches somente aprendem com buscas realmente bem-sucedidas.
-
-Registrar custo e taxa de sucesso do aquecimento separadamente. Depois executar a sequência de medição predefinida; preservar os caches ao longo dela. Os algoritmos básicos passam pela mesma sequência sem aprender. Usar seeds derivadas de um esquema fixo por repetição e consulta, compartilhadas entre variantes aleatórias. O estado inicial quente pode variar entre algoritmos por causa das buscas de aquecimento; explicitar essa diferença e não confundir com cache artificialmente idêntico. Iniciar do zero para cada sequência independente e não compartilhar cache entre algoritmos.
+Removido junto com as variantes informadas (seção 12).
 
 ### 17.5. Armazenamento de resultados
 
 Gerar `results/raw/searches.csv` com uma linha por busca, além de um manifesto JSON dos experimentos contendo parâmetros, seeds, versões e lista de configurações. Campos mínimos:
 
 ```text
-experiment_id,phase,cache_state,trial,topology,network_seed,num_nodes,
-num_edges,min_neighbors,max_neighbors,origin,resource,resource_category,
-nearest_owner_distance,ttl,algorithm,walk_seed,success,owner,responder,
-found_via,query_messages,response_messages,total_messages,unique_nodes,
-cache_hits,duplicate_queries,pending_at_stop,termination_reason
+trial,config,topology,network_seed,num_nodes,num_edges,min_neighbors,
+max_neighbors,origin,resource,resource_category,nearest_owner_distance,ttl,
+algorithm,walk_seed,success,owner,responder,query_messages,response_messages,
+total_messages,unique_nodes,duplicate_queries,pending_at_stop,termination_reason
 ```
 
-`phase`: `warmup` ou `measurement`. `cache_state`: `cold` ou `warm_workload` (sequência com possibilidade de cache preenchido). Campos não aplicáveis ficam vazios. Registrar a seed efetivamente usada em Random Walk; não rotular Flooding como estocástico. Não substituir resultados reais por médias fictícias. Guardar os dados brutos para auditoria.
+Campos não aplicáveis ficam vazios. Registrar a seed efetivamente usada em Random Walk; não rotular Flooding como estocástico. Não substituir resultados reais por médias fictícias. Guardar os dados brutos para auditoria.
 
 ### 17.6. Agregação e gráficos
 
-Agrupar por algoritmo, topologia, tamanho, TTL, categoria de recurso e condição de cache. Informar número de operações, média de mensagens, desvio padrão quando houver mais de uma observação, média de nós envolvidos e taxa de sucesso (`sucessos / total de buscas válidas`). Mostrar separadamente média de mensagens condicionada ao sucesso; se não houver sucessos, exibir N/A, nunca zero fictício. Não comparar custo bruto isoladamente quando a taxa de sucesso divergir.
+Agrupar por algoritmo, topologia, tamanho, TTL e categoria de recurso. Informar número de operações, média de mensagens, desvio padrão quando houver mais de uma observação, média de nós envolvidos e taxa de sucesso (`sucessos / total de buscas válidas`). Mostrar separadamente média de mensagens condicionada ao sucesso; se não houver sucessos, exibir N/A, nunca zero fictício. Não comparar custo bruto isoladamente quando a taxa de sucesso divergir.
 
 Gerar tabelas CSV em `results/tables/` e gráficos PNG em `results/charts/`:
 
@@ -833,7 +784,6 @@ Gerar tabelas CSV em `results/tables/` e gráficos PNG em `results/charts/`:
 2. Taxa de sucesso por algoritmo e TTL.
 3. Média de nós envolvidos por algoritmo.
 4. Impacto da densidade e do tamanho da rede sobre mensagens e sucesso.
-5. Comparação frio/quente para variantes informadas (e básicos como referência).
 
 Preferir gráficos separados ou facetas legíveis; eixos e legendas com unidades claras. Quando houver variabilidade, indicar desvio padrão ou outra medida escolhida e documentada. Indicar se os resultados são agregados por consultas ou por configuração, e manter as comparações equivalentes.
 
@@ -841,8 +791,7 @@ Preferir gráficos separados ou facetas legíveis; eixos e legendas com unidades
 
 - Flooding tende a alcançar mais nós e gerar mais mensagens, especialmente em grafos densos e TTL alto.
 - Random Walk limita os envios, mas pode não localizar recursos alcançáveis.
-- O cache pode reduzir mensagens e aumentar a chance de localizar um recurso conhecido, sobretudo em consultas repetidas.
-- O retorno direto tem custo de uma mensagem lógica em caso de resposta individual e não replica aprendizado pelos nós intermediários.
+- O retorno direto tem custo de uma mensagem lógica em caso de resposta individual.
 
 Essas são hipóteses, não conclusões experimentais. Explicar os resultados observados, inclusive se contrariarem as expectativas.
 
@@ -864,20 +813,20 @@ O professor considera representação gráfica e animação opcionais na p. 10. 
 
 - Selecionar/carregar um JSON e informar resultado da validação.
 - Exibir quantidade de nós, arestas e limites de vizinhos.
-- Exibir grafo com IDs, informações dos recursos e cache ao selecionar ou inspecionar um nó.
+- Exibir grafo com IDs e informações dos recursos ao selecionar ou inspecionar um nó.
 - Permitir escolher origem, digitar recurso (inclusive inexistente), selecionar TTL, algoritmo e seed opcional.
-- Botões para executar busca, reiniciar visualização, limpar cache e carregar outra configuração.
+- Botões para executar busca e carregar outra configuração.
 - Mostrar sucesso/falha, proprietário, respondente, total de mensagens, QUERY/RESPONSE e nós envolvidos.
 
 ### 18.2. Visualização dos eventos
 
-Manter posições dos nós fixas durante uma busca. Usar legenda que diferencie origem, não visitado, destinatário envolvido, nó processado, cache hit e proprietário. QUERY deve seguir a aresta real do grafo. A RESPONSE direta deve aparecer como seta tracejada temporária do respondente à origem, mesmo que não exista aresta entre ambos. A seta não altera grau nem conectividade.
+Manter posições dos nós fixas durante uma busca. Usar legenda que diferencie origem, não visitado, destinatário envolvido, nó processado e proprietário. QUERY deve seguir a aresta real do grafo. A RESPONSE direta deve aparecer como seta tracejada temporária do respondente à origem, mesmo que não exista aresta entre ambos. A seta não altera grau nem conectividade.
 
-Distinguir nó proprietário não visitado (informado via cache) de nó que efetivamente participou. Mostrar TTL da mensagem, contagem acumulada, eventos de envio/recebimento, descarte de duplicata e aprendizagem de cache. Como há eventos pendentes possíveis, distinguir mensagem enviada de mensagem entregue e nó envolvido de nó processado.
+Mostrar TTL da mensagem, contagem acumulada, eventos de envio/recebimento e descarte de duplicata. Como há eventos pendentes possíveis, distinguir mensagem enviada de mensagem entregue e nó envolvido de nó processado.
 
 ### 18.3. Animação
 
-Consumir o log do mesmo simulador, com controles de avançar, retroceder, reproduzir e velocidade ajustável; a reprodução deve ser apenas visual, não executar novamente a busca. Se a reprodução retroceder, reconstruir o estado visual pelo prefixo do log, sem desfazer o cache real da rede ou reaprender entradas. Usar estado de sessão para manter rede, cache, último resultado e layout entre interações.
+Consumir o log do mesmo simulador, com controles de avançar, retroceder, reproduzir e velocidade ajustável; a reprodução deve ser apenas visual, não executar novamente a busca. Se a reprodução retroceder, reconstruir o estado visual pelo prefixo do log, sem alterar a rede. Usar estado de sessão para manter rede, último resultado e layout entre interações.
 
 Uma reprodução de eventos previamente registrados é uma animação didática da simulação, não tráfego real. Se a equipe implementar um gerador de eventos ao vivo, manter a mesma política de FIFO, contagem e encerramento. Resultados no terminal e na interface devem ser idênticos para entradas/estado/seed equivalentes.
 
@@ -885,7 +834,7 @@ Uma reprodução de eventos previamente registrados é uma animação didática 
 streamlit run app.py
 ```
 
-**Critério de conclusão:** demonstrar a busca no exemplo de seis nós, a seta de retorno direto n6 → n1, TTL, contadores e cache persistente; trocar para outra topologia e realizar nova busca.
+**Critério de conclusão:** demonstrar a busca no exemplo de seis nós, a seta de retorno direto n6 → n1, TTL e contadores; trocar para outra topologia e realizar nova busca.
 
 ## 19. Etapa 15 — Integração e documentação de execução
 
@@ -914,12 +863,11 @@ O repositório e o README são materiais de apoio ao desenvolvimento e à reprod
 4. Arquitetura: topologia lógica e transporte por ID.
 5. Flooding: cópias, TTL e duplicatas.
 6. Random Walk: sorteio, revisitas e custo limitado.
-7. Variantes informadas: cache local e consequência do retorno direto.
-8. Métricas e metodologia experimental.
-9. Resultados de mensagens, nós envolvidos e taxa de sucesso.
-10. Análise do efeito da densidade, TTL e cache.
-11. Conclusões fundamentadas nos dados e limitações.
-12. Demonstração do programa (separada dos slides ou indicada no último slide).
+7. Métricas e metodologia experimental.
+8. Resultados de mensagens, nós envolvidos e taxa de sucesso.
+9. Análise do efeito da densidade e do TTL.
+10. Conclusões fundamentadas nos dados e limitações.
+11. Demonstração do programa (separada dos slides ou indicada no último slide).
 
 O agente deve produzir `docs/presentation_outline.md` com conteúdo proposto e referência aos gráficos gerados, usando os resultados reais. Não inventar nomes de integrantes. O compartilhamento no Google Drive e a apresentação ao vivo dependem da ação da equipe, salvo acesso e autorização explícita a ferramentas externas.
 
@@ -931,10 +879,8 @@ O agente deve produzir `docs/presentation_outline.md` com conteúdo proposto e r
 4. Executar Random Walk com seed previamente verificada; explicar que o percurso depende do sorteio.
 5. Mostrar busca com TTL insuficiente ou recurso inexistente.
 6. Demonstrar resposta direta ao solicitante e ausência de nova aresta.
-7. Executar busca informada com cache frio e repetir com TTL 0; demonstrar a aprendizagem somente na origem.
-8. Se possível, executar outra origem que receba resposta de um nó com cache, sem consultar o proprietário.
-9. Trocar para topologia maior/diferente e executar buscas comparáveis.
-10. Mostrar tabelas e gráficos reais e explicar as diferenças entre os algoritmos.
+7. Trocar para topologia maior/diferente e executar buscas comparáveis.
+8. Mostrar tabelas e gráficos reais e explicar as diferenças entre os algoritmos.
 
 ## 21. Ordem de execução do agente de programação
 
@@ -948,7 +894,7 @@ Implementar por etapas pequenas, verificando os critérios de cada fase antes de
 | 3 | Flooding | Contagem manual de 7 mensagens confirmada |
 | 4 | Random Walk | Caso de 4 mensagens e revisitas confirmados |
 | 5 | CLI e sessões | Busca com os parâmetros do professor executável |
-| 6 | Cache e variantes informadas | Cache frio/quente e isolamento confirmados |
+| 6 | Cache e variantes informadas (removida) | Dispensada pelo professor |
 | 7 | Testes de integração e regressão | Suíte executada e resultados registrados |
 | 8 | Geração de topologias, benchmarks, CSV e gráficos | Experimentos reproduzíveis em várias configurações |
 | 9 | Visualização e animação | Reprodução fiel do log, se implementada |
@@ -965,8 +911,6 @@ Implementar por etapas pequenas, verificando os critérios de cada fase antes de
 - [ ] Dicionário interno de nós utilizado somente para infraestrutura, não para busca global.
 - [ ] Flooding implementado manualmente e testado.
 - [ ] Random Walk implementado manualmente e testado.
-- [ ] Informed Flooding e Informed Random Walk implementados.
-- [ ] Cache persiste na sessão e não aprende artificialmente nos intermediários.
 - [ ] Métricas contabilizam ida, resposta e duplicatas enviadas, sem dupla contagem.
 - [ ] Nós envolvidos contabilizados por IDs únicos.
 - [ ] Encerramento ocorre na entrega da resposta à origem ou esgotamento da fila.
@@ -987,8 +931,8 @@ O projeto está tecnicamente pronto quando todos os requisitos obrigatórios R01
 
 A prioridade dos dois algoritmos básicos e a autorização do retorno direto foram informadas pelo aluno com base na aula. O PDF não estabelece um protocolo de retorno. A implementação por dicionário de nós formaliza essa orientação, sem exigir uma nova aresta ou um caminho de resposta. A contagem de uma RESPONSE lógica não equivale à quantidade de saltos físicos que um pacote faria na internet.
 
-A política de duplicatas, as revisitas do Random Walk, a consulta no TTL zero, o escalonamento FIFO, os critérios de encerramento, a contagem de nós envolvidos por envio, a ausência de mensagens negativas e as regras de isolamento de cache são convenções propostas para tornar a implementação inequívoca e os experimentos reproduzíveis. O professor não as detalha integralmente. Se houver orientação posterior, a equipe deve reconciliar código, testes e resultados.
+A política de duplicatas, as revisitas do Random Walk, a consulta no TTL zero, o escalonamento FIFO, os critérios de encerramento, a contagem de nós envolvidos por envio, e a ausência de mensagens negativas são convenções propostas para tornar a implementação inequívoca e os experimentos reproduzíveis. O professor não as detalha integralmente. Se houver orientação posterior, a equipe deve reconciliar código, testes e resultados.
 
-O simulador pressupõe nós estáticos e alcançáveis pelo transporte, entrega sem perdas e execução de uma busca por vez. Não modela latência física, NAT, falhas de conexão, churn, concorrência entre operações distintas ou invalidação de cache. Esses aspectos são extensões futuras, não requisitos explícitos deste trabalho. A foto do quadro é referência didática parcial, não uma fonte suficiente para reconstrução integral da topologia.
+O simulador pressupõe nós estáticos e alcançáveis pelo transporte, entrega sem perdas e execução de uma busca por vez. Não modela latência física, NAT, falhas de conexão, churn, ou concorrência entre operações distintas. Esses aspectos são extensões futuras, não requisitos explícitos deste trabalho. A foto do quadro é referência didática parcial, não uma fonte suficiente para reconstrução integral da topologia.
 
 **Fontes:** PDF do Trabalho 7 — Implementação de Algoritmos de Busca em Sistemas P2P, Prof. Nabor C. Mendonça (pp. 2–10); fotografia do quadro fornecida pelo aluno; decisões discutidas na conversa de especificação. As bibliotecas, estrutura de código, parâmetros experimentais e convenções complementares são propostas técnicas deste documento.
