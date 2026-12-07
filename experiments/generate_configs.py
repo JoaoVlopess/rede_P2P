@@ -4,7 +4,7 @@
 
 Escreve `<output>/benchmark/<nome>.json` (configurações completas, validadas
 pelo mesmo validador do programa) e `<output>/benchmark/manifest.json` com os
-metadados de cada rede, as consultas da fase fria e o workload da fase quente.
+metadados de cada rede e a lista fixa de consultas usada nos experimentos.
 
 Construção das topologias:
 - anel: n1-n2-...-nN-n1 (grau 2);
@@ -48,12 +48,7 @@ TOPOLOGIES = {
 
 REPLICATED_RESOURCE = "r_rep"
 MISSING_RESOURCE = "r_missing"
-COLD_ORIGINS = 5
-WARM_HOT_UNIQUE = 2  # recursos únicos "populares" + o replicado
-WARM_WARMUP_ORIGINS = 4  # origens de aquecimento por recurso popular
-WARM_REPEATED_ORIGINS = 2  # origens de medição que também aqueceram
-WARM_NEW_ORIGINS = 3  # origens de medição novas
-WARMUP_TTL = 16
+QUERY_ORIGINS = 5
 MAX_ATTEMPTS = 50
 
 
@@ -113,10 +108,10 @@ def owner_distance(dist: dict[str, int], resources: dict[str, list[str]], resour
     return min(found) if found else None
 
 
-def cold_queries(graph, resources, holders, rng) -> list[dict]:
+def build_queries(graph, resources, holders, rng) -> list[dict]:
     """Por origem: recurso local, próximo (distância 2, ou 1), mais distante, replicado e inexistente."""
     candidates = sorted((n for n in graph.nodes if n not in holders), key=lambda x: int(x[1:]))
-    origins = sorted(rng.sample(candidates, min(COLD_ORIGINS, len(candidates))), key=lambda x: int(x[1:]))
+    origins = sorted(rng.sample(candidates, min(QUERY_ORIGINS, len(candidates))), key=lambda x: int(x[1:]))
     queries = []
     for origin in origins:
         dist = nx.single_source_shortest_path_length(graph, origin) # calcula a menor distância entre o solicitante e todos os outros nós.
@@ -140,50 +135,6 @@ def cold_queries(graph, resources, holders, rng) -> list[dict]:
                 }
             )
     return queries
-
-
-def warm_workload(graph, resources, holders, rng) -> dict:
-    """Sequência de aquecimento e de medição para o experimento de cache quente.
-
-    Recursos populares: `r_rep` e dois recursos únicos sorteados. O aquecimento
-    consulta cada um a partir de várias origens (TTL 16). A medição repete
-    algumas dessas origens (consultas repetidas pela mesma origem) e inclui
-    origens novas (que podem alcançar nós já informados).
-    """
-    nodes = sorted(graph.nodes, key=lambda x: int(x[1:]))
-    unique_owners = rng.sample([n for n in nodes if n not in holders], WARM_HOT_UNIQUE)
-    hot = [(f"r{o[1:]}", "remote") for o in sorted(unique_owners, key=lambda x: int(x[1:]))]
-    hot.append((REPLICATED_RESOURCE, "replicated"))
-
-    owners_of = {r: {n for n, items in resources.items() if r in items} for r, _ in hot}
-    all_owners = set().union(*owners_of.values())
-    eligible = [n for n in nodes if n not in all_owners]
-
-    warmup_origins = sorted(rng.sample(eligible, WARM_WARMUP_ORIGINS), key=lambda x: int(x[1:]))
-    repeated = warmup_origins[:WARM_REPEATED_ORIGINS]
-    fresh = sorted(
-        rng.sample([n for n in eligible if n not in warmup_origins], WARM_NEW_ORIGINS), key=lambda x: int(x[1:])
-    )
-
-    def entry(origin, resource_id, category):
-        dist = nx.single_source_shortest_path_length(graph, origin)
-        return {
-            "origin": origin,
-            "resource": resource_id,
-            "category": category,
-            "nearest_owner_distance": owner_distance(dist, resources, resource_id),
-        }
-
-    warmup = [entry(o, r, c) for r, c in hot for o in warmup_origins]
-    measurement = [entry(o, r, c) for r, c in hot for o in repeated + fresh]
-    return {
-        "hot_resources": [r for r, _ in hot],
-        "warmup_ttl": WARMUP_TTL,
-        "warmup": warmup,
-        "repeated_origins": repeated,
-        "new_origins": fresh,
-        "measurement": measurement,
-    }
 
 
 def generate(output: Path, base_seed: int, sizes=SIZES, topologies=None) -> dict:
@@ -234,8 +185,7 @@ def generate(output: Path, base_seed: int, sizes=SIZES, topologies=None) -> dict
                         "replicated_resource": REPLICATED_RESOURCE,
                         "replica_holders": holders,
                         "missing_resource": MISSING_RESOURCE,
-                        "cold_queries": cold_queries(graph, resources, holders, rng),
-                        "warm_workload": warm_workload(graph, resources, holders, rng),
+                        "queries": build_queries(graph, resources, holders, rng),
                     }
                 )
     manifest = {

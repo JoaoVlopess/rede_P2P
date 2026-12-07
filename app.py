@@ -105,13 +105,6 @@ with st.sidebar:
     seed_text = st.text_input("Seed (opcional, só para random walk)", value="")
 
     run = st.button("Executar busca", type="primary", width="stretch")
-    col1, col2 = st.columns(2)
-    if col1.button("Limpar cache", width="stretch"):
-        network.clear_caches()
-        st.toast("Caches de todos os nós esvaziados.")
-    if col2.button("Reiniciar rede", width="stretch", help="Recarrega a configuração: caches vazios"):
-        load_network(state.source)
-        st.rerun()
 
 if run:
     try:
@@ -131,11 +124,10 @@ st.title("Busca em redes P2P não estruturadas")
 result = state.result
 
 if result is None:
-    st.caption("Passe o mouse sobre um nó para ver recursos, vizinhos e cache. Execute uma busca na barra lateral.")
+    st.caption("Passe o mouse sobre um nó para ver recursos e vizinhos. Execute uma busca na barra lateral.")
     st.plotly_chart(figure(network, state.pos), width="stretch")
 else:
-    found = f"sim, em **{result.owner_id}** (respondeu {result.responder_id}, via {result.found_via.value})" \
-        if result.success else "não"  # fmt: skip
+    found = f"sim, em **{result.owner_id}**" if result.success else "não"
     seed_info = f" · seed {result.seed}" if result.seed is not None else ""
     st.markdown(
         f"**{result.algo.value}** · {result.node_id} busca {result.resource_id} · TTL {result.ttl}{seed_info} — "
@@ -146,7 +138,7 @@ else:
     m[1].metric("Mensagens RESPONSE", result.response_messages)
     m[2].metric("Total de mensagens", result.total_messages)
     m[3].metric("Nós envolvidos", result.unique_nodes)
-    m[4].metric("Duplicatas / cache hits", f"{result.duplicate_queries} / {result.cache_hits}")
+    m[4].metric("Duplicatas descartadas", result.duplicate_queries)
 
     frames = state.frames
     st.caption(
@@ -177,7 +169,7 @@ else:
             width="stretch",
         )
 
-with st.expander("Nós, vizinhos, recursos e cache"):
+with st.expander("Nós, vizinhos e recursos"):
     st.dataframe(
         pd.DataFrame(
             [
@@ -185,7 +177,6 @@ with st.expander("Nós, vizinhos, recursos e cache"):
                     "nó": n,
                     "vizinhos": ", ".join(network.neighbors_of(n)),
                     "recursos": ", ".join(sorted(network.resources_of(n), key=natural)),
-                    "cache": ", ".join(f"{r}→{o}" for r, o in sorted(network.cache_of(n).items())) or "",
                 }
                 for n in sorted(network.node_ids(), key=natural)
             ]

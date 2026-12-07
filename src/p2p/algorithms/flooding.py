@@ -4,8 +4,6 @@ Cada nó processa uma QUERY inédita por operação: consulta seus dados locais 
 se não localizar o recurso e o TTL permitir, encaminha uma cópia a cada
 vizinho, exceto ao remetente imediato. Cópias repetidas recebidas por causa
 de ciclos são descartadas pelo próprio receptor (o envio já foi contado).
-A variante informada usa esta mesma política; a diferença está na consulta
-local feita pelo contexto.
 """
 
 from __future__ import annotations

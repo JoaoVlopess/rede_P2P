@@ -5,7 +5,7 @@ from helpers import ScriptedRng, sends
 
 from p2p.config import config_from_dict
 from p2p.metrics import EventType
-from p2p.models import FoundVia, TerminationReason
+from p2p.models import TerminationReason
 from p2p.network import Network
 from p2p.simulator import Simulator
 
@@ -29,7 +29,6 @@ def test_reference_walk_success(demo_network):
     ]
     assert result.success
     assert result.owner_id == "n6" and result.responder_id == "n6"
-    assert result.found_via == FoundVia.LOCAL
     assert result.query_messages == 3
     assert result.response_messages == 1
     assert result.total_messages == 4

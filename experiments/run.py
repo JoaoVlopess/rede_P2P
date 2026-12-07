@@ -7,19 +7,12 @@ Lê somente as configurações listadas em `<configs>/benchmark/manifest.json`
 - `<output>/searches.csv`: uma linha por busca, inclusive falhas;
 - `<output>/manifest.json`: parâmetros, seeds, versões e configurações usadas.
 
-E1 (cache frio): para cada consulta fixa, TTL e algoritmo, uma rede nova com
-caches vazios. Flooding e Informed Flooding rodam uma vez (determinísticos);
-Random Walk e Informed Random Walk rodam `--trials` vezes com a mesma lista
-de seeds nas duas variantes.
+Para cada consulta fixa, TTL e algoritmo, uma rede nova. Flooding roda uma
+vez (determinístico); Random Walk roda `--trials` vezes, com seeds diferentes.
 
-E2 (workload quente): para cada TTL de medição, algoritmo e repetição, uma
-rede nova executa o aquecimento (TTL 16) e depois a sequência de medição,
-preservando os caches ao longo dela. Os básicos passam pela mesma sequência
-sem aprender.
-
-Seeds dos passeios: derive_seed(seed base, experimento, configuração,
-consulta, TTL, repetição) — não dependem do algoritmo, por isso são
-compartilhadas entre as variantes básica e informada.
+Seeds dos passeios: derive_seed(seed base, "E1", configuração, consulta, TTL,
+repetição). "E1" é só um rótulo fixo do esquema, mantido para que as seeds
+continuem as mesmas das execuções anteriores.
 """
 
 from __future__ import annotations
@@ -45,20 +38,14 @@ from p2p.network import Network
 from p2p.simulator import Simulator
 
 TTLS = (2, 4, 8, 16)
-ALGORITHMS = (
-    Algorithm.FLOODING,
-    Algorithm.INFORMED_FLOODING,
-    Algorithm.RANDOM_WALK,
-    Algorithm.INFORMED_RANDOM_WALK,
-)
-STOCHASTIC = {Algorithm.RANDOM_WALK, Algorithm.INFORMED_RANDOM_WALK}
+ALGORITHMS = (Algorithm.FLOODING, Algorithm.RANDOM_WALK)
+STOCHASTIC = {Algorithm.RANDOM_WALK}
 
 FIELDS = [
-    "experiment_id", "phase", "cache_state", "trial", "config", "topology", "network_seed",
-    "num_nodes", "num_edges", "min_neighbors", "max_neighbors", "origin", "resource",
-    "resource_category", "nearest_owner_distance", "ttl", "measurement_ttl", "algorithm",
-    "walk_seed", "success", "owner", "responder", "found_via", "query_messages",
-    "response_messages", "total_messages", "unique_nodes", "cache_hits", "duplicate_queries",
+    "trial", "config", "topology", "network_seed", "num_nodes", "num_edges", "min_neighbors",
+    "max_neighbors", "origin", "resource", "resource_category", "nearest_owner_distance", "ttl",
+    "algorithm", "walk_seed", "success", "owner", "responder", "query_messages",
+    "response_messages", "total_messages", "unique_nodes", "duplicate_queries",
     "pending_at_stop", "termination_reason",
 ]  # fmt: skip
 
@@ -76,11 +63,11 @@ def run_config(entry: dict, configs_dir: Path, trials: int, base_seed: int, ttls
     }
     rows: list[dict] = []
 
-    def record(result: SearchResult, query: dict, **extra) -> None:
+    def record(result: SearchResult, query: dict, trial: int) -> None:
         rows.append(
             base
-            | extra
             | {
+                "trial": trial,
                 "origin": result.node_id,
                 "resource": result.resource_id,
                 "resource_category": query["category"],
@@ -91,54 +78,25 @@ def run_config(entry: dict, configs_dir: Path, trials: int, base_seed: int, ttls
                 "success": result.success,
                 "owner": result.owner_id,
                 "responder": result.responder_id,
-                "found_via": result.found_via.value if result.found_via else None,
                 "query_messages": result.query_messages,
                 "response_messages": result.response_messages,
                 "total_messages": result.total_messages,
                 "unique_nodes": result.unique_nodes,
-                "cache_hits": result.cache_hits,
                 "duplicate_queries": result.duplicate_queries,
                 "pending_at_stop": result.pending_at_stop,
                 "termination_reason": result.termination_reason.value,
             }
         )
 
-    # E1 — cache frio: rede independente por execução.
-    for qi, query in enumerate(entry["cold_queries"]):
+    # Rede independente por execução.
+    for qi, query in enumerate(entry["queries"]):
         for ttl in ttls:
             for algo in ALGORITHMS:
                 for trial in range(trials) if algo in STOCHASTIC else [0]:
                     seed = derive_seed(base_seed, "E1", entry["name"], qi, ttl, trial) if algo in STOCHASTIC else None
                     sim = Simulator(Network(config), log_events=False)
                     result = sim.search(query["origin"], query["resource"], ttl, algo, seed)
-                    record(
-                        result, query,
-                        experiment_id="E1_cold", phase="measurement", cache_state="cold",
-                        trial=trial, measurement_ttl=ttl,
-                    )  # fmt: skip
-
-    # E2 — workload quente: aquecimento + medição na mesma rede, por sequência independente.
-    workload = entry["warm_workload"]
-    for ttl in ttls:
-        for algo in ALGORITHMS:
-            for trial in range(trials) if algo in STOCHASTIC else [0]:
-                sim = Simulator(Network(config), log_events=False)
-                for phase, queries, phase_ttl in (
-                    ("warmup", workload["warmup"], workload["warmup_ttl"]),
-                    ("measurement", workload["measurement"], ttl),
-                ):
-                    for qi, query in enumerate(queries):
-                        seed = (
-                            derive_seed(base_seed, "E2", entry["name"], ttl, trial, phase, qi)
-                            if algo in STOCHASTIC
-                            else None
-                        )
-                        result = sim.search(query["origin"], query["resource"], phase_ttl, algo, seed)
-                        record(
-                            result, query,
-                            experiment_id="E2_warm", phase=phase, cache_state="warm_workload",
-                            trial=trial, measurement_ttl=ttl,
-                        )  # fmt: skip
+                    record(result, query, trial)
     return rows
 
 
@@ -186,11 +144,6 @@ def main(argv: list[str] | None = None) -> int:
             writer.writerows(rows)
 
     total = sum(len(r) for r in results)
-    counts: dict[str, int] = {}
-    for rows in results:
-        for row in rows:
-            key = f"{row['experiment_id']}/{row['phase']}"
-            counts[key] = counts.get(key, 0) + 1
 
     manifest = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -208,17 +161,12 @@ def main(argv: list[str] | None = None) -> int:
             "ttls": list(ttls),
             "algorithms": [a.value for a in ALGORITHMS],
             "stochastic_algorithms": sorted(a.value for a in STOCHASTIC),
-            "walk_seed_scheme": "derive_seed(base_seed, experimento, configuração, consulta|TTL, repetição[, fase]) "
-            "— igual para random_walk e informed_random_walk",
+            "walk_seed_scheme": "derive_seed(base_seed, 'E1', configuração, consulta, TTL, repetição)",
             "generator_base_seed": bench["base_seed"],
         },
-        "protocols": {
-            "E1_cold": "rede nova com caches vazios a cada busca; consultas fixas por configuração "
-            "(local, near, far, replicated, nonexistent); determinísticos 1x, passeios `trials`x",
-            "E2_warm": "por (configuração, TTL de medição, algoritmo, repetição): rede nova, aquecimento com "
-            "TTL 16 e depois sequência de medição com caches preservados; básicos não aprendem",
-        },
-        "rows": {"total": total, **counts},
+        "protocol": "rede nova a cada busca; consultas fixas por configuração "
+        "(local, near, far, replicated, nonexistent); flooding 1x, random_walk `trials`x",
+        "rows": total,
         "outputs": {"searches_csv": str(csv_path), "searches_sha256": sha256(csv_path)},
         "configs": [
             {

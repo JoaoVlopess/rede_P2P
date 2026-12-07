@@ -58,13 +58,6 @@ class Network:
     def resources_of(self, node_id: str) -> frozenset[str]:
         return self._resolve(node_id).resources
 
-    def cache_of(self, node_id: str) -> dict[str, str]:
-        return dict(self._resolve(node_id).cache)
-
-    def clear_caches(self) -> None:
-        for node in self._nodes.values():
-            node.cache.clear()
-
     def clear_search_state(self) -> None:
         """Descarta o controle temporário de duplicatas ao fim de cada operação."""
         for node in self._nodes.values():

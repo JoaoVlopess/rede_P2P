@@ -3,7 +3,7 @@ from helpers import sends
 
 from p2p.config import config_from_dict
 from p2p.metrics import EventType
-from p2p.models import Algorithm, FoundVia, TerminationReason
+from p2p.models import Algorithm, TerminationReason
 from p2p.network import Network
 from p2p.simulator import Simulator
 
@@ -49,7 +49,6 @@ def test_reference_flooding_n1_r49_ttl3(demo_network):
     ]
     assert result.success
     assert result.owner_id == "n6" and result.responder_id == "n6"
-    assert result.found_via == FoundVia.LOCAL
     assert result.query_messages == 6
     assert result.response_messages == 1
     assert result.total_messages == 7

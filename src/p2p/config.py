@@ -201,7 +201,7 @@ def config_from_dict(data: Any, source: str | None = None) -> NetworkConfig:
 
 
 def build_nodes(config: NetworkConfig) -> dict[str, Node]:
-    """Cria nós com vizinhos ordenados por ID e caches vazios e independentes."""
+    """Cria nós independentes, com vizinhos ordenados por ID."""
     return {
         node_id: Node(
             node_id=node_id,

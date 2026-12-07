@@ -2,7 +2,7 @@
 
 A animação não executa a busca de novo: `replay` reconstrói o estado visual
 de cada passo a partir do log de eventos do `SearchResult`. Retroceder é só
-reconstruir um prefixo menor do log; o cache real da rede não é tocado.
+reconstruir um prefixo menor do log; a rede não é tocada.
 
 Requer plotly (dependência opcional da interface, fora do núcleo).
 """
@@ -33,9 +33,7 @@ NODE_STYLES = {
     "unvisited": ("Não visitado", "#c3c2b7", "circle"),
     "involved": ("Destinatário (ainda não processou)", "#86b6ef", "circle"),
     "processed": ("Processou a busca", "#2a78d6", "circle"),
-    "cache_hit": ("Acerto de cache", "#eda100", "square"),
     "owner": ("Proprietário", "#1baf7a", "diamond"),
-    "owner_remote": ("Proprietário (não visitado)", "#1baf7a", "diamond-open"),
     "origin": ("Solicitante", "#6250d6", "star"),
 }
 
@@ -48,7 +46,6 @@ class FrameState:
     event: Event | None
     processed: frozenset[str] = frozenset()
     involved: frozenset[str] = frozenset()
-    cache_hits: frozenset[str] = frozenset()
     owner_id: str | None = None
     traversed: tuple[tuple[str, str], ...] = ()
     current_query: tuple[str, str] | None = None
@@ -68,8 +65,6 @@ def describe(event: Event) -> str:
         case EventType.LOCAL_LOOKUP:
             found = "encontrou" if d.get("found") else "não possui"
             return f"{event.node_id} consulta seus recursos: {found} {event.resource_id}."
-        case EventType.CACHE_HIT:
-            return f"{event.node_id} encontra no cache: {event.resource_id} está em {d.get('owner_id')}."
         case EventType.QUERY_SENT:
             return f"{event.sender_id} envia QUERY para {event.recipient_id} (TTL {event.ttl})."
         case EventType.QUERY_RECEIVED:
@@ -82,12 +77,10 @@ def describe(event: Event) -> str:
         case EventType.RESPONSE_SENT:
             return (
                 f"{event.sender_id} envia RESPONSE direta para {event.recipient_id}: "
-                f"{event.resource_id} está em {d.get('owner_id')} (via {d.get('found_via')})."
+                f"{event.resource_id} está em {d.get('owner_id')}."
             )
         case EventType.RESPONSE_RECEIVED:
             return f"{event.node_id} recebe a RESPONSE de {event.sender_id}."
-        case EventType.CACHE_UPDATED:
-            return f"{event.node_id} aprende: {event.resource_id} -> {d.get('owner_id')}."
         case EventType.SEARCH_FINISHED:
             ok = "sucesso" if d.get("success") else "sem sucesso"
             return f"Busca encerrada ({d.get('reason')}, {ok}); {d.get('pending_at_stop')} mensagem(ns) pendente(s)."
@@ -99,7 +92,6 @@ def replay(result: SearchResult) -> list[FrameState]:
     frames = [FrameState(step=0, event=None, involved=frozenset({result.node_id}))]
     processed: set[str] = set()
     involved: set[str] = {result.node_id}
-    cache_hits: set[str] = set()
     traversed: list[tuple[str, str]] = []
     responses: list[tuple[str, str]] = []
     owner_id = None
@@ -110,9 +102,6 @@ def replay(result: SearchResult) -> list[FrameState]:
         match event.type:
             case EventType.LOCAL_LOOKUP:
                 processed.add(event.node_id)
-            case EventType.CACHE_HIT:
-                cache_hits.add(event.node_id)
-                owner_id = owner_id or event.details.get("owner_id")
             case EventType.QUERY_SENT:
                 involved.update((event.sender_id, event.recipient_id))
                 current_query = (event.sender_id, event.recipient_id)
@@ -137,7 +126,6 @@ def replay(result: SearchResult) -> list[FrameState]:
                 event=event,
                 processed=frozenset(processed),
                 involved=frozenset(involved),
-                cache_hits=frozenset(cache_hits),
                 owner_id=owner_id,
                 traversed=tuple(traversed),
                 current_query=current_query,
@@ -157,9 +145,7 @@ def node_state(node_id: str, origin_id: str | None, frame: FrameState | None) ->
     if node_id == origin_id:
         return "origin"
     if node_id == frame.owner_id:
-        return "owner" if node_id in frame.involved else "owner_remote"
-    if node_id in frame.cache_hits:
-        return "cache_hit"
+        return "owner"
     if node_id in frame.processed:
         return "processed"
     if node_id in frame.involved:
@@ -243,7 +229,7 @@ def figure(
                 textposition="middle center",
                 textfont={"size": 10, "color": "#ffffff" if state in ("processed", "origin", "owner") else "#0b0b0b"},
                 marker={"size": 30 if show_labels else 14, "color": color, "symbol": symbol,
-                        "line": {"color": color if symbol.endswith("open") else SURFACE, "width": 2}},
+                        "line": {"color": SURFACE, "width": 2}},
                 customdata=[_hover(network, n) for n in ids],
                 hovertemplate="%{customdata}<extra></extra>",
                 showlegend=frame is not None,
@@ -272,8 +258,7 @@ def figure(
 def _hover(network: Network, node_id: str) -> str:
     resources = ", ".join(sorted(network.resources_of(node_id)))
     neighbors = ", ".join(network.neighbors_of(node_id)) or "-"
-    cache = ", ".join(f"{r}→{o}" for r, o in sorted(network.cache_of(node_id).items())) or "vazio"
-    return f"<b>{node_id}</b><br>recursos: {resources}<br>vizinhos: {neighbors}<br>cache: {cache}"
+    return f"<b>{node_id}</b><br>recursos: {resources}<br>vizinhos: {neighbors}"
 
 
 # --- Animação no navegador ------------------------------------------------------------------
@@ -296,15 +281,9 @@ def summarize(events: list[Event], node_id: str, origin_id: str) -> str:
     resource = events[0].resource_id if events else ""
     if EventType.RESPONSE_RECEIVED in types:
         e = by_type[EventType.RESPONSE_RECEIVED]
-        learned = " e guarda no cache" if EventType.CACHE_UPDATED in types else ""
-        return f"{node_id} recebe a RESPONSE de {e.sender_id}: {resource} está em {e.details.get('owner_id')}{learned}."
+        return f"{node_id} recebe a RESPONSE de {e.sender_id}: {resource} está em {e.details.get('owner_id')}."
     if EventType.DUPLICATE_DROPPED in types:
         return f"{node_id} já processou esta busca: descarta a QUERY repetida (mas ela já contou)."
-    if EventType.CACHE_HIT in types:
-        owner = by_type[EventType.CACHE_HIT].details.get("owner_id")
-        if node_id == origin_id:
-            return f"{node_id} já sabe pelo cache que {resource} está em {owner}: termina sem enviar mensagens."
-        return f"{node_id} sabe pelo cache que {resource} está em {owner} → responde direto a {origin_id}."
     lookup = by_type.get(EventType.LOCAL_LOOKUP)
     if lookup is not None and lookup.details.get("found"):
         if node_id == origin_id:
@@ -325,8 +304,8 @@ def _node_arrays(network: Network, frame: FrameState, origin_id: str):
         _, color, symbol = NODE_STYLES[node_state(node_id, origin_id, frame)]
         colors.append(color)
         symbols.append(symbol)
-        lines.append(color if symbol.endswith("open") else SURFACE)
-        texts.append("#ffffff" if color in ("#2a78d6", "#6250d6", "#1baf7a") and not symbol.endswith("open") else "#0b0b0b")
+        lines.append(SURFACE)
+        texts.append("#ffffff" if color in ("#2a78d6", "#6250d6", "#1baf7a") else "#0b0b0b")
     return colors, symbols, lines, texts
 
 
@@ -374,7 +353,7 @@ def animation_figure(
     base = [fig.data[0]]
     legend = [go.Scatter(x=[None], y=[None], mode="markers", name=label,
                          marker={"color": color, "symbol": symbol, "size": 12,
-                                 "line": {"color": color if symbol.endswith("open") else SURFACE, "width": 2}})
+                                 "line": {"color": SURFACE, "width": 2}})
               for label, color, symbol in NODE_STYLES.values()]  # fmt: skip
     legend += [
         go.Scatter(x=[None], y=[None], mode="lines+markers", name="QUERY (segue a aresta)",

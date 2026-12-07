@@ -29,24 +29,14 @@ import pandas as pd  # noqa: E402
 REMOTE = ["near", "far", "replicated"]
 TOPOLOGY_ORDER = ["ring", "sparse", "dense"]
 TOPOLOGY_LABEL = {"ring": "Anel (grau 2)", "sparse": "Esparsa (grau médio 3)", "dense": "Densa (grau médio 6)"}
-ALGO_ORDER = ["flooding", "informed_flooding", "random_walk", "informed_random_walk"]
-ALGO_LABEL = {
-    "flooding": "Flooding",
-    "informed_flooding": "Informed Flooding",
-    "random_walk": "Random Walk",
-    "informed_random_walk": "Informed Random Walk",
-}
+ALGO_ORDER = ["flooding", "random_walk"]
+ALGO_LABEL = {"flooding": "Flooding", "random_walk": "Random Walk"}
 FOCUS_TTL = 8
 
-# Paleta de referência (tema claro), validada: slots categóricos 1–4 por algoritmo
-# (a cor segue a entidade em todos os gráficos) e rampa ordinal azul para densidade.
-COLORS = {
-    "flooding": "#2a78d6",
-    "informed_flooding": "#eb6834",
-    "random_walk": "#1baf7a",
-    "informed_random_walk": "#eda100",
-}
-MARKERS = {"flooding": "o", "informed_flooding": "s", "random_walk": "^", "informed_random_walk": "D"}
+# Paleta de referência (tema claro), validada: uma cor por algoritmo (a cor segue
+# a entidade em todos os gráficos) e rampa ordinal azul para densidade.
+COLORS = {"flooding": "#2a78d6", "random_walk": "#1baf7a"}
+MARKERS = {"flooding": "o", "random_walk": "^"}
 DENSITY_COLORS = {"ring": "#86b6ef", "sparse": "#2a78d6", "dense": "#104281"}
 DENSITY_MARKERS = {"ring": "o", "sparse": "s", "dense": "D"}
 SURFACE = "#fcfcfb"
@@ -77,7 +67,6 @@ def aggregate(df: pd.DataFrame, by: list[str]) -> pd.DataFrame:
         std_unique_nodes=("unique_nodes", "std"),
         mean_duplicate_queries=("duplicate_queries", "mean"),
         mean_pending_at_stop=("pending_at_stop", "mean"),
-        mean_cache_hits=("cache_hits", "mean"),
     )
     success_only = df[df["success"]].groupby(by, sort=False)["total_messages"].mean()
     out["mean_messages_when_success"] = success_only.reindex(out.index)
@@ -93,7 +82,7 @@ def _sort(df: pd.DataFrame) -> pd.DataFrame:
     if "topology" in df:
         df = df.assign(_t=df["topology"].map(TOPOLOGY_ORDER.index))
         keys.append("_t")
-    for col in ("num_nodes", "algorithm", "ttl", "measurement_ttl", "resource_category"):
+    for col in ("num_nodes", "algorithm", "ttl", "resource_category"):
         if col in df:
             if col == "algorithm":
                 df = df.assign(_a=df["algorithm"].map(ALGO_ORDER.index))
@@ -105,43 +94,29 @@ def _sort(df: pd.DataFrame) -> pd.DataFrame:
 
 def build_tables(df: pd.DataFrame, out: Path) -> dict[str, pd.DataFrame]:
     out.mkdir(parents=True, exist_ok=True)
-    cold = df[df["experiment_id"] == "E1_cold"]
-    warm = df[df["experiment_id"] == "E2_warm"]
-    measure = warm[warm["phase"] == "measurement"]
+    remote = df[df["resource_category"].isin(REMOTE)]
     tables = {
-        "cold_by_category": aggregate(cold, ["topology", "num_nodes", "algorithm", "ttl", "resource_category"]),
-        "cold_remote_by_size": aggregate(
-            cold[cold["resource_category"].isin(REMOTE)], ["topology", "num_nodes", "algorithm", "ttl"]
+        "by_category": aggregate(df, ["topology", "num_nodes", "algorithm", "ttl", "resource_category"]),
+        "remote_by_size": aggregate(remote, ["topology", "num_nodes", "algorithm", "ttl"]),
+        "remote_by_topology": aggregate(remote, ["topology", "algorithm", "ttl"]),
+        "nonexistent_cost": aggregate(
+            df[df["resource_category"] == "nonexistent"], ["topology", "num_nodes", "algorithm", "ttl"]
         ),
-        "cold_remote_by_topology": aggregate(cold[cold["resource_category"].isin(REMOTE)], ["topology", "algorithm", "ttl"]),
-        "cold_nonexistent_cost": aggregate(
-            cold[cold["resource_category"] == "nonexistent"], ["topology", "num_nodes", "algorithm", "ttl"]
-        ),
-        "warm_measurement": aggregate(measure, ["topology", "num_nodes", "algorithm", "measurement_ttl"]),
-        "warm_measurement_by_topology": aggregate(measure, ["topology", "algorithm", "measurement_ttl"]),
-        "warm_warmup_cost": aggregate(warm[warm["phase"] == "warmup"], ["topology", "num_nodes", "algorithm"]),
     }
     for name, table in tables.items():
         tables[name] = _sort(table)
         tables[name].round(4).to_csv(out / f"{name}.csv", index=False, na_rep="N/A")
 
-    # Tabela resumida para slides: TTL de foco, frio vs workload quente, por topologia.
-    cold_focus = tables["cold_remote_by_topology"].query("ttl == @FOCUS_TTL")
-    warm_focus = tables["warm_measurement_by_topology"].query("measurement_ttl == @FOCUS_TTL")
-    rows = []
-    for _, r in cold_focus.iterrows():
-        rows.append(_slide_row("frio (E1)", r))
-    for _, r in warm_focus.iterrows():
-        rows.append(_slide_row("workload quente (E2)", r))
-    slide = pd.DataFrame(rows)
+    # Tabela resumida para slides: TTL de foco, por topologia.
+    focus = tables["remote_by_topology"].query("ttl == @FOCUS_TTL")
+    slide = pd.DataFrame([_slide_row(r) for _, r in focus.iterrows()])
     slide.to_csv(out / f"slide_overview_ttl{FOCUS_TTL}.csv", index=False, na_rep="N/A")
     tables["slide_overview"] = slide
     return tables
 
 
-def _slide_row(experiment: str, r: pd.Series) -> dict:
+def _slide_row(r: pd.Series) -> dict:
     return {
-        "experimento": experiment,
         "topologia": r["topology"],
         "algoritmo": r["algorithm"],
         "buscas": int(r["n_ops"]),
@@ -151,7 +126,6 @@ def _slide_row(experiment: str, r: pd.Series) -> dict:
         if pd.notna(r["mean_messages_when_success"])
         else None,
         "nos_envolvidos_media": round(r["mean_unique_nodes"], 2),
-        "acertos_cache_media": round(r["mean_cache_hits"], 2),
     }
 
 
@@ -271,8 +245,8 @@ def chart_by_ttl(table: pd.DataFrame, metric: str, path: Path, title: str, ylabe
                 ax.set_xlabel("TTL")
     handles, labels = axes[0][0].get_legend_handles_labels()
     subtitle = (
-        "Cache frio (E1), recursos remotos existentes (near, far, replicated). Faixa: IC 95% da média.\n"
-        "As variantes informadas com cache frio produzem resultados idênticos às básicas (verificado) e são omitidas."
+        "Recursos remotos existentes (near, far, replicated); Random Walk com 30 seeds por cenário. "
+        "Faixa: IC 95% da média."
     )
     _finish(fig, title, subtitle, path, handles, labels, ncol=2)
 
@@ -311,75 +285,26 @@ def chart_size_density(table: pd.DataFrame, path: Path) -> None:
                 ax.set_ylabel(ylabel)
     handles, labels = axes[0][0].get_legend_handles_labels()
     subtitle = (
-        f"Cache frio (E1), TTL {FOCUS_TTL}, recursos remotos existentes. Cor: densidade (anel < esparsa < densa). "
+        f"TTL {FOCUS_TTL}, recursos remotos existentes. Cor: densidade (anel < esparsa < densa). "
         "Faixa: IC 95% da média."
     )
     _finish(fig, "Impacto do tamanho e da densidade da rede", subtitle, path, handles, labels, ncol=3)
 
 
-def chart_cache(table: pd.DataFrame, path: Path) -> None:
-    """Workload quente: algoritmo básico (sem cache) × variante informada (cache aquecido)."""
-    d0 = table[table.measurement_ttl == FOCUS_TTL]
-    topologies = _present(d0["topology"], TOPOLOGY_ORDER)
-    families = [("flooding", "informed_flooding"), ("random_walk", "informed_random_walk")]
-    fig, axes = _grid(2, 2, height=2.9, width=4.6)
-    x = np.arange(len(topologies))
-    width = 0.22  # barras finas: o resto da faixa fica como respiro
-    for j, family in enumerate(families):
-        for i, (metric, ci_col, ylabel) in enumerate(
-            [("mean_total_messages", "ci95_total_messages", "Mensagens por busca"),
-             ("success_rate", "ci95_success_rate", "Taxa de sucesso (%)")]
-        ):  # fmt: skip
-            ax = axes[i][j]
-            ax.grid(axis="x", visible=False)
-            for k, algo in enumerate(family):
-                d = d0[d0.algorithm == algo].set_index("topology").reindex(topologies)
-                y, ci = d[metric].to_numpy(), d[ci_col].fillna(0).to_numpy()
-                if metric == "success_rate":
-                    y, ci = 100 * y, 100 * ci
-                pos = x + (k - 0.5) * (width + 0.06)
-                ax.bar(pos, y, width, color=COLORS[algo], edgecolor=SURFACE, linewidth=2, label=ALGO_LABEL[algo],
-                       yerr=ci, error_kw={"ecolor": INK_2, "elinewidth": 1, "capsize": 3})  # fmt: skip
-                for px, py, pc in zip(pos, y, ci):
-                    label = f"{py:.0f}" if metric == "success_rate" else f"{py:.1f}"
-                    ax.text(px, py + pc, label, ha="center", va="bottom", fontsize=8, color=INK_2)
-            ax.set_xticks(x, [TOPOLOGY_LABEL[t].split(" (")[0] for t in topologies])
-            if metric == "success_rate":
-                ax.set_ylim(0, 112)
-            else:
-                ax.set_ylim(0, ax.get_ylim()[1] * 1.12)
-            if i == 0:
-                ax.set_title(f"{ALGO_LABEL[family[0]]} × {ALGO_LABEL[family[1]]}")
-            if j == 0:
-                ax.set_ylabel(ylabel)
-    handles, labels = [], []
-    for ax in axes[0]:
-        h, lab = ax.get_legend_handles_labels()
-        handles += h
-        labels += lab
-    subtitle = (
-        f"Workload quente (E2), fase de medição, TTL {FOCUS_TTL}; todas as redes e tamanhos. Mesma sequência de "
-        "consultas para os quatro algoritmos;\nos básicos não usam cache. Barra de erro: IC 95%."
-    )
-    _finish(fig, "Efeito do cache: algoritmo básico × variante informada", subtitle, path, handles, labels)
-
-
 def build_charts(tables: dict[str, pd.DataFrame], out: Path) -> list[Path]:
     out.mkdir(parents=True, exist_ok=True)
     apply_style()
-    by_size = tables["cold_remote_by_size"]
+    by_size = tables["remote_by_size"]
     paths = [
         out / "1_mensagens_por_ttl.png",
         out / "2_sucesso_por_ttl.png",
         out / "3_nos_envolvidos_por_ttl.png",
         out / "4_tamanho_e_densidade.png",
-        out / "5_cache_basico_vs_informado.png",
     ]
     chart_by_ttl(by_size, "mean_total_messages", paths[0], "Mensagens por busca × TTL", "Mensagens (log)", log=True)
     chart_by_ttl(by_size, "success_rate", paths[1], "Taxa de sucesso × TTL", "Sucesso (%)", log=False)
     chart_by_ttl(by_size, "mean_unique_nodes", paths[2], "Nós envolvidos por busca × TTL", "Nós (log)", log=True)
     chart_size_density(by_size, paths[3])
-    chart_cache(tables["warm_measurement_by_topology"], paths[4])
     return paths
 
 

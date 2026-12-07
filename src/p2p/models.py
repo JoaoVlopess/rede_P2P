@@ -8,26 +8,14 @@ from typing import Any, ClassVar
 
 
 class Algorithm(StrEnum):
-    """Os quatro algoritmos exigidos pelo PDF (p. 9)."""
+    """Os dois algoritmos de busca implementados (o professor dispensou as variantes informadas)."""
 
     FLOODING = "flooding"
-    INFORMED_FLOODING = "informed_flooding"
     RANDOM_WALK = "random_walk"
-    INFORMED_RANDOM_WALK = "informed_random_walk"
-
-    @property
-    def informed(self) -> bool:
-        return self.value.startswith("informed_")
-
-
-class FoundVia(StrEnum):
-    LOCAL = "local"
-    CACHE = "cache"
 
 
 class TerminationReason(StrEnum):
     LOCAL_HIT = "local_hit"
-    LOCAL_CACHE_HIT = "local_cache_hit"
     RESPONSE_RECEIVED = "response_received"
     EXHAUSTED = "exhausted"
 
@@ -36,25 +24,17 @@ class TerminationReason(StrEnum):
 class Node:
     """Estado local de um nó da rede P2P.
 
-    Topologia e recursos são fixos durante a sessão; apenas `cache` e
-    `seen_queries` mudam. Cada instância possui coleções próprias.
+    Topologia e recursos são fixos durante a sessão; apenas `seen_queries`
+    muda. Cada instância possui coleções próprias.
     """
 
     node_id: str
     resources: frozenset[str]
     neighbors: tuple[str, ...]
-    cache: dict[str, str] = field(default_factory=dict)
     seen_queries: set[str] = field(default_factory=set)
 
     def has_resource(self, resource_id: str) -> bool:
         return resource_id in self.resources
-
-    def lookup_cache(self, resource_id: str) -> str | None:
-        """Retorna o proprietário conhecido de `resource_id`, se houver."""
-        return self.cache.get(resource_id)
-
-    def learn(self, resource_id: str, owner_id: str) -> None:
-        self.cache[resource_id] = owner_id
 
     def has_seen(self, search_id: str) -> bool:
         return search_id in self.seen_queries
@@ -98,7 +78,6 @@ class ResponseMessage:
     recipient_id: str
     resource_id: str
     owner_id: str
-    found_via: FoundVia
 
 
 Message = QueryMessage | ResponseMessage
@@ -117,7 +96,6 @@ class SearchResult:
     success: bool
     owner_id: str | None
     responder_id: str | None
-    found_via: FoundVia | None
     query_messages: int
     response_messages: int
     total_messages: int
@@ -125,7 +103,6 @@ class SearchResult:
     involved_node_ids: tuple[str, ...]
     processed_node_ids: tuple[str, ...]
     termination_reason: TerminationReason
-    cache_hits: int
     duplicate_queries: int
     processed_query_events: int
     pending_at_stop: int

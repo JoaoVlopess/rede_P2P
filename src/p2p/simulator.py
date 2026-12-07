@@ -18,7 +18,6 @@ from p2p.algorithms.base import SearchPolicy
 from p2p.metrics import EventLog, EventType, SearchMetrics
 from p2p.models import (
     Algorithm,
-    FoundVia,
     Message,
     Node,
     QueryMessage,
@@ -68,12 +67,7 @@ class SearchContext:
         self.termination_reason: TerminationReason | None = None
         self.owner_id: str | None = None
         self.responder_id: str | None = None
-        self.found_via: FoundVia | None = None
         self.pending_at_stop = 0
-
-    @property
-    def informed(self) -> bool:
-        return self.algo.informed
 
     @property
     def success(self) -> bool:
@@ -133,7 +127,6 @@ class SearchContext:
             sender_id=sender_id,
             recipient_id=response.recipient_id,
             owner_id=response.owner_id,
-            found_via=response.found_via.value,
         )
         self._queue.append(response)
 
@@ -160,30 +153,16 @@ class SearchContext:
     # --- Operações locais usadas pelas políticas -----------------------------------
 
     def answer_if_known(self, node: Node, query: QueryMessage) -> bool:
-        """Consulta local do nó. Se localizar o recurso, conclui ou responde à origem.
-
-        Ordem: recursos próprios; depois, só nas variantes informadas, o
-        cache local. O cache não é verificado contra a verdade global.
-        """
+        """Consulta os recursos do próprio nó. Se possuir o recurso, conclui ou responde à origem."""
         self.metrics.processed_node_ids.add(node.node_id)
-        owner_id, found_via = None, None
-        if node.has_resource(self.resource_id):
-            owner_id, found_via = node.node_id, FoundVia.LOCAL
-        self.log.record(EventType.LOCAL_LOOKUP, node.node_id, ttl=query.ttl, found=owner_id is not None)
-        # Analisa se a opção informado esta marcada e se o recurso não foi encontrado localmente, para consultar o cache. 
-        if owner_id is None and self.informed:
-            cached = node.lookup_cache(self.resource_id)
-            if cached is not None:
-                owner_id, found_via = cached, FoundVia.CACHE
-                self.metrics.cache_hits += 1
-                self.log.record(EventType.CACHE_HIT, node.node_id, ttl=query.ttl, owner_id=cached)
-        if owner_id is None:
+        found = node.has_resource(self.resource_id)
+        self.log.record(EventType.LOCAL_LOOKUP, node.node_id, ttl=query.ttl, found=found)
+        if not found:
             return False
 
         if node.node_id == self.origin_id:
-            self._conclude(owner_id, node.node_id, found_via)
-            reason = TerminationReason.LOCAL_HIT if found_via == FoundVia.LOCAL else TerminationReason.LOCAL_CACHE_HIT
-            self.finish(reason)
+            self._conclude(node.node_id, node.node_id)
+            self.finish(TerminationReason.LOCAL_HIT)
         else:
             response = ResponseMessage(
                 search_id=self.search_id,
@@ -191,8 +170,7 @@ class SearchContext:
                 sender_id=node.node_id,
                 recipient_id=self.origin_id,
                 resource_id=self.resource_id,
-                owner_id=owner_id,
-                found_via=found_via,
+                owner_id=node.node_id,
             )
             self.send_response(node.node_id, self.origin_id, response)
         return True
@@ -229,19 +207,13 @@ class SearchContext:
             sender_id=response.sender_id,
             recipient_id=origin.node_id,
             owner_id=response.owner_id,
-            found_via=response.found_via.value,
         )
-        self._conclude(response.owner_id, response.sender_id, response.found_via)
-        # Só o solicitante aprende, e só com a resposta efetivamente entregue (§12.2).
-        if self.informed:
-            origin.learn(response.resource_id, response.owner_id)
-            self.log.record(EventType.CACHE_UPDATED, origin.node_id, owner_id=response.owner_id)
+        self._conclude(response.owner_id, response.sender_id)
         self.finish(TerminationReason.RESPONSE_RECEIVED)
 
-    def _conclude(self, owner_id: str, responder_id: str, found_via: FoundVia) -> None:
+    def _conclude(self, owner_id: str, responder_id: str) -> None:
         self.owner_id = owner_id
         self.responder_id = responder_id
-        self.found_via = found_via
 
     def _check_active(self) -> None:
         if not self.active:
@@ -257,7 +229,7 @@ class SearchContext:
 
 
 class Simulator:
-    """Executa uma busca por vez sobre uma `Network`, preservando caches entre operações."""
+    """Executa uma busca por vez sobre uma `Network`."""
 
     def __init__(self, network: Network, *, log_events: bool = True):
         self.network = network
@@ -347,7 +319,6 @@ class Simulator:
             success=ctx.success,
             owner_id=ctx.owner_id,
             responder_id=ctx.responder_id,
-            found_via=ctx.found_via,
             query_messages=m.query_messages,
             response_messages=m.response_messages,
             total_messages=m.total_messages,
@@ -355,7 +326,6 @@ class Simulator:
             involved_node_ids=tuple(sorted(m.involved_node_ids)),
             processed_node_ids=tuple(sorted(m.processed_node_ids)),
             termination_reason=ctx.termination_reason,
-            cache_hits=m.cache_hits,
             duplicate_queries=m.duplicate_queries,
             processed_query_events=m.processed_query_events,
             pending_at_stop=ctx.pending_at_stop,

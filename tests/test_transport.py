@@ -1,7 +1,7 @@
 import pytest
 
 from p2p.metrics import EventType
-from p2p.models import Algorithm, FoundVia, QueryMessage, ResponseMessage, TerminationReason
+from p2p.models import Algorithm, QueryMessage, ResponseMessage, TerminationReason
 from p2p.simulator import SearchContext, TransportError
 
 
@@ -40,7 +40,6 @@ def response(sender="n6", recipient="n1", **overrides):
         recipient_id=recipient,
         resource_id="r49",
         owner_id="n6",
-        found_via=FoundVia.LOCAL,
     )
     fields.update(overrides)
     return ResponseMessage(**fields)
@@ -163,7 +162,7 @@ def test_finish_discards_pending_and_blocks_new_sends(ctx):
 
 def test_first_response_wins(ctx):
     ctx.send_response("n6", "n1", response())
-    ctx.send_response("n2", "n1", response(sender="n2", owner_id="n6", found_via=FoundVia.CACHE))
+    ctx.send_response("n2", "n1", response(sender="n2", owner_id="n2"))
     ctx.deliver_next()
     assert ctx.responder_id == "n6"
     assert ctx.pending_at_stop == 1

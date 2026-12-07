@@ -40,26 +40,23 @@ def test_replay_prefix_is_monotonic(demo_network):
 
 
 def test_replay_does_not_touch_network(demo_network):
-    sim = Simulator(demo_network)
-    result = sim.search("n1", "r49", 3, "informed_flooding")
-    caches = {n: demo_network.cache_of(n) for n in demo_network.node_ids()}
+    result = Simulator(demo_network).search("n1", "r49", 3, "flooding")
     edges = demo_network.edge_set()
     for frame in replay(result):
         figure(demo_network, layout(demo_network), frame, "n1")
-    assert {n: demo_network.cache_of(n) for n in demo_network.node_ids()} == caches
     assert demo_network.edge_set() == edges
+    assert all(not demo_network._resolve(n).seen_queries for n in demo_network.node_ids())
 
 
-def test_owner_known_by_cache_is_marked_not_visited(demo_network):
-    sim = Simulator(demo_network)
-    sim.search("n1", "r49", 3, "informed_flooding")
-    result = sim.search("n2", "r49", 1, "informed_random_walk", rng=ScriptedRng(["n1"]))
+def test_node_states_on_reference_random_walk(demo_network):
+    result = Simulator(demo_network).search("n1", "r49", 3, "random_walk", rng=ScriptedRng(["n2", "n4", "n6"]))
     final = replay(result)[-1]
-    assert node_state("n6", "n2", final) == "owner_remote"
-    assert node_state("n1", "n2", final) == "cache_hit"
-    assert node_state("n2", "n2", final) == "origin"
-    assert node_state("n4", "n2", final) == "unvisited"
-    assert final.responses == (("n1", "n2"),)
+    assert node_state("n1", "n1", final) == "origin"
+    assert node_state("n6", "n1", final) == "owner"
+    assert node_state("n2", "n1", final) == "processed"
+    assert node_state("n4", "n1", final) == "processed"
+    assert node_state("n3", "n1", final) == "unvisited"
+    assert final.responses == (("n6", "n1"),)
 
 
 def test_local_hit_has_no_arrows(demo_network):
@@ -198,11 +195,6 @@ def test_app_keeps_network_on_invalid_config(app):
     assert app.session_state.source == "configs/demo_6.json"
 
 
-def test_app_informed_cache_persists_between_searches(app):
-    app.sidebar.selectbox[2].select("informed_flooding").run()
-    click(app, "Executar busca", sidebar=True)
-    app.sidebar.number_input[0].set_value(0).run()
-    click(app, "Executar busca", sidebar=True)
-    metrics = {m.label: m.value for m in app.metric}
-    assert metrics["Total de mensagens"] == "0"
-    assert app.session_state.network.cache_of("n1") == {"r49": "n6"}
+def test_app_offers_only_the_two_algorithms(app):
+    assert list(app.sidebar.selectbox[2].options) == ["flooding", "random_walk"]
+    assert not any(b.label == "Limpar cache" for b in app.sidebar.button)

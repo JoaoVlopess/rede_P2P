@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-30T21:58:45+00:00",
-  "command": "python -m experiments.run --trials 30",
-  "elapsed_seconds": 12.9,
+  "generated_at": "2026-12-07T22:20:59+00:00",
+  "command": "python -m experiments.run --configs configs --output results/raw --trials 30",
+  "elapsed_seconds": 4.9,
   "environment": {
     "python": "3.12.3",
     "platform": "Linux-7.0.11-76070011-generic-x86_64-with-glibc2.39",
@@ -19,30 +19,19 @@
     ],
     "algorithms": [
       "flooding",
-      "informed_flooding",
-      "random_walk",
-      "informed_random_walk"
-    ],
-    "stochastic_algorithms": [
-      "informed_random_walk",
       "random_walk"
     ],
-    "walk_seed_scheme": "derive_seed(base_seed, experimento, configuração, consulta|TTL, repetição[, fase]) — igual para random_walk e informed_random_walk",
+    "stochastic_algorithms": [
+      "random_walk"
+    ],
+    "walk_seed_scheme": "derive_seed(base_seed, 'E1', configuração, consulta, TTL, repetição)",
     "generator_base_seed": 2026
   },
-  "protocols": {
-    "E1_cold": "rede nova com caches vazios a cada busca; consultas fixas por configuração (local, near, far, replicated, nonexistent); determinísticos 1x, passeios `trials`x",
-    "E2_warm": "por (configuração, TTL de medição, algoritmo, repetição): rede nova, aquecimento com TTL 16 e depois sequência de medição com caches preservados; básicos não aprendem"
-  },
-  "rows": {
-    "total": 270816,
-    "E1_cold/measurement": 130200,
-    "E2_warm/warmup": 62496,
-    "E2_warm/measurement": 78120
-  },
+  "protocol": "rede nova a cada busca; consultas fixas por configuração (local, near, far, replicated, nonexistent); flooding 1x, random_walk `trials`x",
+  "rows": 65100,
   "outputs": {
     "searches_csv": "results/raw/searches.csv",
-    "searches_sha256": "ccfb655dae8ddd2b4d84a669988d72f8124220fed180125fba6c85dfe571ffb9"
+    "searches_sha256": "531d239b4d64f84020eb0f02b56a85c885ac8a23985e33447d59cf38c32ead7d"
   },
   "configs": [
     {

@@ -117,17 +117,17 @@ def test_search_invalid_config(capsys):
     assert "[self_loop]" in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("algo", ["flooding", "informed_flooding", "random_walk", "informed_random_walk"])
-def test_all_four_algorithms_run(capsys, algo):
+@pytest.mark.parametrize("algo", ["flooding", "random_walk"])
+def test_both_algorithms_run(capsys, algo):
     assert main(search_args("--seed", "1", algo=algo)) == 0
     assert f"Algoritmo: {algo}" in capsys.readouterr().out
 
 
-def test_informed_search_reports_cache_learning(capsys):
-    main(search_args(algo="informed_flooding"))
-    out = capsys.readouterr().out
-    assert "Acertos de cache: 0" in out
-    assert "Cache atualizado: n1 aprendeu r49 -> n6" in out
+@pytest.mark.parametrize("removed", ["informed_flooding", "informed_random_walk"])
+def test_informed_variants_are_not_offered(removed):
+    with pytest.raises(SystemExit) as exc:
+        main(search_args(algo=removed))
+    assert exc.value.code == 2
 
 
 def test_module_entry_point():
@@ -170,30 +170,14 @@ def test_interactive_search_with_prompts():
 
 def test_interactive_keeps_network_between_searches():
     network = Network.from_file(DEMO)
-    network._resolve("n1").learn("r49", "n6")  # simula cache aprendido em busca anterior
-    session, out = run_session(["buscar n1 r49 3 flooding", "buscar n1 r1 0 flooding", "cache n1"], network)
+    session, out = run_session(["buscar n1 r49 3 flooding", "buscar n1 r49 3 flooding"], network)
     assert session.network is network
-    assert "r49 -> n6" in out  # cache preservado na sessão
+    assert out.count("Total de mensagens: 7") == 2  # buscas sucessivas independentes
 
 
-def test_interactive_informed_session_warms_cache():
-    session, out = run_session(
-        ["buscar n1 r49 3 informed_flooding", "cache", "buscar n1 r49 0 informed_flooding", "sair"]
-    )
-    assert "n1     r49 -> n6" in out
-    second = session.last_result
-    assert second.success and second.total_messages == 0
-    assert second.termination_reason == "local_cache_hit"
-
-
-def test_interactive_cache_commands():
-    network = Network.from_file(DEMO)
-    network._resolve("n2").learn("r49", "n6")
-    _, out = run_session(["cache", "limpar-cache", "cache", "cache n99"], network)
-    assert "n2     r49 -> n6" in out
-    assert "Caches esvaziados." in out
-    assert "Todos os caches estão vazios." in out
-    assert "Nó inexistente: n99" in out
+def test_interactive_cache_commands_were_removed():
+    _, out = run_session(["cache", "limpar-cache"])
+    assert out.count("Comando desconhecido") == 2
 
 
 def test_interactive_invalid_inputs_do_not_end_session():
@@ -215,12 +199,11 @@ def test_interactive_load_invalid_keeps_current_network():
     assert session.network is network
 
 
-def test_interactive_load_new_config_starts_with_empty_cache():
+def test_interactive_load_new_config_replaces_network():
     network = Network.from_file(DEMO)
-    network._resolve("n1").learn("r49", "n6")
-    session, out = run_session([f"carregar {DEMO}", "cache"], network)
+    session, out = run_session([f"carregar {DEMO}"], network)
     assert session.network is not network
-    assert "Todos os caches estão vazios." in out
+    assert "Configuração válida" in out
 
 
 def test_interactive_trace_and_network_listing():

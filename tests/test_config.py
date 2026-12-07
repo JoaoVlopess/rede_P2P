@@ -41,25 +41,22 @@ def test_build_nodes_from_demo():
     assert nodes["n6"].neighbors == ("n4", "n5")
     assert nodes["n1"].has_resource("r1")
     assert not nodes["n1"].has_resource("r49")
-    assert all(node.cache == {} and node.seen_queries == set() for node in nodes.values())
+    assert all(node.seen_queries == set() for node in nodes.values())
 
 
 def test_nodes_have_independent_state():
     nodes = build_nodes(load_config(DEMO))
-    nodes["n1"].learn("r49", "n6")
     nodes["n1"].mark_seen("search-1")
-    assert nodes["n1"].lookup_cache("r49") == "n6"
     assert nodes["n1"].has_seen("search-1")
     for other in ("n2", "n3", "n4", "n5", "n6"):
-        assert nodes[other].lookup_cache("r49") is None
         assert not nodes[other].has_seen("search-1")
 
 
-def test_rebuilding_nodes_starts_with_empty_cache():
+def test_rebuilding_nodes_starts_with_clean_state():
     config = load_config(DEMO)
     first = build_nodes(config)
-    first["n1"].learn("r49", "n6")
-    assert build_nodes(config)["n1"].cache == {}
+    first["n1"].mark_seen("search-1")
+    assert build_nodes(config)["n1"].seen_queries == set()
 
 
 # --- Quatro validações obrigatórias (PDF p. 8) -----------------------------------

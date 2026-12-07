@@ -18,7 +18,7 @@ from collections.abc import Callable
 
 from p2p.config import ConfigError, load_config
 from p2p.metrics import Event, EventType
-from p2p.models import Algorithm, SearchResult, TerminationReason
+from p2p.models import Algorithm, SearchResult
 from p2p.network import Network
 from p2p.simulator import SearchInputError, Simulator
 
@@ -37,10 +37,7 @@ def format_result(result: SearchResult) -> str:
     if result.seed is not None:
         header += f" | Seed: {result.seed}"
     if result.success:
-        found = (
-            f"Encontrado: sim | Proprietário: {result.owner_id} | Respondente: {result.responder_id}"
-            f" | Via: {result.found_via.value}"
-        )
+        found = f"Encontrado: sim | Proprietário: {result.owner_id} | Respondente: {result.responder_id}"
     else:
         found = "Encontrado: não"
     lines = [
@@ -53,12 +50,8 @@ def format_result(result: SearchResult) -> str:
         f"Total de nós envolvidos: {result.unique_nodes} ({', '.join(result.involved_node_ids)})",
         f"Duplicatas descartadas: {result.duplicate_queries}",
         f"Mensagens pendentes no término: {result.pending_at_stop}",
+        f"Motivo do término: {result.termination_reason.value}",
     ]
-    if result.algo.informed:
-        lines.append(f"Acertos de cache: {result.cache_hits}")
-        if result.termination_reason == TerminationReason.RESPONSE_RECEIVED:
-            lines.append(f"Cache atualizado: {result.node_id} aprendeu {result.resource_id} -> {result.owner_id}")
-    lines.append(f"Motivo do término: {result.termination_reason.value}")
     return "\n".join(lines)
 
 
@@ -100,17 +93,6 @@ def format_nodes(network: Network) -> str:
         resources = ", ".join(sorted(network.resources_of(node_id)))
         lines.append(f"{node_id:<6} vizinhos: {neighbors:<24} recursos: {resources}")
     return "\n".join(lines)
-
-
-def format_caches(network: Network, node_id: str | None = None) -> str:
-    node_ids = [node_id] if node_id else network.node_ids()
-    lines = []
-    for nid in node_ids:
-        cache = network.cache_of(nid)
-        if cache or node_id:
-            entries = ", ".join(f"{r} -> {o}" for r, o in sorted(cache.items())) or "(vazio)"
-            lines.append(f"{nid:<6} {entries}")
-    return "\n".join(lines) if lines else "Todos os caches estão vazios."
 
 
 # --- Subcomandos --------------------------------------------------------------------
@@ -172,15 +154,13 @@ HELP = """Comandos:
   buscar [origem recurso ttl algoritmo [seed]]   executa uma busca (pergunta o que faltar)
   trace                                          mostra o log de eventos da última busca
   rede                                           lista nós, vizinhos e recursos
-  cache [nó]                                     mostra os caches (todos não vazios ou de um nó)
-  limpar-cache                                   esvazia os caches de todos os nós
   carregar <arquivo>                             carrega e valida outra configuração
   ajuda                                          mostra esta ajuda
   sair                                           encerra a sessão"""
 
 
 class InteractiveSession:
-    """Mantém a rede (e seus caches) carregada entre buscas."""
+    """Mantém a rede carregada entre buscas."""
 
     def __init__(
         self,
@@ -233,8 +213,6 @@ class InteractiveSession:
             "buscar": self.do_search,
             "trace": self.do_trace,
             "rede": lambda _: self.say(format_nodes(self.network)),
-            "cache": self.do_cache,
-            "limpar-cache": self.do_clear_cache,
             "carregar": self.do_load,
             "ajuda": lambda _: self.say(HELP),
         }
@@ -267,16 +245,6 @@ class InteractiveSession:
         else:
             self.say(format_trace(self.last_result))
 
-    def do_cache(self, args: list[str]) -> None:
-        if args and not self.network.has_node(args[0]):
-            self.say(f"Nó inexistente: {args[0]}")
-            return
-        self.say(format_caches(self.network, args[0] if args else None))
-
-    def do_clear_cache(self, _: list[str]) -> None:
-        self.network.clear_caches()
-        self.say("Caches esvaziados.")
-
     def do_load(self, args: list[str]) -> None:
         if len(args) != 1:
             self.say("Uso: carregar <arquivo>")
@@ -304,7 +272,7 @@ def build_parser() -> argparse.ArgumentParser:
     validate.add_argument("--config", required=True, help="arquivo JSON da rede")
     validate.set_defaults(handler=cmd_validate)
 
-    search = sub.add_parser("search", help="executa uma busca em uma rede nova (caches vazios)")
+    search = sub.add_parser("search", help="executa uma busca")
     search.add_argument("--config", required=True, help="arquivo JSON da rede")
     search.add_argument("--node-id", required=True, help="nó que inicia a busca")
     search.add_argument("--resource-id", required=True, help="recurso buscado (pode não existir)")
@@ -315,7 +283,7 @@ def build_parser() -> argparse.ArgumentParser:
     search.add_argument("--trace", action="store_true", help="exibe o log de eventos")
     search.set_defaults(handler=cmd_search)
 
-    interactive = sub.add_parser("interactive", help="sessão com rede e caches persistentes")
+    interactive = sub.add_parser("interactive", help="sessão com a rede carregada para várias buscas")
     interactive.add_argument("--config", required=True, help="arquivo JSON da rede")
     interactive.set_defaults(handler=cmd_interactive)
 

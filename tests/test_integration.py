@@ -4,7 +4,6 @@ A verdade global (distâncias, proprietários) é calculada aqui apenas para
 verificar os resultados; o simulador nunca a consulta.
 """
 
-import random
 
 import networkx as nx
 import pytest
@@ -142,7 +141,7 @@ def check_invariants(network, result, messages, edges_before):
     if result.success:
         assert result.owner_id in owners(network, result.resource_id)
         if result.total_messages == 0:
-            assert result.termination_reason in (TerminationReason.LOCAL_HIT, TerminationReason.LOCAL_CACHE_HIT)
+            assert result.termination_reason == TerminationReason.LOCAL_HIT
         else:
             assert result.termination_reason == TerminationReason.RESPONSE_RECEIVED
     else:
@@ -160,7 +159,7 @@ def check_invariants(network, result, messages, edges_before):
 
     # Específicos de cada algoritmo
     lookups = [e.node_id for e in result.events if e.type == EventType.LOCAL_LOOKUP]
-    if result.algo in (Algorithm.RANDOM_WALK, Algorithm.INFORMED_RANDOM_WALK):
+    if result.algo == Algorithm.RANDOM_WALK:
         assert result.query_messages <= ttl
         assert result.response_messages <= 1
         assert result.unique_nodes <= min(network.num_nodes, ttl + 1)
@@ -178,20 +177,19 @@ def test_invariants_on_cold_network(topology, algo, sent):
         for ttl in TTLS:
             seeds = WALK_SEEDS if "random_walk" in algo else [None]
             for seed in seeds:
-                network = Network(topology.config)  # cache frio a cada execução
+                network = Network(topology.config)  # rede nova a cada execução
                 edges_before = network.edge_set()
                 sent.clear()
                 result = Simulator(network).search(origin, resource_id, ttl, algo, seed)
                 check_invariants(network, result, list(sent), edges_before)
 
 
-@pytest.mark.parametrize("algo", ["flooding", "informed_flooding"])
-def test_flooding_finds_iff_owner_within_ttl(topology, algo):
-    """Flooding com cache frio encontra o recurso exatamente quando há proprietário a <= TTL saltos."""
+def test_flooding_finds_iff_owner_within_ttl(topology):
+    """Flooding encontra o recurso exatamente quando há proprietário a <= TTL saltos."""
     for origin, resource_id in queries_for(topology, None):
         distance = nearest_owner_distance(topology, origin, resource_id)
         for ttl in TTLS:
-            result = Simulator(Network(topology.config)).search(origin, resource_id, ttl, algo)
+            result = Simulator(Network(topology.config)).search(origin, resource_id, ttl, "flooding")
             assert result.success == (distance is not None and distance <= ttl)
             if result.success:
                 dist = nx.single_source_shortest_path_length(topology.graph, origin)
@@ -235,39 +233,3 @@ def test_flooding_is_deterministic(topology):
         b = sim.search(origin, resource_id, 3, "flooding")
         strip = lambda r: [(e.type, e.node_id, e.sender_id, e.recipient_id, e.ttl) for e in r.events]  # noqa: E731
         assert strip(a) == strip(b)
-
-
-def test_cache_session_invariants(topology):
-    """Sessão longa e aleatória: cache só muda na origem, só em busca informada com resposta, e é sempre correto."""
-    rng = random.Random(2026)
-    sim = Simulator(topology)
-    ids = topology.node_ids()
-    resources = sorted({r for n in ids for r in topology.resources_of(n)}) + ["inexistente"]
-
-    for _ in range(150):
-        origin = rng.choice(ids)
-        resource_id = rng.choice(resources)
-        algo = rng.choice(list(Algorithm))
-        ttl = rng.choice(TTLS)
-        before = {n: topology.cache_of(n) for n in ids}
-
-        result = sim.search(origin, resource_id, ttl, algo, seed=rng.randrange(1000))
-
-        after = {n: topology.cache_of(n) for n in ids}
-        for n in ids:
-            if n != origin:
-                assert after[n] == before[n]
-        learned = algo.informed and result.termination_reason == TerminationReason.RESPONSE_RECEIVED
-        if learned:
-            assert after[origin] == before[origin] | {resource_id: result.owner_id}
-        else:
-            assert after[origin] == before[origin]
-        if not algo.informed:
-            assert result.cache_hits == 0
-        if result.termination_reason == TerminationReason.LOCAL_CACHE_HIT:
-            assert result.total_messages == 0 and result.unique_nodes == 1
-
-        for n in ids:
-            for cached_resource, owner in after[n].items():
-                assert cached_resource in topology.resources_of(owner)
-                assert owner != n

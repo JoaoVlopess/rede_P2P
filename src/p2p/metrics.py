@@ -12,14 +12,12 @@ from p2p.models import Message, QueryMessage
 class EventType(StrEnum):
     SEARCH_STARTED = "SEARCH_STARTED"
     LOCAL_LOOKUP = "LOCAL_LOOKUP"
-    CACHE_HIT = "CACHE_HIT"
     QUERY_SENT = "QUERY_SENT"
     QUERY_RECEIVED = "QUERY_RECEIVED"
     DUPLICATE_DROPPED = "DUPLICATE_DROPPED"
     TTL_EXHAUSTED = "TTL_EXHAUSTED"
     RESPONSE_SENT = "RESPONSE_SENT"
     RESPONSE_RECEIVED = "RESPONSE_RECEIVED"
-    CACHE_UPDATED = "CACHE_UPDATED"
     SEARCH_FINISHED = "SEARCH_FINISHED"
 
 
@@ -30,7 +28,6 @@ class SearchMetrics:
     origin_id: str
     query_messages: int = 0
     response_messages: int = 0
-    cache_hits: int = 0
     duplicate_queries: int = 0
     processed_query_events: int = 0
     involved_node_ids: set[str] = field(default_factory=set)

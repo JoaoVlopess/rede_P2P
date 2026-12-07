@@ -44,11 +44,11 @@ def test_resources_unique_replicated_and_missing(small_bench):
         assert all(MISSING_RESOURCE not in r for r in config.resources.values())
 
 
-def test_cold_query_categories_match_true_distances(small_bench):
+def test_query_categories_match_true_distances(small_bench):
     out, manifest = small_bench
     for entry in manifest["configs"]:
         config = load_config(out / "benchmark" / entry["file"])
-        for q in entry["cold_queries"]:
+        for q in entry["queries"]:
             dist = nx.single_source_shortest_path_length(config.graph, q["origin"])
             owners = [n for n, r in config.resources.items() if q["resource"] in r]
             expected = min((dist[o] for o in owners), default=None)
@@ -65,16 +65,6 @@ def test_cold_query_categories_match_true_distances(small_bench):
                     assert q["resource"] == REPLICATED_RESOURCE and expected >= 1
                 case "nonexistent":
                     assert expected is None
-
-
-def test_warm_workload_shape(small_bench):
-    _, manifest = small_bench
-    for entry in manifest["configs"]:
-        w = entry["warm_workload"]
-        assert len(w["hot_resources"]) == 3 and REPLICATED_RESOURCE in w["hot_resources"]
-        assert set(w["repeated_origins"]) <= {q["origin"] for q in w["warmup"]}
-        assert not set(w["new_origins"]) & {q["origin"] for q in w["warmup"]}
-        assert all(q["nearest_owner_distance"] >= 1 for q in w["warmup"] + w["measurement"])
 
 
 def test_generation_is_deterministic(tmp_path):
@@ -137,41 +127,17 @@ def small_rows(small_bench):
 
 def test_row_counts(small_rows):
     entry, rows = small_rows
-    runs_per_scenario = 1 + 1 + 3 + 3  # flooding, informed_flooding, 3 seeds × 2 passeios
-    cold = [r for r in rows if r["experiment_id"] == "E1_cold"]
-    assert len(cold) == len(entry["cold_queries"]) * 2 * runs_per_scenario
-    w = entry["warm_workload"]
-    warm = [r for r in rows if r["experiment_id"] == "E2_warm"]
-    assert len(warm) == 2 * runs_per_scenario * (len(w["warmup"]) + len(w["measurement"]))
+    runs_per_scenario = 1 + 3  # flooding 1x + random_walk com 3 seeds
+    assert len(rows) == len(entry["queries"]) * 2 * runs_per_scenario
     assert all(set(r) == set(run.FIELDS) for r in rows)
+    assert {r["algorithm"] for r in rows} == {"flooding", "random_walk"}
 
 
-def test_cold_informed_equals_basic_and_seeds_shared(small_rows):
+def test_flooding_has_no_seed_and_walks_use_distinct_seeds(small_rows):
     _, rows = small_rows
-    cold = [r for r in rows if r["experiment_id"] == "E1_cold"]
-
-    def index(algo):
-        return {
-            (r["origin"], r["resource"], r["ttl"], r["trial"]): r
-            for r in cold
-            if r["algorithm"] == algo
-        }
-
-    for basic, informed in [("flooding", "informed_flooding"), ("random_walk", "informed_random_walk")]:
-        a, b = index(basic), index(informed)
-        assert a.keys() == b.keys()
-        for key in a:
-            for field in ("success", "owner", "total_messages", "unique_nodes", "walk_seed"):
-                assert a[key][field] == b[key][field]
-    assert all(r["walk_seed"] is None for r in cold if "flooding" in r["algorithm"])
-
-
-def test_warm_basic_never_hits_cache(small_rows):
-    _, rows = small_rows
-    warm = [r for r in rows if r["experiment_id"] == "E2_warm"]
-    assert all(r["cache_hits"] == 0 for r in warm if not r["algorithm"].startswith("informed"))
-    assert any(r["cache_hits"] > 0 for r in warm if r["algorithm"] == "informed_flooding")
-    assert all(r["ttl"] == 16 for r in warm if r["phase"] == "warmup")
+    assert all(r["walk_seed"] is None for r in rows if r["algorithm"] == "flooding")
+    seeds = {r["walk_seed"] for r in rows if r["algorithm"] == "random_walk"}
+    assert len(seeds) == sum(1 for r in rows if r["algorithm"] == "random_walk")
 
 
 def test_run_is_reproducible(small_bench, small_rows):
@@ -194,13 +160,16 @@ def test_end_to_end_cli(small_bench, tmp_path, capsys):
     with (raw / "searches.csv").open() as fh:
         reader = csv.DictReader(fh)
         assert reader.fieldnames == run.FIELDS
-        assert sum(1 for _ in reader) == manifest["rows"]["total"]
+        assert sum(1 for _ in reader) == manifest["rows"]
 
     assert plot.main(["--input", str(raw / "searches.csv"), "--output", str(tmp_path)]) == 0
     charts = sorted(p.name for p in (tmp_path / "charts").glob("*.png"))
-    assert len(charts) == 5
+    assert len(charts) == 4
     tables = {p.name for p in (tmp_path / "tables").glob("*.csv")}
-    assert {"cold_by_category.csv", "warm_measurement.csv", "slide_overview_ttl8.csv"} <= tables
+    assert tables == {
+        "by_category.csv", "remote_by_size.csv", "remote_by_topology.csv",
+        "nonexistent_cost.csv", "slide_overview_ttl8.csv",
+    }  # fmt: skip
 
 
 def test_success_conditioned_mean_is_na_without_success(tmp_path):
@@ -217,7 +186,6 @@ def test_success_conditioned_mean_is_na_without_success(tmp_path):
             "unique_nodes": [3, 4],
             "duplicate_queries": [0, 0],
             "pending_at_stop": [0, 0],
-            "cache_hits": [0, 0],
         }
     )
     table = plot.aggregate(df, ["topology", "algorithm"])
