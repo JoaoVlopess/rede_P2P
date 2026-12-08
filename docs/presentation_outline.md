@@ -24,13 +24,13 @@ Os números vêm das execuções registradas em `results/` (sha256 do CSV em `re
 | 4 | Como as mensagens circulam | QUERY pelas arestas, RESPONSE direta por ID, TTL por mensagem | docs/README.md §2–3 |
 | 5 | Flooding | Regras e as 7 mensagens do exemplo de referência | `tests/test_flooding.py::test_reference_flooding_n1_r49_ttl3` |
 | 6 | Random Walk | Regras; caminho de 4 mensagens (sucesso) e de 3 (falha com revisita) | `tests/test_random_walk.py::test_reference_walk_*` |
-| 7 | O programa | CLI, interface com animação, experimentos, 245 testes | `docs/TESTS.md` |
+| 7 | O programa | CLI, interface com animação, experimentos (28 redes, 86.800 buscas), 245 testes | `docs/TESTS.md` |
 | 8 | Metodologia | Redes, consultas, TTLs, repetições, métricas | `results/raw/manifest.json` |
-| 9 | Resultado 1: mensagens | Gráfico 1; Flooding 37 → 323 (densa, 100 nós, TTL 2 → 8); Random Walk ≈ TTL + 1 | `results/tables/remote_by_size.csv` |
-| 10 | Resultado 2: sucesso | Gráfico 2; Flooding 100% com TTL 8 (exceto anel de 100: 67%); Random Walk 18% a 76% | `results/tables/remote_by_size.csv` |
-| 11 | Resultado 3: nós envolvidos | Gráfico 3; Flooding 90 de 100 nós; Random Walk 3 a 11 | `results/tables/remote_by_size.csv` |
-| 12 | Resultado 4: tamanho e densidade | Gráfico 4; Flooding 54 → 123 → 323 na densa; Random Walk ≈ 7 mensagens | `results/tables/remote_by_size.csv` |
-| 13 | Resumo numérico | Tabela TTL 8 por topologia; custo de busca sem sucesso (32 / 201 / 501 × 16) | `results/tables/slide_overview_ttl8.csv`, `nonexistent_cost.csv` |
+| 9 | Resultado 1: mensagens | Gráfico 1; Flooding 40 → 1.054 (densa, 500 nós, TTL 2 → 8); Random Walk ≈ TTL + 1 | `results/tables/remote_by_size.csv` |
+| 10 | Resultado 2: sucesso | Gráfico 2; Flooding 100% quando o TTL cobre a rede (esparsa de 500: 67% com TTL 8, 100% com TTL 16); Random Walk 18% a 76% | `results/tables/remote_by_size.csv` |
+| 11 | Resultado 3: nós envolvidos | Gráfico 3; Flooding 90 de 100 e 296 de 500 nós (densa); Random Walk 3 a 11 | `results/tables/remote_by_size.csv` |
+| 12 | Resultado 4: tamanho e densidade | Gráfico 4; Flooding 54 → 123 → 323 → 1.054 na densa; Random Walk ≈ 7 mensagens | `results/tables/remote_by_size.csv` |
+| 13 | Resumo numérico | Tabela TTL 8 por topologia; custo de busca sem sucesso com 500 nós (32 / 1.001 / 2.501 × 16) | `results/tables/slide_overview_ttl8.csv`, `nonexistent_cost.csv` |
 | 14 | Conclusões | Flooding compra certeza com mensagens; Random Walk economiza e perde recursos | Slides 9–13 |
 | 15 | Convenções e limitações | Regras adotadas e o que o simulador não modela | docs/README.md §2.2 e §22 |
 | 16 | Demonstração ao vivo | Roteiro e comandos | Seção abaixo |

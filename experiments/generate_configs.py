@@ -29,7 +29,7 @@ import networkx as nx
 
 from p2p.config import config_from_dict
 
-SIZES = (12, 30, 100)
+SIZES = (12, 30, 100, 500)
 
 
 @dataclass(frozen=True)

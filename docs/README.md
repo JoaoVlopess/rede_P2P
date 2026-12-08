@@ -728,9 +728,9 @@ Gerar e salvar arquivos JSON completos usando `experiments/generate_configs.py`;
 
 | Topologia | Número de nós | Limites de grau |
 |---|---|---|
-| Anel | 12, 30, 100 | 2–2 |
-| Aleatória esparsa conectada | 12, 30, 100 | 2–4 |
-| Aleatória mais densa conectada | 12, 30, 100 | 4–8 |
+| Anel | 12, 30, 100, 500 | 2–2 |
+| Aleatória esparsa conectada | 12, 30, 100, 500 | 2–4 |
+| Aleatória mais densa conectada | 12, 30, 100, 500 | 4–8 |
 
 Construção recomendada: iniciar por um anel para garantir conectividade; na rede densa, adicionar conexões de segundo vizinho circular para obter grau 4; depois adicionar arestas aleatórias sem exceder o máximo até atingir uma densidade-alvo documentada. Usar número fixo de arestas-alvo (por exemplo, grau médio 3 no cenário esparso e 6 no denso), com tentativas limitadas e reinício determinístico se necessário. Não confundir os limites de grau com a densidade efetiva. Registrar seed, número de arestas, grau médio e demais informações de cada configuração. Usar três seeds distintas para cada topologia aleatória; o anel necessita apenas uma configuração por tamanho, salvo variações de recursos.
 

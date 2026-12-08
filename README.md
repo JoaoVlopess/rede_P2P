@@ -89,7 +89,7 @@ Escolha a configuração na barra lateral, preencha origem, recurso, TTL e algor
 | Pasta | Conteúdo |
 |---|---|
 | `configs/demo_6.json` | Rede de referência (anel de 6 nós) usada nos exemplos e testes manuais |
-| `configs/benchmark/` | 21 redes dos experimentos: anel, esparsa e densa × 12, 30 e 100 nós × 3 sorteios; `manifest.json` guarda metadados e consultas |
+| `configs/benchmark/` | 28 redes dos experimentos: anel, esparsa e densa × 12, 30, 100 e 500 nós × 3 sorteios; `manifest.json` guarda metadados e consultas |
 | `configs/invalid/` | 10 configurações inválidas, cada uma violando uma regra de validação |
 
 Formato (equivalente ao exemplo da p. 7 do enunciado):
@@ -109,8 +109,8 @@ Validações: rede conectada, número de vizinhos dentro de `min_neighbors`–`m
 ## Experimentos
 
 ```bash
-python -m experiments.generate_configs --output configs --seed 2026            # 21 redes em configs/benchmark/
-python -m experiments.run --configs configs --output results/raw --trials 30   # 65.100 buscas, ~5 s com 16 núcleos
+python -m experiments.generate_configs --output configs --seed 2026            # 28 redes em configs/benchmark/
+python -m experiments.run --configs configs --output results/raw --trials 30   # 86.800 buscas, ~20 s com 16 núcleos
 python -m experiments.plot --input results/raw/searches.csv --output results
 ```
 
@@ -120,22 +120,23 @@ Saídas:
 
 | Caminho | Conteúdo |
 |---|---|
-| `results/raw/searches.csv` | Uma linha por busca (~7,5 MB, fora do git; regenerado de forma idêntica) |
+| `results/raw/searches.csv` | Uma linha por busca (~11 MB, fora do git; regenerado de forma idêntica) |
 | `results/raw/manifest.json` | Parâmetros, versões, seeds e sha256 do CSV |
 | `results/tables/*.csv` | Agregados com média, desvio, IC 95% e taxa de sucesso; `slide_overview_ttl8.csv` é o resumo para slides |
 | `results/charts/*.png` | Os 4 gráficos comparativos |
 
 O pipeline é reproduzível: a mesma entrada gera o mesmo CSV byte a byte, inclusive entre processos com `PYTHONHASHSEED` diferente (verificado por teste).
 
-## Resultados (TTL 8, recursos remotos, média de 12, 30 e 100 nós)
+## Resultados (TTL 8, recursos remotos, média de 12, 30, 100 e 500 nós)
 
 | Topologia | Flooding: sucesso | mensagens | nós | Random Walk: sucesso | mensagens | nós |
 |---|---:|---:|---:|---:|---:|---:|
-| Anel | 78% | 10,0 | 10,1 | 32% | 7,0 | 4,2 |
-| Esparsa | 99% | 51,7 | 30,9 | 32% | 7,1 | 5,4 |
-| Densa | 100% | 166,7 | 43,8 | 34% | 7,1 | 6,1 |
+| Anel | 73% | 10,2 | 10,4 | 31% | 7,0 | 4,2 |
+| Esparsa | 91% | 105,4 | 66,8 | 29% | 7,1 | 5,4 |
+| Densa | 100% | 388,6 | 106,7 | 30% | 7,1 | 6,3 |
 
-- Flooding encontra o recurso sempre que há um proprietário a no máximo TTL saltos, mas o custo cresce com densidade e tamanho (até 323 mensagens na rede densa de 100 nós, ou 501 numa busca sem sucesso com TTL 16).
+- Flooding encontra o recurso sempre que há um proprietário a no máximo TTL saltos, mas o custo cresce com densidade e tamanho: com TTL 8, a rede densa custa 323 mensagens com 100 nós e 1.054 com 500; uma busca sem sucesso com TTL 16 chega a 2.501 mensagens.
+- Nas redes de 500 nós o TTL passa a limitar o alcance: na esparsa (diâmetro 13), o Flooding encontra 67% dos recursos com TTL 8 (266 mensagens) e 100% com TTL 16 (363 mensagens).
 - Random Walk custa no máximo TTL + 1 mensagens, mas encontra de 18% a 76% das vezes, conforme a rede e o TTL.
 
 Esses valores vêm de `results/tables/` e mudam se o código, as redes ou as seeds mudarem.

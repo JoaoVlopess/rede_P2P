@@ -1,7 +1,7 @@
 topologia,algoritmo,buscas,taxa_sucesso_%,mensagens_media,mensagens_media_com_sucesso,nos_envolvidos_media
-ring,flooding,45,77.8,9.98,8.26,10.09
-ring,random_walk,1350,32.3,7.0,4.92,4.24
-sparse,flooding,135,99.3,51.74,50.7,30.93
-sparse,random_walk,4050,31.9,7.08,5.1,5.35
-dense,flooding,135,100.0,166.73,166.73,43.79
-dense,random_walk,4050,33.6,7.07,5.23,6.13
+ring,flooding,60,73.3,10.17,8.05,10.35
+ring,random_walk,1800,30.9,7.01,4.79,4.21
+sparse,flooding,180,91.1,105.36,49.57,66.79
+sparse,random_walk,5400,29.1,7.14,5.05,5.42
+dense,flooding,180,100.0,388.61,388.61,106.74
+dense,random_walk,5400,30.2,7.13,5.13,6.28
